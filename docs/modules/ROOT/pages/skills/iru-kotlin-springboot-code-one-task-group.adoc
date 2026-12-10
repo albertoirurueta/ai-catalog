@@ -64,7 +64,7 @@ any relevant "Current code state" context.
   informational aggregate coverage figure.
 * `implementation_plan.md` with each task's checkbox checked and its "group validation pending" note replaced by the
   final outcome (unit-only coverage reported separately from the aggregate).
-* When queries or change units changed: a query and index review (via `iru-database-query-review`) confirming every query on a non-trivial table has a suitable index and every new index has a change unit; "not verifiable locally" is recorded as a warning.
+* When queries or change units changed: a query and index review (via `iru-database-query-review`) confirming every query on a non-trivial table has a suitable index and every new index has a change unit; an index to be applied manually (no migration tool) and "not verifiable locally" are recorded as warnings.
 * A bucket summary for the caller: detected shape, per-task results, structural result, static-analysis findings,
   accepted coverage exceptions, integration result, lock behavior, build-configuration findings and blockers.
 
@@ -118,7 +118,7 @@ Each of the following runs via the xref:agents/iru-gate-runner.adoc[`iru-gate-ru
 * xref:skills/iru-java-javadoc.adoc[] — Step 3.2, Javadoc for touched Java files.
 * xref:skills/iru-java-test.adoc[] — Steps 3.4 and 3.6, scoped and full unit suites (Maven or Gradle).
 * xref:skills/iru-java-coverage.adoc[] — Step 3.5, the unit-only 80% coverage gate (JaCoCo or Kover).
-* xref:skills/iru-database-query-review.adoc[] — the query and index review gate (an extra Step 3 gate, after the code-quality check and before any container stage), only when the bucket's diff touches queries (Spring Data derived/`@Query` methods, JdbcTemplate, native SQL) or change units (Liquibase, Flyway, Flamingock/Mongock); follows `reference/query-and-index-review.md` of the task skill and runs DDL only against the local database. Missing indices or index changes without a change unit fail the bucket; "not verifiable locally" is a warning. Skipped if not installed.
+* xref:skills/iru-database-query-review.adoc[] — the query and index review gate (an extra Step 3 gate, after the code-quality check and before any container stage), only when the bucket's diff touches queries (Spring Data derived/`@Query` methods, JdbcTemplate, native SQL) or change units (Liquibase, Flyway, Flamingock/Mongock); follows `reference/query-and-index-review.md` of the task skill and runs DDL only against the local database. A needed index without a change unit, an index without a change unit, or a redundant index change unit fails the bucket; an index to be applied manually (no migration tool) and "not verifiable locally" are warnings. Skipped if not installed.
 
 === Invoked by
 

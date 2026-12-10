@@ -335,7 +335,7 @@ schema-evolution tool. The workflow lives in `+iru-database-query-review+`; all 
 ....
 flowchart LR
     P["iru-plan\n(Review query plan and indices)"] --> C["Stack task-group skill\n(code, tests)"]
-    C --> G["iru-gate-runner\nruns iru-database-query-review"]
+    C --> G["Sonnet sub-agent\nruns iru-database-query-review"]
     G --> L["Local database:\nmigrations applied,\nrepresentative volume"]
     L --> X["Explain each query\n(engine tool)"]
     X --> V{"Verdict"}
@@ -348,7 +348,8 @@ flowchart LR
 ....
 
 * **Workflow**: `+iru-plan+` adds a review sub-task to database work; the stack task-group skills run
-`+iru-database-query-review+` through `+iru-gate-runner+` once per group; the skill starts the project's local database,
+`+iru-database-query-review+` once per group in a sonnet sub-agent (not `+iru-gate-runner+`, which cannot write
+files), passing the stack in its arguments; the skill starts the project's local database,
 explains each query, decides a verdict per query (`+appropriate index+`, `+needs a new index → added+`,
 `+needs a new index → to be applied manually+`, `+full scan accepted+`, `+not verifiable+`) and appends one block per query to `+database-report.md+`, which the user should verify. A
 needed index without a change unit, or a change unit that creates a redundant index, fails the gate; an index to be

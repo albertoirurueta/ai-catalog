@@ -141,7 +141,7 @@ so verbose report output stays out of this skill's own context:
   Core classes only).
 * xref:skills/iru-database-query-review.adoc[] — Step 3, extra gate after the code-quality item and before any container or
   integration stage, only when the bucket touched queries (LINQ over EF Core, raw SQL) or change units (EF Core
-  `Migrations/`, `HasIndex` mappings); a query with no suitable index, or an index without a migration, fails the bucket.
+  `Migrations/`, `HasIndex` mappings); a needed index without a migration, an index without a migration, or a migration that creates a redundant index fails the bucket; an index to be applied manually (no migration tool) and "not verifiable locally" are warnings.
   Skipped if the skill is unavailable.
 
 For CLI-shaped projects the Native AOT publish check (Step 3, item 7) is also delegated to

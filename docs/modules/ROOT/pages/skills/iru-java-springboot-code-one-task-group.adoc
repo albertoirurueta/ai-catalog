@@ -158,7 +158,7 @@ flowchart TD
     T -- new issue --> U["Fix and re-confirm 3.4 and 3.6"]
     U --> T
     T --> QQ{"Bucket touched queries\nor change units?"}
-    QQ -- yes --> QR["Extra Step 3 gate: query and index review\n(iru-database-query-review, via iru-gate-runner)"]
+    QQ -- yes --> QR["Extra Step 3 gate: query and index review\n(iru-database-query-review, sonnet sub-agent)"]
     QR -- missing index or change unit --> QF["Fix via the owning task; re-check"]
     QF --> QR
     QR --> M
@@ -195,7 +195,7 @@ flowchart TD
   Surefire-only run. Falls back to `mvn clean jacoco:prepare-agent test jacoco:report -DskipITs` plus each module's
   own `jacoco.csv` — never the aggregate, which mixes in integration execution data.
 
-* xref:skills/iru-database-query-review.adoc[] — an extra Step 3 gate, via `iru-gate-runner`, after the static-analysis diff and before any container stage, only when the bucket's diff touches queries (Spring Data derived/`@Query` methods, JdbcTemplate, native SQL) or change units (Liquibase, Flyway, Flamingock/Mongock). Follows `reference/query-and-index-review.md` of the task skill and never runs DDL outside the local database. A missing index or an index without a change unit fails the bucket; "not verifiable locally" is a warning. Skipped if not installed.
+* xref:skills/iru-database-query-review.adoc[] — an extra Step 3 gate, in a sonnet sub-agent, after the static-analysis diff and before any container stage, only when the bucket's diff touches queries (Spring Data derived/`@Query` methods, JdbcTemplate, native SQL) or change units (Liquibase, Flyway, Flamingock/Mongock). Follows `reference/query-and-index-review.md` of the task skill and never runs DDL outside the local database. A needed index without a change unit, an index without a change unit, or a redundant index change unit fails the bucket; an index to be applied manually (no migration tool) and "not verifiable locally" are warnings. Skipped if not installed.
 
 Two stages have no catalog skill behind them and run as `mvn` commands through `iru-gate-runner`: the
 module-boundary check (Step 3.3, the enforcer rules plus the ArchUnit test) and the Failsafe integration run

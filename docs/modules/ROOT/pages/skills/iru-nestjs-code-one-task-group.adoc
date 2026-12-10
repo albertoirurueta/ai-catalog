@@ -60,7 +60,7 @@ relevant "Current code state" context.
   successful `nest build`.
 * `implementation_plan.md` with each task's checkbox checked and its note replaced by the final outcome, quoting the
   unit-only coverage and the e2e result separately.
-* When queries or migrations changed: a query and index review (via `iru-database-query-review`) confirming every query on a non-trivial table has a suitable index and every new index has a migration or `@@index` change unit; "not verifiable locally" is recorded as a warning.
+* When queries or migrations changed: a query and index review (via `iru-database-query-review`) confirming every query on a non-trivial table has a suitable index and every new index has a migration or `@@index` change unit; an index to be applied manually (no migration tool) and "not verifiable locally" are recorded as warnings.
 * A bucket report to the caller: detected flavor, per-task results, accepted coverage exceptions, type-check and build
   results, the e2e outcome (passed, fixed, unverified with reason, or not wired) and lock behavior, and any blocked task.
 
@@ -90,7 +90,7 @@ flowchart TD
     G7 --> G6
     G6 -- no --> G8["3.8 nest build once"]
     G8 --> GQ{"Bucket touched queries\nor migrations?"}
-    GQ -- yes --> GQ1["Extra Step 3 gate: query and index review\n(iru-database-query-review, via iru-gate-runner)"]
+    GQ -- yes --> GQ1["Extra Step 3 gate: query and index review\n(iru-database-query-review, sonnet sub-agent)"]
     GQ1 -- missing index or change unit --> GQ2["Fix via the owning task, re-check"]
     GQ2 --> GQ1
     GQ1 --> H
@@ -121,7 +121,7 @@ this skill's context:
 * xref:skills/iru-typescript-tsdoc.adoc[] — Step 3.2, TSDoc for the source files.
 * xref:skills/iru-typescript-test.adoc[] — Steps 3.4, 3.6 and 3.9, scoped unit tests, the full unit suite and the e2e run.
 * xref:skills/iru-typescript-coverage.adoc[] — Step 3.5, unit-only coverage for the bucket's changed files.
-* xref:skills/iru-database-query-review.adoc[] — the query and index review gate (an extra Step 3 gate, after the code-quality check and before any container stage), only when the bucket's diff touches queries (TypeORM/Prisma/Mongoose/Drizzle/MikroORM calls, raw SQL) or change units (TypeORM migrations, `prisma/migrations/`, `@@index`); follows `reference/query-and-index-review.md` of the task skill and runs DDL only against the local database. Missing indices or index changes without a change unit fail the bucket; "not verifiable locally" is a warning. Skipped if not installed.
+* xref:skills/iru-database-query-review.adoc[] — the query and index review gate (an extra Step 3 gate, after the code-quality check and before any container stage), only when the bucket's diff touches queries (TypeORM/Prisma/Mongoose/Drizzle/MikroORM calls, raw SQL) or change units (TypeORM migrations, `prisma/migrations/`, `@@index`); follows `reference/query-and-index-review.md` of the task skill and runs DDL only against the local database. A needed index without a change unit, an index without a change unit, or a redundant index change unit fails the bucket; an index to be applied manually (no migration tool) and "not verifiable locally" are warnings. Skipped if not installed.
 
 === Invoked by
 

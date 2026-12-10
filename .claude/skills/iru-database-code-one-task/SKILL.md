@@ -57,7 +57,8 @@ Read `reference/query-and-index-review.md` (same directory tree) and follow it f
   production-safe, idempotent, reversible. Generated only, never executed against a shared environment (the write rule
   of Step 3 is unchanged). To get the "plan after" evidence, start the local database as `iru-database-query-review`
   Step 2 does (or run `Skill({skill: "iru-database-query-review"})`), apply the new change unit to that local database
-  only, and explain again. When no migration tool is detected, write the `CREATE INDEX` into the report as "to be
+  only, and explain again. If the local database cannot be started or the migration command is not allowed in this
+  context, record the plan after as `not verifiable` with the reason (a warning) and continue. When no migration tool is detected, write the `CREATE INDEX` into the report as "to be
   applied manually" (and into the project's schema file, such as `schema.sql`, when one exists).
 
 ## Step 3 — Execute read-only queries via a connected database MCP, if one exists

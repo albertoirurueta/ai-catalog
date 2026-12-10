@@ -234,8 +234,8 @@ and the codebase's own architecture and conventions (from Step 5). Look for:
      `fields = "__all__"`; settings with a default `SECRET_KEY`/`DEBUG = True` outside local/test; references
      to `auth.User` instead of `settings.AUTH_USER_MODEL`/`get_user_model()`.
    - **Database queries and indices** (any stack with a database; the rules are in
-     `iru-database-query-review/reference/query-and-index-review.md` when that skill is installed; otherwise apply the
-     list below. A change unit counts as applied when it exists on the PR's base branch or in the latest release tag
+     `reference/query-and-index-review.md`, a byte-identical copy shipped with this skill; the list below summarises
+     them. A change unit counts as applied when it exists on the PR's base branch or in the latest release tag
      (`git cat-file -e <tag>:<path>`). Word these two findings exactly as "index declared only in the ORM mapping; add
      a migration" and "applied change unit edited; add a new change unit instead"): a new or changed query with no plan or index
      evidence (no explain output, no `database-report.md` entry, no verdict); an index declared only in the ORM mapping

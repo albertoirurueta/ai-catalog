@@ -1,6 +1,6 @@
 ---
 name: iru-database-query-review
-description: "Invoke as `/iru-database-query-review [<path-or-query>] [env: <name>,...]`. Reviews every new or changed database query in the diff (or the argument): explains it with the engine's own tool, checks indices locally and on named read-only environments, generates index change units in the project's migration tool, and writes verdicts to database-report.md. Run by the stack task-group skills through iru-gate-runner."
+description: "Invoke as `/iru-database-query-review [<path-or-query>] [env: <name>,...]`. Reviews every new or changed database query in the diff (or the argument): explains it with the engine's own tool, checks indices locally and on named read-only environments, generates index change units in the project's migration tool, and writes verdicts to database-report.md. Run by the stack task-group skills in a sonnet sub-agent."
 model: sonnet
 ---
 
@@ -12,8 +12,9 @@ catalogue queries, design rules, safe-build rules, environment policy, report bl
 `reference/query-and-index-review.md`: read it first and follow it. This skill never executes writes or DDL against
 anything but the local throwaway database, and generated change units are never run against another environment.
 
-Dispatch: callers run this skill through `iru-gate-runner` (`Skill({skill: "iru-database-query-review"})`) and receive
-only a compact summary (Step 7), not the plans.
+Dispatch: the stack task-group skills run this skill in a general-purpose sub-agent with `model: "sonnet"` (not
+`iru-gate-runner`: this skill writes change units and `database-report.md`, and that runner has no Write/Edit tools),
+pass the stack in the arguments, and receive only the compact summary of Step 7, not the plans.
 
 ## Step 1 — Resolve the scope and the stack
 
@@ -21,8 +22,10 @@ only a compact summary (Step 7), not the plans.
   (`git diff` against the base branch). Collect every new or changed query (workflow step 1 of the reference). If none
   are found, report "no queries in scope" and stop.
 - Stack: reuse this conversation's `iru-explore` Tech stack (`Database:`, `Schema migrations:`, local database
-  availability, connected database MCPs) or the stack details given in the arguments; run
-  `Skill({skill: "iru-explore"})` only if neither exists.
+  availability, connected database MCPs) or the stack details given in the arguments (`stack: ...`). When run from a
+  task-group gate (a sub-agent, no conversation), never invoke `iru-explore` and never ask the user: detect the engine
+  and migration tool directly from the files with `iru-explore`'s rules. Run `Skill({skill: "iru-explore"})` only in a
+  standalone, interactive run where neither source exists.
 - `env: <name>,...` lists the further environments the user wants checked. Nothing named means local only, and every
   report block says `no further environments requested`.
 

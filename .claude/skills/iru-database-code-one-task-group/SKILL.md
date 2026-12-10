@@ -2,7 +2,7 @@
 name: iru-database-code-one-task-group
 description: "Invoked as /iru-database-code-one-task-group <bucket text> via Skill. Runs iru-database-code-one-task once per task of a database-tagged bucket, always sequentially, then checks off completed tasks in implementation_plan.md and reports the outcome. No baseline or bucket validation."
 model: sonnet
-allowed-tools: Read Edit Write Bash(git status *) Bash(git diff *) Bash(git log *) Bash(find *) Bash(grep *) Bash(ls *) Skill
+allowed-tools: Read Edit Write Bash(git status *) Bash(git diff *) Bash(git log *) Bash(find *) Bash(grep *) Bash(ls *) Bash(docker *) Skill Agent
 ---
 
 # Implement one task-group bucket (Database)

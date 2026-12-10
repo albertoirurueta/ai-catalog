@@ -106,12 +106,13 @@ flowchart TD
   xref:skills/iru-dotnet-code-one-task-group.adoc[], xref:skills/iru-java-springboot-code-one-task-group.adoc[],
   xref:skills/iru-kotlin-springboot-code-one-task-group.adoc[], xref:skills/iru-nestjs-code-one-task-group.adoc[],
   xref:skills/iru-php-code-one-task-group.adoc[] and xref:skills/iru-quarkus-code-one-task-group.adoc[] — as a bucket-wide
-  gate when the bucket's diff touches queries or change units, through the `iru-gate-runner` agent.
+  gate when the bucket's diff touches queries or change units, in a general-purpose sub-agent on the sonnet tier.
 
 === Related agents
 
-* `iru-gate-runner` — the sub-agent through which the task-group skills run this skill, so only its compact summary
-  reaches their context.
+* None. The task-group skills run this skill in a general-purpose sub-agent with `model: "sonnet"` rather than
+  `iru-gate-runner`, because it writes change units and `database-report.md`; only its compact summary reaches their
+  context.
 
 == Source
 
