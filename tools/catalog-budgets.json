@@ -44,6 +44,7 @@
     "reference/functional-definition-template.md",
     "reference/functional-definition-checklist.md",
     "reference/mermaid.md",
+    "reference/query-and-index-review.md",
     "scripts/mermaid/blocks.mjs",
     "scripts/mermaid/blocks.test.mjs",
     "scripts/mermaid/validate-mermaid.mjs"
@@ -246,6 +247,11 @@
     },
     {
       "caller": "iru-database-code-one-task",
+      "callee": "iru-explore",
+      "reason": "Intentional direct call: iru-explore is opus by the model-tier policy and its report (Project type, Tech stack, docs location) must land in the caller's own context; routing it through an agent would return only a summary and change what the caller can use."
+    },
+    {
+      "caller": "iru-database-query-review",
       "callee": "iru-explore",
       "reason": "Intentional direct call: iru-explore is opus by the model-tier policy and its report (Project type, Tech stack, docs location) must land in the caller's own context; routing it through an agent would return only a summary and change what the caller can use."
     },

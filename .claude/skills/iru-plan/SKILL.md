@@ -281,6 +281,11 @@ all if the user chose to skip planning). Structure it as:
    kinds from the `AC-DOC` block, and it runs `/iru-update-docs`. When the `AC-DOC` block is declined, the row's method
    reads `not required` (with the stated reason) and the final documentation task still runs `/iru-update-docs`. A
    ticket without `AC-DOC` is planned as before: no extra row, and the method column is filled the same way.
+   If any task creates or changes a query, an index or a schema, add a `## Database changes` note right after the
+   Acceptance criteria coverage section listing: the change units to be created (tool and location), the indices and
+   columns, the expand/contract phase of each (expand: before the deploy; contract: after), and the deploy order,
+   written as "apply before deploy: update the database model before deploying the new code". Omit the note when nothing in the plan touches the
+   database.
 3. **Current code state** — a brief summary of the relevant existing architecture/classes/files as found during
    exploration: what exists today, how it is structured, and where the change needs to land. Reference concrete
    file paths and class/method names from the actual repository, not vague descriptions.
@@ -303,6 +308,12 @@ all if the user chose to skip planning). Structure it as:
      ```
      The `iru-code-one-task-group` skill (and its language-specific delegates) check these boxes off as it completes
      each one — every task/sub-task line needs its own `[ ]`, never a shared checkbox.
+   - **Database work** (read `reference/query-and-index-review.md` of `iru-database-query-review`, or the copy shipped
+     in the skill that implements the task, for what counts): a task that adds or changes a query gets a sub-task
+     "Review query plan and indices (`iru-database-query-review`)"; an index the review may need gets its own
+     sub-task "Add the index as a change unit of <migration tool from `iru-explore`'s `Schema migrations:` line>" (or
+     "write the `CREATE INDEX` to `database-report.md` as manual" when the tool is `none`). Keep those sub-tasks in
+     the same group, after the task that writes the query.
    - Order tasks within a group so each is buildable/testable on top of the previous one where a real ordering
      dependency exists within the group; across groups, ordering already comes from Step 5.
    - Call out verification steps explicitly where this repository's conventions require them (e.g. "update

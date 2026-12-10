@@ -83,6 +83,12 @@ not written into any build file by this step.
   with the next-development-version bump (a patch release usually conflicts on the version line, so its Sync PR opens
   from the release commit without a bump, for manual resolution);
   otherwise a plain statement that no such automation ran and the next-dev bump is a manual follow-up.
+* When schema-evolution changes landed since the previous tag (found with `git diff --name-only` filtered by the change
+  unit locations `iru-explore` reported): a `## Database changes` section appended to the release PR body listing the
+  change units, with the warning to update the database model before deploying (expand changes) and to apply contract
+  changes only after the release is fully rolled out, and an optional reminder ticket (`iru-create-github-issue` or
+  `iru-create-jira-ticket`) filed only on an explicit yes. The final report repeats the list, the warning and whether a
+  ticket was filed. With no schema changes none of this appears.
 * If run from any branch other than `develop`: no files are touched at all — the skill stops at Step 1.
 
 == Execution flow
@@ -98,12 +104,16 @@ flowchart TD
     E --> F["Create release_x.y.z branch off develop"]
     F --> G["Bump version via matching\niru-&amp;lt;key&amp;gt;-bump-version skill\n(sync-files: yes)"]
     G --> H["Determine changes since previous tag\n(via change-summarizer agent);\nwrite whats-new.adoc and CHANGELOG.md sections"]
-    H --> I["Show diff summary, then commit"]
+    H --> H2["List schema-evolution changes since\nthe previous tag (change unit paths)"]
+    H2 --> I["Show diff summary, then commit"]
     I --> J{"Confirm push + PR with user"}
     J -- declines --> J1["Stop without pushing"]
     J -- confirmed --> K["Detect repository host (GitHub/Bitbucket/\nAzure DevOps/TFS); push branch;\nopen PR against main/master with release label/tag"]
     K --> L["Invoke iru-pr-description skill\nto fill in the PR body"]
-    L --> M["Report ecosystem, bump-version skill used,\nversions, branch, PR URL, host,\nfiles updated, sync-workflow reminder"]
+    L --> L2{"Schema changes since\nthe previous tag?"}
+    L2 -- yes --> L3["Append Database changes section and\nupdate-before-deploy warning to PR body;\nask whether to file a reminder ticket"]
+    L2 -- no --> M
+    L3 --> M["Report ecosystem, bump-version skill used,\nversions, branch, PR URL, host,\nfiles updated, sync-workflow reminder"]
 ....
 
 == Dependencies
@@ -131,6 +141,11 @@ flowchart TD
 * xref:skills/iru-pr-description.adoc[] — Step 11, passing the release PR's target branch as a `base-branch`
   argument so the description is drafted against the branch the PR actually targets, to draft and fill in the
   release pull request's description once it has been opened in Step 10.
+
+* xref:skills/iru-create-github-issue.adoc[] or xref:skills/iru-create-jira-ticket.adoc[] — Step 11, only when schema
+  changes were found and the user explicitly agrees to file a reminder ticket for the database update; never automatic.
+* xref:skills/iru-database-query-review.adoc[] is not invoked: the database change listing in Step 7 only reads change unit paths from the git diff and uses
+  the same expand/contract conventions as its `reference/query-and-index-review.md`.
 
 `iru-release` does *not* invoke xref:skills/iru-setup-changelog.adoc[] even though both skills touch `CHANGELOG.md`.
 `iru-setup-changelog` is a one-time bootstrap for a repository that has no changelog yet; `iru-release` composes and

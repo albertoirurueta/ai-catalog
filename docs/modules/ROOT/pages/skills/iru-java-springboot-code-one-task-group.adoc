@@ -115,7 +115,7 @@ unverified.
   xref:skills/iru-java-springboot-code-one-task.adoc[].
 * One consolidated validation pass over the bucket, in cheapest-first order — license headers, Javadoc,
   `maven-enforcer-plugin` + ArchUnit module boundaries, scoped unit tests, the 80% unit-only coverage gate, a
-  reactor-wide unit suite, and a Checkstyle/PMD/SpotBugs diff against the Step 1 baseline — followed by the
+  reactor-wide unit suite, and a Checkstyle/PMD/SpotBugs diff against the Step 1 baseline, plus a query and index review (an extra Step 3 gate, via `iru-database-query-review`) when the bucket touches queries or change units — followed by the
   Failsafe integration tests against the Testcontainers stack and, last, the aggregated JaCoCo figure read for
   information. Stages 3.1–3.7 are the gates; 3.8 and 3.9 add information on top of them.
 * Each task's `implementation_plan.md` note finalized — module, **unit-only coverage with the aggregate quoted
@@ -157,7 +157,12 @@ flowchart TD
     S --> T["Step 3.7: Checkstyle/PMD/SpotBugs diff\nvs the Step 1 baseline"]
     T -- new issue --> U["Fix and re-confirm 3.4 and 3.6"]
     U --> T
-    T --> M{"Docker available,\nand any *IT in the reactor?"}
+    T --> QQ{"Bucket touched queries\nor change units?"}
+    QQ -- yes --> QR["Extra Step 3 gate: query and index review\n(iru-database-query-review, sonnet sub-agent)"]
+    QR -- missing index or change unit --> QF["Fix via the owning task; re-check"]
+    QF --> QR
+    QR --> M
+    QQ -- no --> M{"Docker available,\nand any *IT in the reactor?"}
     M -- no --> N["Report integration stage as UNVERIFIED;\nnever as passed. Coverage verdict stands"]
     M -- yes --> O["Step 3.8: mvn verify — Failsafe against\nthe Testcontainers stack, behind the lock"]
     O -- environment failure --> N
@@ -189,6 +194,8 @@ flowchart TD
 * xref:skills/iru-java-coverage.adoc[] — Step 3.5, via `iru-gate-runner`, measuring the 80% gate over a
   Surefire-only run. Falls back to `mvn clean jacoco:prepare-agent test jacoco:report -DskipITs` plus each module's
   own `jacoco.csv` — never the aggregate, which mixes in integration execution data.
+
+* xref:skills/iru-database-query-review.adoc[] — an extra Step 3 gate, in a sonnet sub-agent, after the static-analysis diff and before any container stage, only when the bucket's diff touches queries (Spring Data derived/`@Query` methods, JdbcTemplate, native SQL) or change units (Liquibase, Flyway, Flamingock/Mongock). Follows `reference/query-and-index-review.md` of the task skill and never runs DDL outside the local database. A needed index without a change unit, an index without a change unit, or a redundant index change unit fails the bucket; an index to be applied manually (no migration tool) and "not verifiable locally" are warnings. Skipped if not installed.
 
 Two stages have no catalog skill behind them and run as `mvn` commands through `iru-gate-runner`: the
 module-boundary check (Step 3.3, the enforcer rules plus the ArchUnit test) and the Failsafe integration run

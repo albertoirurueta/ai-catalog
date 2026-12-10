@@ -323,6 +323,49 @@ flowchart LR
 | `+iru-code+`, `+iru-update-docs+` | `+iru-code+` Step 8 forwards the `+AC-DOC+` target, pages and content kinds as `+iru-update-docs+` arguments; Markdown targets get Mermaid fences, `+$$…$$+` equations and relative SVG figures.
 |===
 
+[[query-and-index-review]]
+== Query and index review
+
+Every new or changed database query is reviewed before it ships: explained with the engine's own tool, checked against
+the existing indices, and, when an index is needed, written as a production-safe change unit of the project's
+schema-evolution tool. The workflow lives in `+iru-database-query-review+`; all engine and tool detail is in its
+`+reference/query-and-index-review.md+`, shared byte-identical by every skill that reads it.
+
+[mermaid]
+....
+flowchart LR
+    P["iru-plan\n(Review query plan and indices)"] --> C["Stack task-group skill\n(code, tests)"]
+    C --> G["Sonnet sub-agent\nruns iru-database-query-review"]
+    G --> L["Local database:\nmigrations applied,\nrepresentative volume"]
+    L --> X["Explain each query\n(engine tool)"]
+    X --> V{"Verdict"}
+    V -- needs a new index --> U["Generate change unit\n(migration tool)"]
+    U --> A["Apply locally,\nre-explain"]
+    V -- other verdicts --> R["database-report.md"]
+    A --> R
+    R --> PR["iru-pr-review and\niru-pr-description"]
+    PR --> REL["iru-release:\nwarning to update the\ndatabase model before deploying"]
+....
+
+* **Workflow**: `+iru-plan+` adds a review sub-task to database work; the stack task-group skills run
+`+iru-database-query-review+` once per group in a sonnet sub-agent (not `+iru-gate-runner+`, which cannot write
+files), passing the stack in its arguments; the skill starts the project's local database,
+explains each query, decides a verdict per query (`+appropriate index+`, `+needs a new index → added+`,
+`+needs a new index → to be applied manually+`, `+full scan accepted+`, `+not verifiable+`) and appends one block per query to `+database-report.md+`, which the user should verify. A
+needed index without a change unit, or a change unit that creates a redundant index, fails the gate; an index to be
+applied manually (no migration tool) and `+not verifiable+` (for example no Docker) are only warnings.
+* **Environments**: local only by default. Other environments are checked only when the user names them
+(`+env: <name>+`), read-only, through a connected database MCP or a connection the user provides: catalogue queries
+and plan-only explain, never DDL or writes, and the skill never asks for or stores credentials. Generated change units
+are never run against a non-local environment.
+* **Migration-tool mapping**: the index is written in the detected tool (Liquibase, Flyway, Mongock or Flamingock,
+Alembic, Django migrations, EF Core, Prisma, TypeORM, Laravel, Doctrine), non-transactional and concurrent where the
+engine requires it, idempotent, reversible and never an edit of an applied unit; with no migration tool the
+`+CREATE INDEX+` is written to the report as "to be applied manually". Destructive changes follow expand/contract.
+* **Release warning**: `+iru-pr-description+` adds a run-before-deploy note, and `+iru-release+` carries the
+warning to update the database model before deploying the release, applying expand changes (new indices) before the
+rollout and contract changes (drops) after it.
+
 == Agents (`+.claude/agents/<name>.md+`)
 
 This repository defines four custom agents for its most-duplicated sub-agent shapes:

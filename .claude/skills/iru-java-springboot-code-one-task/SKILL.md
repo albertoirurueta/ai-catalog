@@ -36,6 +36,7 @@ routes you to the rest — then read only what it points at for this task. The r
 | `reference/code-style.md` | **Always** — records, Lombok, MapStruct-versus-manual, `final`, `var`, Javadoc. |
 | `reference/ddd-tactical-patterns.md` | The task touches `domain`: an entity, value object, aggregate, domain service, domain event, or domain exception. |
 | `reference/solid.md` | The task introduces or changes an interface, adds a branch on type, or grows an existing class's responsibilities. |
+| `reference/persistence.md` | The task adds or changes an entity mapping, a repository method, a `@Query`, or a schema change or index (Liquibase, Flyway, Flamingock). A task that adds or changes a query also reads `reference/query-and-index-review.md`. |
 | `reference/distributed-patterns.md` | The task involves Kafka, a second datastore, or anything the plan calls eventually consistent, a projection, an outbox, a saga, or a compensating action. |
 
 Don't read the optional files speculatively — for a one-line change inside an existing adapter, the three

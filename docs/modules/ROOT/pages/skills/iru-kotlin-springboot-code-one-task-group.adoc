@@ -20,7 +20,7 @@ tasks and tasks sharing build-file changes are sequenced.
 It then validates the entire bucket in one pass, every check delegated to an `iru-gate-runner` agent: license
 headers, KDoc plus a Dokka build (and Javadoc for Java files), structural checks for hexagonal reactors (enforcer
 banned dependencies, ArchUnit, Gradle project-dependency direction), scoped unit tests, an 80% unit-only coverage gate,
-the full unit suite, and static analysis diffed against the baseline. Last comes the Testcontainers-backed integration
+the full unit suite, static analysis diffed against the baseline, and, when the bucket touches queries or change units, a query and index review (`iru-database-query-review`). Last comes the Testcontainers-backed integration
 stage (Maven Failsafe `verify` or the detected Gradle integration task), serialized repository-wide behind an atomic
 `mkdir`-based `.integration-test.lock` (owner file, stale after 60 minutes, bounded wait of about 45 minutes,
 released on every exit path, single-threaded). Integration tests never satisfy the coverage gate; the aggregate figure is
@@ -64,6 +64,7 @@ any relevant "Current code state" context.
   informational aggregate coverage figure.
 * `implementation_plan.md` with each task's checkbox checked and its "group validation pending" note replaced by the
   final outcome (unit-only coverage reported separately from the aggregate).
+* When queries or change units changed: a query and index review (via `iru-database-query-review`) confirming every query on a non-trivial table has a suitable index and every new index has a change unit; an index to be applied manually (no migration tool) and "not verifiable locally" are recorded as warnings.
 * A bucket summary for the caller: detected shape, per-task results, structural result, static-analysis findings,
   accepted coverage exceptions, integration result, lock behavior, build-configuration findings and blockers.
 
@@ -85,7 +86,11 @@ flowchart TD
     V3a --> V4
     V4 -- failure traced to a task --> FIX["Fix that task; re-run affected checks"]
     FIX --> V4
-    V4 --> D{"Docker available and IT tests exist?"}
+    V4 --> VQ{"Queries or change units touched?"}
+    VQ -- yes --> VQ1["Extra Step 3 gate: query and index review\n(iru-database-query-review)"]
+    VQ1 -- missing index or change unit --> FIX
+    VQ1 --> D
+    VQ -- no --> D{"Docker available and IT tests exist?"}
     D -- no --> U["Integration stage reported unverified"]
     D -- yes --> L["3.8a: acquire .integration-test.lock\nwait or break stale lock"]
     L -- wait timeout --> U
@@ -113,6 +118,7 @@ Each of the following runs via the xref:agents/iru-gate-runner.adoc[`iru-gate-ru
 * xref:skills/iru-java-javadoc.adoc[] — Step 3.2, Javadoc for touched Java files.
 * xref:skills/iru-java-test.adoc[] — Steps 3.4 and 3.6, scoped and full unit suites (Maven or Gradle).
 * xref:skills/iru-java-coverage.adoc[] — Step 3.5, the unit-only 80% coverage gate (JaCoCo or Kover).
+* xref:skills/iru-database-query-review.adoc[] — the query and index review gate (an extra Step 3 gate, after the code-quality check and before any container stage), only when the bucket's diff touches queries (Spring Data derived/`@Query` methods, JdbcTemplate, native SQL) or change units (Liquibase, Flyway, Flamingock/Mongock); follows `reference/query-and-index-review.md` of the task skill and runs DDL only against the local database. A needed index without a change unit, an index without a change unit, or a redundant index change unit fails the bucket; an index to be applied manually (no migration tool) and "not verifiable locally" are warnings. Skipped if not installed.
 
 === Invoked by
 

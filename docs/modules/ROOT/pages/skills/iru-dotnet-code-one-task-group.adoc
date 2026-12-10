@@ -7,7 +7,7 @@ NOTE: This documentation was generated with the assistance of AI. Please report 
 Implement one bucket of .NET/C# tasks from a plan's task group end to end: capture a single pre-change quality
 baseline, run `iru-dotnet-code-one-task` once per task (in parallel when the group allows it), then validate the
 entire bucket once — license headers, XML doc comments, scoped tests, coverage, a full-suite run, and a
-code-quality regression check.
+code-quality regression check (and, when the bucket touches queries or mappings, a query and index review).
 
 == Purpose
 
@@ -111,7 +111,7 @@ flowchart TD
     C -- no --> E["Step 2: invoke dotnet-code-one-task\nfor each task, one at a time"]
     D --> F["Confirm/backfill each task's box\n(set by dotnet-code-one-task itself); notify user"]
     E --> F
-    F --> G["Step 3: validate the whole bucket once —\nlicense headers, XML doc comments,\nscoped tests, coverage, full suite,\nquality vs. baseline;\nCLI tools: Core-only coverage,\n3.7 Native AOT publish, 3.8 CLI reference,\n3.9 terminal UI stage if Tui touched"]
+    F --> G["Step 3: validate the whole bucket once —\nlicense headers, XML doc comments,\nscoped tests, coverage, full suite,\nquality vs. baseline;\nquery/index review if queries or\nEF Core migrations/HasIndex touched;\nCLI tools: Core-only coverage,\n3.7 Native AOT publish, 3.8 CLI reference,\n3.9 terminal UI stage if Tui touched"]
     G -- failure traced to a task --> H["Fix that task's implementation;\nre-run the affected check(s)"]
     H --> G
     G -- clean --> I["Step 4: finalize each task's note\nwith final outcome; notify user"]
@@ -139,6 +139,10 @@ so verbose report output stays out of this skill's own context:
   run; for a terminal-UI bucket, also the `ui` selector run (Step 3.9).
 * xref:skills/iru-dotnet-coverage.adoc[] — Step 3, coverage for every changed/new class in the bucket (CLI tools:
   Core classes only).
+* xref:skills/iru-database-query-review.adoc[] — Step 3, extra gate after the code-quality item and before any container or
+  integration stage, only when the bucket touched queries (LINQ over EF Core, raw SQL) or change units (EF Core
+  `Migrations/`, `HasIndex` mappings); a needed index without a migration, an index without a migration, or a migration that creates a redundant index fails the bucket; an index to be applied manually (no migration tool) and "not verifiable locally" are warnings.
+  Skipped if the skill is unavailable.
 
 For CLI-shaped projects the Native AOT publish check (Step 3, item 7) is also delegated to
 xref:agents/iru-gate-runner.adoc[`iru-gate-runner`], as a full project build (`dotnet publish`), not a catalog skill.

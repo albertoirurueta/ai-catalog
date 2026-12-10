@@ -36,6 +36,9 @@ framework-free `src/<Tool>.Core/` (logic, exit codes, output, terminal policy) w
   `reference/ui-implementation.md`. Their rules apply on top of Steps 2–3 below.
 - **Anything else** (library, service, plain console app): read nothing from `reference/` — Steps 1–6 are the whole
   guidance.
+- **Any shape, when the task adds or changes an EF Core mapping, a query or a schema change**: also read
+  `reference/persistence.md` and `reference/query-and-index-review.md` (explain the query, decide on an index, ship it
+  as an EF Core migration).
 
 ## Step 1 — Re-check the current code state
 

@@ -303,6 +303,23 @@ cheapest first; **3.1–3.8 gate the bucket, 3.9 runs only once they pass**:
    Release it on **every** exit path — pass, failure, environment failure, a blocked task, a user interrupt, or a
    hard stop. If you took the lock, you own releasing it before this skill returns.
 
+### Query and index review — an extra Step 3 gate
+
+Run this once for the bucket, after the code-quality item and before any container/integration stage, **only when the
+bucket's diff touches queries (TypeORM/Prisma/Mongoose/Drizzle/MikroORM calls, raw SQL) or change units (TypeORM migrations, `prisma/migrations/`, `@@index`)**; otherwise skip it with a one-line note. Dispatch it to a general-purpose sub-agent on the
+coding tier, not `iru-gate-runner` (the review writes change units and `database-report.md`, and that runner has no
+Write/Edit tools): `Agent({description: "Review queries and indices for task group", model: "sonnet", prompt: "Invoke
+Skill({skill: \"iru-database-query-review\", args: \"<files the bucket changed> stack: <the Database: and Schema
+migrations: lines of the iru-explore report or the plan's Current code state>\"}) (add `env: <names>` only if the user
+named further environments). Do not ask the user anything. Report back only the compact summary: queries reviewed,
+verdict counts, change units created, environments checked, anything not verifiable and why, and the gate
+outcome."})`. It follows `reference/query-and-index-review.md` of this stack's task skill and never runs DDL outside the
+local database. The gate outcome is the one reference section 6 defines: a needed index without a change unit, an
+index without a change unit, or a change unit that creates a redundant index fails the bucket like any other gate
+(trace it to the owning task, fix it, re-run the affected gates and re-check); an index "to be applied manually" (no
+migration tool) and "not verifiable" (no local database could start) are warnings to record for Step 4 and the report.
+Skip this item if `iru-database-query-review` is unavailable in this repository.
+
 ## Step 4 — Finalize progress notes and notify the user
 
 Confirm the e2e lock is released (3.9b); if a failure path skipped the release, release it now — this skill must

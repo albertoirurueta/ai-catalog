@@ -10,7 +10,7 @@ Implement one bucket of FastAPI tasks from a plan's task group end to end: one q
 
 `iru-fastapi-code-one-task-group` is the FastAPI counterpart to `iru-nestjs-code-one-task-group` and `iru-php-code-one-task-group`, built on the shared Python gate skills (`iru-python-test`, `-coverage`, `-code-quality`, `-docstrings`), each run through an `iru-gate-runner` agent. Step 1 detects the runner prefix, layout, persistence stack, sync versus async, Alembic, the fast versus `integration` test split, wired quality tools and Docker availability, and captures one pre-change quality baseline. It then implements each task through `iru-fastapi-code-one-task` (in parallel agents when allowed, except tasks sharing `main.py`, `dependencies.py`, a model module or `conftest.py`, or each adding an Alembic revision).
 
-Step 3 validates cheapest first: license headers, docstrings, scoped fast tests, optional import boundaries, an 80% coverage gate measured from container-free tests alone, the full fast suite, Ruff plus mypy/pyright (plus Bandit) diffed against the baseline, an app-import and OpenAPI-build smoke check with a single-head Alembic check, and last the container-backed stage behind the atomic `mkdir`-based `.integration-test.lock` (stale after 60 minutes, bounded ~45-minute wait, released on every exit path). That stage runs `iru-python-test integration` and, when models or migrations changed, an `alembic upgrade`, `check` and `downgrade` round trip against a throwaway PostgreSQL. Integration results never count toward coverage, and a stage needing Docker when it is unavailable is reported unverified.
+Step 3 validates cheapest first: license headers, docstrings, scoped fast tests, optional import boundaries, an 80% coverage gate measured from container-free tests alone, the full fast suite, Ruff plus mypy/pyright (plus Bandit) diffed against the baseline, an app-import and OpenAPI-build smoke check with a single-head Alembic check, a query and index review (`iru-database-query-review`) when the bucket touches queries or Alembic revisions, and last the container-backed stage behind the atomic `mkdir`-based `.integration-test.lock` (stale after 60 minutes, bounded ~45-minute wait, released on every exit path). That stage runs `iru-python-test integration` and, when models or migrations changed, an `alembic upgrade`, `check` and `downgrade` round trip against a throwaway PostgreSQL. Integration results never count toward coverage, and a stage needing Docker when it is unavailable is reported unverified.
 
 == Purpose group
 
@@ -46,6 +46,7 @@ Shipped by the `iru-python` plugin of the `ai-catalog` marketplace (install with
 * Container-free test coverage of at least 80% lines for changed or new production files, never satisfied by integration tests.
 * No new Ruff, mypy/pyright or Bandit issues versus the baseline, an app that imports with an OpenAPI schema that builds, and a single Alembic head.
 * `implementation_plan.md` with each task's checkbox checked and its note replaced by the final outcome, quoting the container-free coverage, the integration result and the Alembic result separately.
+* When queries or Alembic revisions changed: a query and index review (via `iru-database-query-review`) confirming every query on a non-trivial table has a suitable index and every new index has an Alembic revision; an index to be applied manually (no migration tool) and "not verifiable locally" are recorded as warnings.
 * A bucket report to the caller: detected shape, per-task results, accepted coverage exceptions, type-check and security findings, the smoke check, the container-backed outcome (passed, fixed, unverified with reason, or no integration selection), lock behavior, and any blocked task.
 
 == Execution flow
@@ -70,7 +71,12 @@ flowchart TD
     G6 --> G7{"3.7 new Ruff, mypy or Bandit\nissues vs baseline?"}
     G7 -- yes --> G7b["Fix, re-run 3.3 and 3.6"]
     G7b --> G7
-    G7 -- no --> G8["3.8 app import, OpenAPI build,\nAlembic heads"]
+    G7 -- no --> GQ{"Bucket touched queries\nor Alembic revisions?"}
+    GQ -- yes --> GQ1["Extra Step 3 gate: query and index review\n(iru-database-query-review, sonnet sub-agent)"]
+    GQ1 -- missing index or change unit --> GQ2["Fix via the owning task, re-check"]
+    GQ2 --> GQ1
+    GQ1 --> G8
+    GQ -- no --> G8["3.8 app import, OpenAPI build,\nAlembic heads"]
     G8 --> H{"Integration selection or migrations,\nand Docker available?"}
     H -- no --> H1["Report container-backed stage\nskipped or unverified"]
     H -- yes --> I["3.9a: acquire mkdir lock\n(wait, break stale, or time out)"]
@@ -95,6 +101,7 @@ Each of the following is invoked via the xref:agents/iru-gate-runner.adoc[`iru-g
 * xref:skills/iru-python-docstrings.adoc[] — Step 3.2, docstrings for the production files.
 * xref:skills/iru-python-test.adoc[] — Steps 3.3, 3.6 and 3.9, scoped fast tests, the full fast suite and the integration run.
 * xref:skills/iru-python-coverage.adoc[] — Step 3.5, container-free coverage for the bucket's changed files.
+* xref:skills/iru-database-query-review.adoc[] — the query and index review gate (an extra Step 3 gate, after the code-quality check and before any container stage), only when the bucket's diff touches queries (SQLModel/SQLAlchemy `select`, raw SQL) or Alembic revisions; follows `reference/query-and-index-review.md` of the task skill and runs DDL only against the local database. A needed index without a change unit, an index without a change unit, or a redundant index change unit fails the bucket; an index to be applied manually (no migration tool) and "not verifiable locally" are warnings. Skipped if not installed.
 
 === Invoked by
 

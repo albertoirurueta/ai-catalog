@@ -382,6 +382,23 @@ Build the module list from every module the bucket's tasks touched, and reuse it
    the payoff of gating on unit coverage — **nothing about the bucket's coverage verdict changes**. Never re-run
    `verify` here to refresh the aggregate; that is 3.8's run, and it needs 3.8a's lock.
 
+### Query and index review — an extra Step 3 gate
+
+Run this once for the bucket, after the code-quality item and before any container/integration stage, **only when the
+bucket's diff touches queries (Spring Data derived/`@Query` methods, JdbcTemplate, native SQL) or change units (Liquibase changelogs, Flyway migrations, Flamingock/Mongock change units)**; otherwise skip it with a one-line note. Dispatch it to a general-purpose sub-agent on the
+coding tier, not `iru-gate-runner` (the review writes change units and `database-report.md`, and that runner has no
+Write/Edit tools): `Agent({description: "Review queries and indices for task group", model: "sonnet", prompt: "Invoke
+Skill({skill: \"iru-database-query-review\", args: \"<files the bucket changed> stack: <the Database: and Schema
+migrations: lines of the iru-explore report or the plan's Current code state>\"}) (add `env: <names>` only if the user
+named further environments). Do not ask the user anything. Report back only the compact summary: queries reviewed,
+verdict counts, change units created, environments checked, anything not verifiable and why, and the gate
+outcome."})`. It follows `reference/query-and-index-review.md` of this stack's task skill and never runs DDL outside the
+local database. The gate outcome is the one reference section 6 defines: a needed index without a change unit, an
+index without a change unit, or a change unit that creates a redundant index fails the bucket like any other gate
+(trace it to the owning task, fix it, re-run the affected gates and re-check); an index "to be applied manually" (no
+migration tool) and "not verifiable" (no local database could start) are warnings to record for Step 4 and the report.
+Skip this item if `iru-database-query-review` is unavailable in this repository.
+
 ## Step 4 — Finalize progress notes and notify the user
 
 Once Step 3 passes clean (or leaves only explicitly-accepted issues), update each task's note in

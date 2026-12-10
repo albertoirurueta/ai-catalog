@@ -51,6 +51,8 @@ Shipped by the `iru-core` plugin of the `ai-catalog` marketplace (install with `
 
 * Each task in the bucket implemented via `iru-database-code-one-task`, one at a time, in the plan's order —
   queries generated and, where a matching database MCP is connected, the read-only ones executed.
+* Per task, its index verdicts (`appropriate index`, `needs a new index → added`, `needs a new index → to be applied manually`, `full scan accepted`, `not verifiable`) and the change
+  units or manual `CREATE INDEX` statements it produced, recorded and summarised for the bucket.
 * `database-report.md` at the repository root, appended to once per task, with a standing reminder to verify
   its contents and that whether to commit it is a decision for a later step.
 * `implementation_plan.md` updated once every task has been attempted: each completed task's (and its
@@ -58,8 +60,8 @@ Shipped by the `iru-core` plugin of the `ai-catalog` marketplace (install with `
   unchecked with its blocker noted instead.
 * A user-facing notification summarizing the bucket's outcome — which tasks completed, and which (if any) are
   blocked and why — repeating the `database-report.md` verify/commit reminder if any task touched it.
-* A summary handed back to the caller (`iru-code-one-task-group`): per task, the queries generated/executed and
-  whether it finished or blocked.
+* A summary handed back to the caller (`iru-code-one-task-group`): per task, the queries generated/executed,
+  the index verdicts and change units per bucket, and whether it finished or blocked.
 * No pre-change quality baseline, and no bucket-wide test/coverage/quality validation — unlike
   xref:skills/iru-java-code-one-task-group.adoc[`iru-java-code-one-task-group`]/
   xref:skills/iru-dotnet-code-one-task-group.adoc[`iru-dotnet-code-one-task-group`].
@@ -72,7 +74,7 @@ flowchart TD
     A["Start /database-code-one-task-group\n(bucket text)"] --> B["For each task, in plan order:\ninvoke database-code-one-task"]
     B --> C{Task reported blocked?}
     C -- yes --> D["Record blocker;\ncontinue to next task"]
-    C -- no --> E["Record queries generated/executed\n+ database-report.md updated;\ncontinue to next task"]
+    C -- no --> E["Record queries generated/executed,\nindex verdicts + change units,\ndatabase-report.md updated;\ncontinue to next task"]
     D --> F{More tasks in bucket?}
     E --> F
     F -- yes --> B

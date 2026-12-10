@@ -31,6 +31,7 @@
 ** xref:skills/iru-create-jira-ticket.adoc[]
 ** xref:skills/iru-database-code-one-task.adoc[]
 ** xref:skills/iru-database-code-one-task-group.adoc[]
+** xref:skills/iru-database-query-review.adoc[]
 ** xref:skills/iru-django-code-one-task.adoc[]
 ** xref:skills/iru-django-code-one-task-group.adoc[]
 ** xref:skills/iru-dotnet-bump-version.adoc[]

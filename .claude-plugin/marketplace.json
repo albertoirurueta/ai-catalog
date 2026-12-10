@@ -22,6 +22,7 @@
         "./.claude/skills/iru-create-jira-ticket",
         "./.claude/skills/iru-database-code-one-task",
         "./.claude/skills/iru-database-code-one-task-group",
+        "./.claude/skills/iru-database-query-review",
         "./.claude/skills/iru-draft-github-issue",
         "./.claude/skills/iru-explore",
         "./.claude/skills/iru-functional-definition",

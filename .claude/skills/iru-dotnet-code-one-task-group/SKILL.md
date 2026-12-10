@@ -2,7 +2,7 @@
 name: iru-dotnet-code-one-task-group
 description: "Invoked as /iru-dotnet-code-one-task-group <bucket text> (the group's tasks, Parallelizable verdict, code-state context) via Skill. Implements one .NET/C# (not Windows desktop) task bucket: one quality baseline, iru-dotnet-code-one-task per task (parallel when allowed), then validates the bucket once (license, XML docs, tests, 80% coverage, quality, CLI AOT and UI stages) and finalizes checkboxes."
 model: sonnet
-allowed-tools: Read Edit Write Bash(dotnet *) Bash(git status *) Bash(git diff *) Bash(git log *) Bash(find *) Bash(grep *) Bash(ls *) Bash(uname *) Skill Agent
+allowed-tools: Read Edit Write Bash(dotnet *) Bash(docker *) Bash(git status *) Bash(git diff *) Bash(git log *) Bash(find *) Bash(grep *) Bash(ls *) Bash(uname *) Skill Agent
 ---
 
 # Implement one task-group bucket (.NET)
@@ -177,6 +177,23 @@ not once per task:
    `iru-dotnet-code-quality` is unavailable in this repository.
 7. **Native AOT publish check**, 8. **generated CLI reference** and 9. **terminal UI stage** — CLI shape only, under
    the conditions and with the commands given in "Command-line tools (CLI shape)" above.
+
+### Query and index review — an extra Step 3 gate
+
+Run this once for the bucket, after the code-quality item and before any container/integration stage, **only when the
+bucket's diff touches queries (LINQ over EF Core, raw SQL) or change units (EF Core `Migrations/`, `HasIndex` mappings)**; otherwise skip it with a one-line note. Dispatch it to a general-purpose sub-agent on the
+coding tier, not `iru-gate-runner` (the review writes change units and `database-report.md`, and that runner has no
+Write/Edit tools): `Agent({description: "Review queries and indices for task group", model: "sonnet", prompt: "Invoke
+Skill({skill: \"iru-database-query-review\", args: \"<files the bucket changed> stack: <the Database: and Schema
+migrations: lines of the iru-explore report or the plan's Current code state>\"}) (add `env: <names>` only if the user
+named further environments). Do not ask the user anything. Report back only the compact summary: queries reviewed,
+verdict counts, change units created, environments checked, anything not verifiable and why, and the gate
+outcome."})`. It follows `reference/query-and-index-review.md` of this stack's task skill and never runs DDL outside the
+local database. The gate outcome is the one reference section 6 defines: a needed index without a change unit, an
+index without a change unit, or a change unit that creates a redundant index fails the bucket like any other gate
+(trace it to the owning task, fix it, re-run the affected gates and re-check); an index "to be applied manually" (no
+migration tool) and "not verifiable" (no local database could start) are warnings to record for Step 4 and the report.
+Skip this item if `iru-database-query-review` is unavailable in this repository.
 
 ## Step 4 — Finalize progress notes and notify the user
 

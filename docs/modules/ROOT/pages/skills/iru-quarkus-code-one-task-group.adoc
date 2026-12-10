@@ -71,6 +71,9 @@ relevant "Current code state" context.
   `quarkus-jacoco` component-test data merged from a separate file where present) or Kover.
 * A container-stage result (Maven `verify -DskipITs=false`, or Gradle `test` plus `quarkusIntTest`): passed, failed and
   fixed, or unverified with the reason (Docker unavailable, lock held by another group).
+* A query and index review result, when the bucket's diff touches queries (Panache `find`/`list`, HQL, native SQL) or
+  change units (Flyway migrations, Liquibase changelogs): queries reviewed, verdict counts, change units created,
+  environments checked, and anything not verifiable (no local database), recorded as a warning rather than a failure.
 * An aggregate coverage figure reported for information only.
 * `implementation_plan.md` with each task's checkbox checked, first with a "group validation pending" note and then
   with the final unit-stage coverage and container-stage outcome.
@@ -100,7 +103,10 @@ flowchart TD
     L -- below gate --> L2["Add unit tests via owning task"]
     L2 --> K
     L --> M["Step 3.6-3.7: full unit-stage suite,\nstatic analysis vs. baseline"]
-    M --> N{"Docker available and\ncontainer stage non-empty?"}
+    M --> DB{"Diff touches queries\nor change units?"}
+    DB -- yes --> DB2["Step 3 query and index review gate\nvia iru-database-query-review;\nmissing index or change unit fails the bucket"]
+    DB -- no --> N
+    DB2 --> N{"Docker available and\ncontainer stage non-empty?"}
     N -- no --> R["Report container stage\nunverified or empty"]
     N -- yes --> O["Step 3.8a: acquire .integration-test.lock\n(wait, break stale, or time out)"]
     O --> P["Step 3.8: run container stage once"]
@@ -128,6 +134,8 @@ Each of the following runs via the xref:agents/iru-gate-runner.adoc[`iru-gate-ru
 * xref:skills/iru-kotlin-kdoc.adoc[] — Step 3.2, KDoc and Dokka for Kotlin classes.
 * xref:skills/iru-java-test.adoc[] — Steps 3.4 and 3.6, scoped and full unit-stage tests, and the container stage in
   Step 3.8 when installed.
+* xref:skills/iru-database-query-review.adoc[] — the extra Step 3 gate after static analysis and before the container stage, only when the bucket's diff
+  touches queries or change units and the skill is available in the repository.
 * xref:skills/iru-java-coverage.adoc[] — Step 3.5, the unit-stage coverage gate, and Step 3.9, aggregate coverage.
 
 === Invoked by
