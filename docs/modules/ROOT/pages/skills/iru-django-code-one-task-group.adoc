@@ -12,6 +12,8 @@ Implement one bucket of Django tasks from a plan's task group end to end, in any
 
 Step 3 validates the bucket once, cheapest first, every check delegated to an `iru-gate-runner` agent: license headers, docstrings, the Django framework checks (`manage.py check`, `makemigrations --check --dry-run` with migration-conflict detection, `spectacular --validate` when drf-spectacular is installed, and `check --deploy` as information), scoped fast tests, an 80% line-coverage gate measured from container-free tests alone, the full fast suite, Ruff/mypy (plus Bandit, djLint, django-upgrade when configured) diffed against the baseline, and last the integration tier behind the atomic `mkdir`-based `.integration-test.lock` (stale after 60 minutes, bounded ~45-minute wait, released on every exit path). An integration stage that cannot run is reported unverified, never silently skipped, and never affects the coverage verdict.
 
+When the bucket's diff touches queries (ORM querysets, raw SQL) or change units (`*/migrations/`, `Meta.indexes`), an extra Step 3 gate runs once for the bucket, after the code-quality item and before any container or integration stage: it dispatches xref:skills/iru-database-query-review.adoc[] through `iru-gate-runner`. A query on a non-trivial table with no suitable index, or an index without a change unit in the project's migration tool, fails the bucket like any other gate; "not verifiable locally" (no local database could start) is only a warning. Otherwise the gate is skipped with a one-line note, as it is when the skill is unavailable.
+
 For a bucket that touched templates, static assets, template tags or HTML-rendering views, Step 3.10 adds a browser UI stage under the same lock (`iru-python-test ui`: pytest-playwright with `live_server`). It checks that every changed screen and component has a capture in `.ui-screenshots/` for each state × `.ui-quality.yml` direction × theme, and applies the axe accessibility level — `enforce` violations fail the bucket and are fixed in the owning task, `report` ones are listed, `off` is noted. A missing Playwright browser or missing UI test wiring (pytest-playwright, axe-playwright-python, a `ui` marker, `tests/ui/ui_screenshots.py`, `.ui-quality.yml`, detected in Step 1) is reported unverified, never passed. The UI contract is described in xref:guides/building-user-interfaces.adoc[Building user interfaces].
 
 == Purpose group
@@ -49,6 +51,7 @@ Shipped by the `iru-python` plugin of the `ai-catalog` marketplace (install with
 * Clean Django framework checks: `check`, `makemigrations --check` and, when applicable, the drf-spectacular schema validation.
 * Fast tests reaching at least 80% line coverage for the changed/new production files, measured without the integration tier.
 * No new Ruff, mypy/pyright or other configured-tool issues versus the one baseline; security-relevant findings (Ruff `S`, `DJ001`/`DJ006`/`DJ007`) fixed or explicitly accepted.
+* When queries or migrations changed: the query and index review summary (queries reviewed, verdict counts, change units created, environments checked, anything not verifiable), with missing indices fixed in the owning task.
 * For UI work: the browser UI stage outcome — screenshot counts per kind under `.ui-screenshots/`, matrix gaps or malformed names fixed, the accessibility level applied (or "accessibility: opted out" for `none`) and its violations by rule id, or unverified with the reason.
 * `implementation_plan.md` with each task's checkbox checked and its note replaced by the final outcome (fast-test coverage, quality, integration and UI results).
 * A bucket report to the caller: detected shape and the fast/integration selectors, per-task results, framework check results including informational deploy warnings, security findings, accepted coverage exceptions, the integration outcome (passed, fixed, unverified with reason, or no integration tests) and lock behavior, the UI stage outcome and the per-task `Screen › Region › Component` trees, and any blocked task. When `.ui-quality.yml` is missing in a repository that already has UI code, it doesn't assume `enforce`: before the first UI task it asks once, pre-selected from `iru-explore`'s `Accessibility:` line, and writes the file.
@@ -77,7 +80,8 @@ flowchart TD
     G6 --> G7{"3.8 new quality issues\nvs baseline?"}
     G7 -- yes --> G8["Fix, re-run 3.4 and 3.6"]
     G8 --> G7
-    G7 -- no --> H{"Integration tests exist,\nare affected, and environment available?"}
+    G7 -- no --> G9["3.8b: query and index review\n(iru-database-query-review, via iru-gate-runner)\nonly if queries or migrations changed;\nmissing index fails the bucket"]
+    G9 --> H{"Integration tests exist,\nare affected, and environment available?"}
     H -- no --> H1["Report integration stage\nnot applicable or unverified"]
     H -- yes --> I["3.9a: acquire mkdir lock\n(wait, break stale, or time out)"]
     I -- timed out --> H1
@@ -107,6 +111,7 @@ this skill's context:
 * xref:skills/iru-python-docstrings.adoc[] — Step 3.2, docstrings for the production files.
 * xref:skills/iru-python-test.adoc[] — Steps 3.4, 3.6, 3.9 and 3.10, scoped fast tests, the full fast suite, the integration run and, for UI work, the `ui` run (under the lock the skill already holds).
 * xref:skills/iru-python-coverage.adoc[] — Step 3.5, fast-test line coverage for the bucket's targets.
+* xref:skills/iru-database-query-review.adoc[] — the extra Step 3 query and index gate, only when the bucket changed queries or migrations: explains the queries, checks indices locally, and generates index change units (skipped if unavailable).
 
 === Invoked by
 

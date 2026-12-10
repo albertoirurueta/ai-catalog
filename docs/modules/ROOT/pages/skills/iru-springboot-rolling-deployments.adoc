@@ -34,6 +34,11 @@ Five rules govern the skill:
 * **Never delete without asking.** Removing `promote.yml` needs an explicit confirmation.
 * **No credentials, ever.**
 
+Schema changes are not part of a rollout: database migrations run as a separate step before the rollout (expand
+changes before the green version receives traffic, contract changes only after the promotion), never from every
+replica's startup. The skill reads `migrations:` in `springboot-stack.yml`, lists any change units in the working tree
+that the last release lacks, and says they must be applied first (see xref:skills/iru-database-query-review.adoc[]).
+
 Disabling restores the single-job `deploy.yml`, removes `promote.yml` after confirmation, and warns that the rollout
 infrastructure (second target group, traffic pinning, `Rollout` resources, alarms) stays in `infra/` and in the cloud
 until a reviewed `tofu plan` and an `apply` by the user remove it.
@@ -117,6 +122,9 @@ workflows. On ECS every strategy other than `rolling` needs an ALB; the platform
   deployment-branch rule on `prod`, who may promote, the cost note (blue/green temporarily doubles capacity), the
   leftover infrastructure after a disable, and a first real exercise (a `dev` deploy, one promote, one deliberate
   rollback).
+* Pending migrations: the `migrations:` tool, any unreleased change units found, and the reminder that they run as a
+  separate step before the rollout (contract changes after the promotion), including how long the old (blue) version
+  must keep working with the expanded schema.
 
 == Execution flow
 
@@ -134,7 +142,8 @@ flowchart TD
     G -- rollout in progress --> H["Refuse; finish it with promote.yml first"]
     G -- none or confirmed --> I["Edit deploy.rolling after a diff and a yes"]
     F -- no shape change --> I
-    I --> J["Step 4: Run platform then github-workflows\nsub-skills via iru-isolated-skill-executor,\non-existing: update"]
+    I --> I2["Read migrations tool; list unreleased\nchange units that must run before the rollout"]
+    I2 --> J["Step 4: Run platform then github-workflows\nsub-skills via iru-isolated-skill-executor,\non-existing: update"]
     J --> K{"Disable?"}
     K -- yes --> L["Step 5: Restore single-job deploy.yml;\nremove promote.yml only after confirmation;\nwarn about leftover infra"]
     K -- no --> M["Step 6: Report mode, values,\nper-file actions and follow-ups"]
@@ -149,6 +158,8 @@ flowchart TD
 * xref:skills/iru-setup-java-springboot-github-workflows.adoc[] — generates the staged `deploy.yml` and `promote.yml`, or restores the single-job `deploy.yml`.
 
 Both run via the xref:agents/iru-isolated-skill-executor.adoc[`iru-isolated-skill-executor`] agent.
+
+xref:skills/iru-database-query-review.adoc[] is not invoked; the skill applies its migration-ordering rule (separate step before the rollout) when reporting.
 
 === Invoked by
 

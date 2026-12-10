@@ -233,6 +233,18 @@ and the codebase's own architecture and conventions (from Step 5). Look for:
      without explicit `permission_classes`/queryset scoping to the requesting user, or serializers with
      `fields = "__all__"`; settings with a default `SECRET_KEY`/`DEBUG = True` outside local/test; references
      to `auth.User` instead of `settings.AUTH_USER_MODEL`/`get_user_model()`.
+   - **Database queries and indices** (any stack with a database; the rules are in
+     `iru-database-query-review/reference/query-and-index-review.md` when that skill is installed; otherwise apply the
+     list below. A change unit counts as applied when it exists on the PR's base branch or in the latest release tag
+     (`git cat-file -e <tag>:<path>`). Word these two findings exactly as "index declared only in the ORM mapping; add
+     a migration" and "applied change unit edited; add a new change unit instead"): a new or changed query with no plan or index
+     evidence (no explain output, no `database-report.md` entry, no verdict); an index declared only in the ORM mapping
+     (`@Table(indexes)`, `@Indexed`, `Meta.indexes`, `@@index`, `HasIndex`) without a migration or change unit that
+     creates it; a blocking index build on a likely-large table (no `CONCURRENTLY`/online option, no non-transactional
+     change unit); an edited change unit that was already applied (an existing Liquibase changeSet, Flyway `V<n>`,
+     Alembic revision, Django/EF Core/Prisma/TypeORM/Laravel migration modified instead of a new one); a destructive
+     change (drop column/index, rename, type change) not isolated in a contract phase after the code stops using it;
+     missing rollback/down step; non-idempotent index creation.
    - **Next.js**: server/client boundary — `'use client'` placed too high, hooks or browser APIs in Server
      Components, non-serializable props crossing the boundary, server-only modules (secrets, DB) importable from
      client code (no `server-only`); Server Actions without authentication/authorization and input validation

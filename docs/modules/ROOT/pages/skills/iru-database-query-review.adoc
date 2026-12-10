@@ -1,0 +1,118 @@
+= Database Query Review
+:description: Reviews every new or changed database query in a diff: explains it with the engine's own tool, checks indices locally and on named read-only environments, generates production-safe index change units and records verdicts in database-report.md.
+:keywords: iru-database-query-review, claude code skill, database, query plan, explain, index, indices, migrations, liquibase, flyway, alembic, database-report.md
+
+NOTE: This documentation was generated with the assistance of AI. Please report any inaccuracies.
+
+Review the queries a change adds or modifies, decide whether each needs an index, and leave the index as a
+production-safe change unit of the project's schema-evolution tool.
+
+== Purpose
+
+`iru-database-query-review` is the quality gate that sits behind the database-touching code skills. It collects every
+new or changed query in the diff (or in the path, class or query text given as the argument), starts a local database
+with the project's own mechanism, applies every migration and explains each query with the engine's own tool, reading
+the plan to find a root cause such as a full scan or a missing index. It then checks the indices that exist locally and,
+for each environment the user names, on a connected read-only database MCP, reporting missing, redundant-prefix and
+unused indices, and decides a verdict per query: `appropriate index`, `needs a new index → added`, `needs a new index → to be applied manually`, `full scan accepted` or
+`not verifiable`.
+
+For every needed index it writes the index as a change unit of the detected migration tool (Liquibase, Flyway,
+Mongock/Flamingock, Alembic, Django, EF Core, Prisma, TypeORM, Laravel or Doctrine): production-safe, idempotent and
+reversible, never editing an applied unit, with expand/contract for destructive changes. The unit is applied only to the
+local throwaway database; anything for a shared environment is generated only and never executed. All engine-specific
+detail (explain commands, catalogue queries, design rules, safe-build rules, environment policy, report block) lives in
+the skill's `reference/query-and-index-review.md`. Everything lands in `database-report.md`, and the skill never runs
+`git add` or `git commit`.
+
+== Purpose group
+
+xref:index.adoc#group-database[Database Development Tooling]
+
+== Plugin
+
+Shipped by the `iru-core` plugin of the `ai-catalog` marketplace (install with `/plugin install iru-core@ai-catalog`; see xref:guides/plugins.adoc[]).
+
+== Invocation
+
+[source]
+----
+/iru-database-query-review [<path-or-query>] [env: <name>,...]
+----
+
+== Inputs
+
+[cols="1,1,3,2", options="header"]
+|===
+|Argument |Required |Description |Default
+
+|`path-or-query`
+|No
+|A path, a class or a query text to review.
+|The uncommitted and branch-only diff against the base branch.
+
+|`env: <name>,...`
+|No
+|Further environments to check for missing, redundant-prefix and unused indices, read-only, through a connected database MCP or a connection the user provides.
+|Local database only.
+|===
+
+== Outputs
+
+* A verdict per query: `appropriate index`, `needs a new index → added`, `needs a new index → to be applied manually`, `full scan accepted` or `not verifiable` (with the reason), with
+  the plan before and, once an index exists, after it.
+* For each needed index, an index change unit in the detected migration tool, applied only to the local
+  database; when no migration tool is detected, a `CREATE INDEX` statement written into the report as "to be applied
+  manually" and not executed.
+* A list of redundant-prefix and unused indices, and, per named environment, the indices present and missing.
+* One block per query appended to `database-report.md` at the repository root (created if missing, earlier entries never
+  overwritten), with a reminder that the user should verify it before relying on it.
+* A compact summary handed back to the caller: queries reviewed, verdict counts, change units created (paths),
+  environments checked and what was missing, anything `not verifiable`, and the gate outcome (a needed index without a
+  change unit, or an index without a change unit, fails; `not verifiable` is a warning).
+
+== Execution flow
+
+[mermaid]
+....
+flowchart TD
+    A["Start /iru-database-query-review\n(path or query, env)"] --> B["1. Resolve scope: argument or diff;\ncollect new or changed queries"]
+    B --> C{Any queries in scope?}
+    C -- no --> Z["Report: no queries in scope"]
+    C -- yes --> D["Reuse explore Tech stack\n(run explore only if none exists)"]
+    D --> E["2. Start the local database\nand apply every migration"]
+    E --> F{Local database available?}
+    F -- no --> G["Mark every query not verifiable"]
+    F -- yes --> H["3. Explain each query\nwith the engine's tool"]
+    H --> I["4. Check indices locally and on named\nread-only environments; decide verdicts"]
+    I --> J{Needs a new index?}
+    J -- yes --> K["5. Generate index change unit in the\nmigration tool; apply locally and re-explain"]
+    J -- no --> L["6. Write database-report.md"]
+    K --> L
+    G --> L
+    L --> M["7. Report summary and gate outcome\nto caller"]
+....
+
+== Dependencies
+
+=== Invokes
+
+* xref:skills/iru-explore.adoc[] — reused from earlier in the conversation if it already ran, or run fresh otherwise, to
+  learn the database engine, the schema migration tool, local database availability and connected database MCPs.
+
+=== Invoked by
+
+* xref:skills/iru-django-code-one-task-group.adoc[], xref:skills/iru-fastapi-code-one-task-group.adoc[],
+  xref:skills/iru-dotnet-code-one-task-group.adoc[], xref:skills/iru-java-springboot-code-one-task-group.adoc[],
+  xref:skills/iru-kotlin-springboot-code-one-task-group.adoc[], xref:skills/iru-nestjs-code-one-task-group.adoc[],
+  xref:skills/iru-php-code-one-task-group.adoc[] and xref:skills/iru-quarkus-code-one-task-group.adoc[] — as a bucket-wide
+  gate when the bucket's diff touches queries or change units, through the `iru-gate-runner` agent.
+
+=== Related agents
+
+* `iru-gate-runner` — the sub-agent through which the task-group skills run this skill, so only its compact summary
+  reaches their context.
+
+== Source
+
+https://github.com/albertoirurueta/ai-catalog/blob/main/.claude/skills/iru-database-query-review/SKILL.md[`SKILL.md` on GitHub] — the file this page was generated from.

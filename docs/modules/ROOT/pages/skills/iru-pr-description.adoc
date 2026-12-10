@@ -77,6 +77,10 @@ to open a new pull request. When the work resolves a known ticket, the suggested
   concrete changes when there is more than one logical change, with sparing emoji categorization and an
   optional Mermaid diagram (skipped for Bitbucket, which doesn't render it) when a change reshapes control/data
   flow enough to warrant one.
+* When the diff contains schema-evolution changes (Liquibase changelogs, Flyway migrations, Alembic revisions, Django, EF
+  Core, Laravel or Doctrine migrations, Prisma migrations, Mongock or Flamingock change units): a `## Database changes`
+  section listing the change units, the indices created or dropped, and a run-before-deploy note (expand changes before
+  deploying the code, contract changes after it). Omitted when the diff has no such changes.
 * If an existing PR was found and the user confirmed: the PR's body is replaced with the draft using the tool
   matching the detected host (`gh pr edit --body-file` for GitHub; Bitbucket MCP tools or REST API; `az repos pr
   update` or Azure DevOps MCP tools), and its URL is reported.
@@ -95,7 +99,7 @@ flowchart TD
     B2 --> C["Step 2: Determine current branch;\ncheck for changes against that base\n(stat only, not full diff)"]
     C --> D{"Any changes to describe?"}
     D -- no --> Z["Tell user, stop"]
-    D -- yes --> C2["Step 2: Delegate full diff read\n+ drafting to a sub-agent"]
+    D -- yes --> C2["Step 2: Delegate full diff read\n+ drafting to a sub-agent\n(adds a Database changes section\nwhen the diff has schema changes)"]
     C2 --> E["Step 3: Check whether a PR\nalready exists via the host's own tool"]
     E --> F["Step 4: Show the drafted\ndescription to the user"]
     F --> G["Strip/flag Mermaid if host is Bitbucket"]
@@ -117,7 +121,8 @@ flowchart TD
 
 None — `iru-pr-description` is a leaf skill. It only drafts text and, once the user explicitly confirms, runs
 `git` and the host-matching tool directly (`gh`/GitHub MCP tools, Bitbucket MCP tools/REST API, `az repos`/Azure
-DevOps MCP tools); it does not call any other skill in this catalog.
+DevOps MCP tools); it does not call any other skill in this catalog. Its `## Database changes` section follows the conventions of
+xref:skills/iru-database-query-review.adoc[] but is drafted from the diff alone.
 
 === Invoked by
 

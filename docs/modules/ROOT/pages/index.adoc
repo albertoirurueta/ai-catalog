@@ -1,5 +1,5 @@
 = AI Catalog
-:description: 199 Claude Code Skills and 4 agents for Java, Kotlin, PHP, Python, .NET, TypeScript, Rust, Go, mobile, desktop apps and command-line tools.
+:description: 200 Claude Code Skills and 4 agents for Java, Kotlin, PHP, Python, .NET, TypeScript, Rust, Go, mobile, desktop apps and command-line tools.
 :keywords: claude code skills, claude code agents, java and kotlin development, spring boot and quarkus bootstrap, php development, python fastapi django, typescript nestjs nextjs, android and kotlin multiplatform, react native, swift development, windows desktop apps, macos desktop apps, dotnet wpf winui winforms, rust and go development, command-line tools
 
 NOTE: This documentation was generated with the assistance of AI. Please report any inaccuracies.
@@ -240,6 +240,11 @@ features, and where the underlying models genuinely differ.
 |xref:index.adoc#group-database[Database Development Tooling]
 |Implement a bucket of database tasks sequentially, one task at a time — no baseline or bucket-wide validation.
 |xref:skills/iru-database-code-one-task-group.adoc[]
+
+|`iru-database-query-review`
+|xref:index.adoc#group-database[Database Development Tooling]
+|Review the queries a change adds or modifies: explain each one, check indices, generate production-safe index change units and record verdicts in `database-report.md`.
+|xref:skills/iru-database-query-review.adoc[]
 
 |`iru-django-code-one-task`
 |xref:index.adoc#group-python[Python Development Tooling]
@@ -2148,10 +2153,13 @@ migrations, seed data, index changes) from a plan.
 which calls `iru-database-code-one-task` once per task. Unlike its Java/.NET counterparts, this pairing is
 deliberately simpler: tasks are always implemented one at a time, in the plan's order, regardless of the
 bucket's `Parallelizable` verdict (database changes commonly carry a real ordering dependency even when a plan
-doesn't flag one explicitly), and there is no pre-change quality baseline or bucket-wide validation pass — each
-task is trusted to handle its own correctness. `iru-database-code-one-task` generates the queries a task calls for
-(grounded in the real schema via `iru-explore`), executes only the read-only/idempotent ones when a matching
-database MCP is connected, and records everything in `database-report.md`.
+doesn't flag one explicitly), and there is no pre-change quality baseline or generic bucket-wide validation pass —
+each task is trusted to handle its own correctness. `iru-database-code-one-task` generates the queries a task calls for
+(grounded in the real schema via `iru-explore`), explains the read queries and checks their indices, executes only the
+read-only/idempotent ones when a matching database MCP is connected, and records everything in `database-report.md`.
+The query and index review is also available as a standalone gate, `iru-database-query-review`, which the stack
+task-group skills (Spring Boot, Quarkus, PHP, Python, .NET, NestJS) run through `iru-gate-runner` whenever a bucket
+touches queries or change units.
 ====
 
 * xref:skills/iru-database-code-one-task-group.adoc[`iru-database-code-one-task-group`] — implements a bucket of
@@ -2160,6 +2168,10 @@ database MCP is connected, and records everything in `database-report.md`.
 * xref:skills/iru-database-code-one-task.adoc[`iru-database-code-one-task`] — generates the queries a single task
   calls for, executes the read-only ones via a connected database MCP if one exists, and records both in
   `database-report.md`; called once per task by `iru-database-code-one-task-group`.
+* xref:skills/iru-database-query-review.adoc[`iru-database-query-review`] — reviews every new or changed query in a
+  diff: explains it with the engine's own tool, checks indices locally and on named read-only environments, generates
+  production-safe index change units in the project's migration tool and writes verdicts to `database-report.md`; run
+  by the stack task-group skills through `iru-gate-runner`.
 
 [[group-pr]]
 === Pull Request Lifecycle
@@ -2438,6 +2450,12 @@ flowchart LR
     GROUP_CLI_BOOTSTRAP -.-> GROUP_BOOTSTRAP
     GROUP_CLI_BOOTSTRAP -.-> GROUP_SWIFT_BOOTSTRAP
     GROUP_CLI_BOOTSTRAP -.-> GROUP_SWIFT
+    GROUP_TYPESCRIPT -.-> GROUP_DATABASE
+    GROUP_SPRINGBOOT -.-> GROUP_DATABASE
+    GROUP_QUARKUS -.-> GROUP_DATABASE
+    GROUP_PHP -.-> GROUP_DATABASE
+    GROUP_PYTHON -.-> GROUP_DATABASE
+    GROUP_DOTNET -.-> GROUP_DATABASE
 ....
 
 === Repository Bootstrap dependencies
@@ -3022,6 +3040,7 @@ flowchart LR
     TYPESCRIPT_TEST["iru-typescript-test"]
     TYPESCRIPT_TSDOC["iru-typescript-tsdoc"]
     CHECK_LICENSE["iru-check-license"]:::other
+    DATABASE_QUERY_REVIEW["iru-database-query-review"]:::other
     AGT_GATE(("iru-gate-runner\nagent"))
     AGT_ISE(("iru-isolated-skill-executor\nagent"))
     AGT_EXPLORE(("Explore\nagent"))
@@ -3029,6 +3048,7 @@ flowchart LR
     ANDROID_CODE_QUALITY["iru-android-code-quality"]:::other
     ANDROID_TEST["iru-android-test"]:::other
     NESTJS_CODE_ONE_TASK_GROUP -.-> CHECK_LICENSE
+    NESTJS_CODE_ONE_TASK_GROUP -.-> DATABASE_QUERY_REVIEW
     NESTJS_CODE_ONE_TASK_GROUP -.-> NESTJS_CODE_ONE_TASK
     NESTJS_CODE_ONE_TASK_GROUP -.-> TYPESCRIPT_CODE_QUALITY
     NESTJS_CODE_ONE_TASK_GROUP -.-> TYPESCRIPT_COVERAGE
@@ -3186,6 +3206,7 @@ flowchart LR
     KOTLIN_SPRINGBOOT_CODE_ONE_TASK["iru-kotlin-springboot-code-one-task"]
     KOTLIN_SPRINGBOOT_CODE_ONE_TASK_GROUP["iru-kotlin-springboot-code-one-task-group"]
     CHECK_LICENSE["iru-check-license"]:::other
+    DATABASE_QUERY_REVIEW["iru-database-query-review"]:::other
     JAVA_CODE_QUALITY["iru-java-code-quality"]:::other
     JAVA_COVERAGE["iru-java-coverage"]:::other
     JAVA_JAVADOC["iru-java-javadoc"]:::other
@@ -3197,6 +3218,7 @@ flowchart LR
     AGT_ISE(("iru-isolated-skill-executor\nagent"))
     AGT_EXPLORE(("Explore\nagent"))
     JAVA_SPRINGBOOT_CODE_ONE_TASK_GROUP -.-> CHECK_LICENSE
+    JAVA_SPRINGBOOT_CODE_ONE_TASK_GROUP -.-> DATABASE_QUERY_REVIEW
     JAVA_SPRINGBOOT_CODE_ONE_TASK_GROUP -.-> JAVA_CODE_QUALITY
     JAVA_SPRINGBOOT_CODE_ONE_TASK_GROUP -.-> JAVA_COVERAGE
     JAVA_SPRINGBOOT_CODE_ONE_TASK_GROUP -.-> JAVA_JAVADOC
@@ -3204,6 +3226,7 @@ flowchart LR
     JAVA_SPRINGBOOT_CODE_ONE_TASK_GROUP -.-> JAVA_TEST
     JAVA_SPRINGBOOT_PERFORMANCE_TESTS --> EXPLORE
     KOTLIN_SPRINGBOOT_CODE_ONE_TASK_GROUP -.-> CHECK_LICENSE
+    KOTLIN_SPRINGBOOT_CODE_ONE_TASK_GROUP -.-> DATABASE_QUERY_REVIEW
     KOTLIN_SPRINGBOOT_CODE_ONE_TASK_GROUP -.-> JAVA_CODE_QUALITY
     KOTLIN_SPRINGBOOT_CODE_ONE_TASK_GROUP -.-> JAVA_COVERAGE
     KOTLIN_SPRINGBOOT_CODE_ONE_TASK_GROUP -.-> JAVA_JAVADOC
@@ -3228,6 +3251,7 @@ flowchart LR
     QUARKUS_CODE_ONE_TASK["iru-quarkus-code-one-task"]
     QUARKUS_CODE_ONE_TASK_GROUP["iru-quarkus-code-one-task-group"]
     CHECK_LICENSE["iru-check-license"]:::other
+    DATABASE_QUERY_REVIEW["iru-database-query-review"]:::other
     JAVA_CODE_QUALITY["iru-java-code-quality"]:::other
     JAVA_COVERAGE["iru-java-coverage"]:::other
     JAVA_JAVADOC["iru-java-javadoc"]:::other
@@ -3237,6 +3261,7 @@ flowchart LR
     AGT_GATE(("iru-gate-runner\nagent"))
     AGT_ISE(("iru-isolated-skill-executor\nagent"))
     QUARKUS_CODE_ONE_TASK_GROUP -.-> CHECK_LICENSE
+    QUARKUS_CODE_ONE_TASK_GROUP -.-> DATABASE_QUERY_REVIEW
     QUARKUS_CODE_ONE_TASK_GROUP -.-> JAVA_CODE_QUALITY
     QUARKUS_CODE_ONE_TASK_GROUP -.-> JAVA_COVERAGE
     QUARKUS_CODE_ONE_TASK_GROUP -.-> JAVA_JAVADOC
@@ -3262,9 +3287,11 @@ flowchart LR
     PHP_PHPDOC["iru-php-phpdoc"]
     PHP_TEST["iru-php-test"]
     CHECK_LICENSE["iru-check-license"]:::other
+    DATABASE_QUERY_REVIEW["iru-database-query-review"]:::other
     AGT_GATE(("iru-gate-runner\nagent"))
     AGT_ISE(("iru-isolated-skill-executor\nagent"))
     PHP_CODE_ONE_TASK_GROUP -.-> CHECK_LICENSE
+    PHP_CODE_ONE_TASK_GROUP -.-> DATABASE_QUERY_REVIEW
     PHP_CODE_ONE_TASK_GROUP -.-> PHP_CODE_ONE_TASK
     PHP_CODE_ONE_TASK_GROUP -.-> PHP_CODE_QUALITY
     PHP_CODE_ONE_TASK_GROUP -.-> PHP_COVERAGE
@@ -3290,15 +3317,18 @@ flowchart LR
     PYTHON_DOCSTRINGS["iru-python-docstrings"]
     PYTHON_TEST["iru-python-test"]
     CHECK_LICENSE["iru-check-license"]:::other
+    DATABASE_QUERY_REVIEW["iru-database-query-review"]:::other
     AGT_GATE(("iru-gate-runner\nagent"))
     AGT_ISE(("iru-isolated-skill-executor\nagent"))
     FASTAPI_CODE_ONE_TASK_GROUP -.-> CHECK_LICENSE
+    FASTAPI_CODE_ONE_TASK_GROUP -.-> DATABASE_QUERY_REVIEW
     FASTAPI_CODE_ONE_TASK_GROUP -.-> FASTAPI_CODE_ONE_TASK
     FASTAPI_CODE_ONE_TASK_GROUP -.-> PYTHON_CODE_QUALITY
     FASTAPI_CODE_ONE_TASK_GROUP -.-> PYTHON_COVERAGE
     FASTAPI_CODE_ONE_TASK_GROUP -.-> PYTHON_DOCSTRINGS
     FASTAPI_CODE_ONE_TASK_GROUP -.-> PYTHON_TEST
     DJANGO_CODE_ONE_TASK_GROUP -.-> CHECK_LICENSE
+    DJANGO_CODE_ONE_TASK_GROUP -.-> DATABASE_QUERY_REVIEW
     DJANGO_CODE_ONE_TASK_GROUP -.-> DJANGO_CODE_ONE_TASK
     DJANGO_CODE_ONE_TASK_GROUP -.-> PYTHON_CODE_QUALITY
     DJANGO_CODE_ONE_TASK_GROUP -.-> PYTHON_COVERAGE
@@ -3327,11 +3357,13 @@ flowchart LR
     DOTNET_GENERATE_ALL_TESTS["iru-dotnet-generate-all-tests"]
     DOTNET_TEST["iru-dotnet-test"]
     CHECK_LICENSE["iru-check-license"]:::other
+    DATABASE_QUERY_REVIEW["iru-database-query-review"]:::other
     AGT_GATE(("iru-gate-runner\nagent"))
     AGT_ISE(("iru-isolated-skill-executor\nagent"))
     AGT_EXPLORE(("Explore\nagent"))
     AGT_GP(("general-purpose\nagent"))
     DOTNET_CODE_ONE_TASK_GROUP -.-> CHECK_LICENSE
+    DOTNET_CODE_ONE_TASK_GROUP -.-> DATABASE_QUERY_REVIEW
     DOTNET_CODE_ONE_TASK_GROUP -.-> DOTNET_CODE_ONE_TASK
     DOTNET_CODE_ONE_TASK_GROUP -.-> DOTNET_CODE_QUALITY
     DOTNET_CODE_ONE_TASK_GROUP -.-> DOTNET_COVERAGE
@@ -3415,9 +3447,11 @@ flowchart LR
 flowchart LR
     DATABASE_CODE_ONE_TASK["iru-database-code-one-task"]
     DATABASE_CODE_ONE_TASK_GROUP["iru-database-code-one-task-group"]
+    DATABASE_QUERY_REVIEW["iru-database-query-review"]
     EXPLORE["iru-explore"]:::other
     DATABASE_CODE_ONE_TASK --> EXPLORE
     DATABASE_CODE_ONE_TASK_GROUP --> DATABASE_CODE_ONE_TASK
+    DATABASE_QUERY_REVIEW --> EXPLORE
     classDef other stroke-dasharray: 4 3
 ....
 

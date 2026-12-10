@@ -31,7 +31,8 @@ must exist before a later migration alters it, seed data depends on schema alrea
 plan doesn't call that out explicitly.
 
 Record, for each task: how many queries it generated, how many were executed (and against which engine/MCP) vs.
-generated-only, and whether it reported a blocker instead of finishing. If a task reports a blocker, don't stop
+generated-only, its index verdicts (`appropriate index`, `needs a new index → added`, `needs a new index → to be applied manually`, `full scan accepted`, `not verifiable`) and
+the change units or manual `CREATE INDEX` statements it produced, and whether it reported a blocker instead of finishing. If a task reports a blocker, don't stop
 the loop — move on to the next task in the bucket so the rest of the group's tasks still get attempted, then
 surface the blocker in Step 2/3.
 
@@ -53,7 +54,8 @@ Once every task in the bucket has been attempted (Step 1):
 ## Step 3 — Report the bucket's outcome
 
 Hand control back to the caller (`iru-code-one-task-group`) with a summary covering the whole bucket: per task, the
-queries generated/executed and whether it finished or blocked, plus confirmation that `database-report.md` was
+queries generated/executed, the index verdicts and change units summarised per bucket (see
+`reference/query-and-index-review.md`) and whether it finished or blocked, plus confirmation that `database-report.md` was
 updated if any task in the bucket touched it. This skill has already handled `implementation_plan.md`'s
 checkboxes and the user notification itself (Step 2) — the caller does not need to redo that bookkeeping for
 this bucket.

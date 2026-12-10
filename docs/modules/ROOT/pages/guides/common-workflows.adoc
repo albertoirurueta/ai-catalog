@@ -212,6 +212,28 @@ flowchart LR
     E --> F["/iru-code\n+ iru-update-docs"]
 ....
 
+[[database-tasks]]
+=== Database tasks: query and index review
+
+When a task adds or changes a database query, the plan carries a "Review query plan and indices" sub-task and the
+stack's task-group skill runs xref:skills/iru-database-query-review.adoc[`iru-database-query-review`] once for the group,
+before the pull request. It explains each query on the local database, generates an index as a change unit of the
+project's migration tool when one is needed, and records the verdicts in `+database-report.md+`. Other environments
+are checked only if named, read-only. The pull request description and the release then warn to apply the database
+changes before deploying. See xref:guides/catalog-architecture.adoc#query-and-index-review[Query and index review].
+
+[mermaid]
+....
+flowchart LR
+    A["Task adds or changes\na query"] --> B["Code + tests"]
+    B --> C["iru-database-query-review\n(local database)"]
+    C --> D{"Index needed?"}
+    D -- yes --> E["Change unit in the\nmigration tool"]
+    D -- no --> F["Verdict in\ndatabase-report.md"]
+    E --> F
+    F --> G["PR description and release:\napply database changes\nbefore deploying"]
+....
+
 [[bootstrapping-a-repository]]
 == Bootstrapping a repository
 

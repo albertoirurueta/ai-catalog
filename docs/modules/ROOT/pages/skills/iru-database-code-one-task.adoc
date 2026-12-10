@@ -19,6 +19,8 @@ captures what comes back. Write queries are always generated but never executed,
 database MCP is expected to reject them by design. Everything lands in `database-report.md`, ending with a
 reminder that the user should verify its contents and that committing it is a decision for a later step.
 
+For every read query it also reviews the query plan and the indices (Step 2b, following `reference/query-and-index-review.md`): it explains the query with the engine's own tool (`EXPLAIN ANALYZE` only for read queries against a local database), checks that the needed indices exist locally and on any environment the task or the user names (read-only, through a connected database MCP; an unreachable environment is reported as not verifiable), and, when an index is missing, generates it as a production-safe, idempotent, reversible change unit of the detected migration tool. Change units are generated only, never executed against a shared environment; with no migration tool detected the `CREATE INDEX` goes into the report as to be applied manually.
+
 == Purpose group
 
 xref:index.adoc#group-database[Database Development Tooling]
@@ -55,11 +57,17 @@ Shipped by the `iru-core` plugin of the `ai-catalog` marketplace (install with `
 * For read-only queries, if a matching database MCP is connected: the query executed and its returned data (or
   error) captured. Write queries are always generated only, never executed.
 * `database-report.md` at the repository root, created or appended to, with one entry per query: its text,
-  classification, and (if executed) the data returned or the error.
+  classification, (if executed) the data returned or the error, and for read queries the index review block: plan
+  before (and after the index), verdict (`appropriate index`, `needs a new index → added`, `needs a new index → to be applied manually`, `full scan accepted` or `not verifiable`),
+  the change unit path or the manual `CREATE INDEX`, and the environments checked.
+* For each read query lacking a needed index, an index change unit in the project's migration tool (Liquibase,
+  Flyway, Mongock/Flamingock, Alembic, Django, EF Core, Prisma, TypeORM, Laravel or Doctrine), generated but never
+  executed against a shared environment.
 * Every query, and any data returned, shown to the user directly in the conversation.
 * A reminder to the user to verify `database-report.md`'s contents, and that whether to commit it is a
   decision for a later step — this skill never runs `git add`/`git commit` itself.
-* A short summary handed back to the caller: queries generated, read-only vs. write counts, how many were
+* A short summary handed back to the caller: queries generated, read-only vs. write counts, the index verdicts (counts per
+  verdict, change units generated), how many were
   executed (and against which engine/MCP) vs. skipped and why, and whether the task stopped on a blocker.
 
 == Execution flow
@@ -76,10 +84,14 @@ flowchart TD
     F -- yes, not trivial --> G["Blocked: report and stop"]
     F -- no --> H["Generate the requested query/queries\nin the detected engine's language"]
     H --> I["Classify each query:\nread-only/idempotent vs. write"]
-    I --> J{Matching database MCP connected?}
+    I --> I2["Step 2b: explain each read query,\ncheck indices locally and on named\nenvironments (read-only)"]
+    I2 --> I3{"Index missing?"}
+    I3 -- yes --> I4["Generate index change unit in the\nmigration tool (never run on shared envs);\nelse manual CREATE INDEX in report"]
+    I3 -- no --> J
+    I4 --> J{Matching database MCP connected?}
     J -- no --> K["All queries generated-only"]
     J -- yes --> L["Execute read-only queries via MCP;\ncapture data/errors. Write queries\nremain generated-only"]
-    K --> M["Write/append database-report.md"]
+    K --> M["Write/append database-report.md\n(incl. index verdicts)"]
     L --> M
     M --> N["Show queries + any data\nto the user"]
     N --> O["Remind user to verify report;\ncommit decision deferred"]

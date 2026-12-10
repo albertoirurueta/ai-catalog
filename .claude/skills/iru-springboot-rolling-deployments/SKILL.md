@@ -29,6 +29,12 @@ Five rules govern the skill:
 4. **Never delete without asking.** `promote.yml` is a file this skill's sub-skill owns; removing it needs a confirmation.
 5. **No credentials, ever.** Nothing here writes a secret into a file.
 
+Schema changes are not part of a rollout: **database migrations run as a separate step before the rollout** (expand
+changes before the green version receives traffic, contract changes only after the promotion), never from every
+replica's startup. When enabling, changing or reporting, read `migrations:` in `springboot-stack.yml`, list any change
+units the working tree has that the last release lacks (locations from `iru-explore`'s `Schema migrations:` line), and
+say that they must be applied first.
+
 Agent dispatch: call the catalog agents as `subagent_type: "<agent-name>"` (for example `"iru-gate-runner"`) when installed under `.claude/agents/`, or as `"iru-core:<agent-name>"` when installed as a plugin — use whichever name appears in your available agent types. Every `subagent_type` below is written in the first form.
 
 ## Step 0 — Parse `args` and resolve the action
@@ -197,4 +203,7 @@ Summarize:
   repository write access; required reviewers on private repositories need GitHub Enterprise); the cost note
   (blue/green temporarily doubles capacity); after Disable, the leftover rollout infrastructure and the reviewed
   `tofu plan` that removes it; and the first real exercise — a `dev` deploy, one `promote`, one deliberate `rollback`.
+- **Pending migrations**: the `migrations:` tool, any unreleased change units found, and the reminder that they run as a
+  separate step before the rollout (contract changes after the promotion), including how long the old (blue) version
+  must keep working with the expanded schema.
 - Anything unverified (live cloud behaviour no local check can prove) or any sub-skill that stopped.

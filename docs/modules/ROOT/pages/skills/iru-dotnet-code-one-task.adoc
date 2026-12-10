@@ -35,7 +35,7 @@ types are registered in the source-generated JSON context, and exit codes/error 
 reshaped. After implementing, it runs `dotnet build -c Release` on each touched project so trim/AOT analyzer
 (IL2xxx/IL3xxx), StyleCop and CA errors surface immediately, and regenerates the CLI reference (or flags it as
 still needed). Tests go in `tests/<Tool>.Core.Tests` and, through the in-process runner, `tests/<Tool>.Cli.Tests`.
-When the task adds or changes the optional Terminal.Gui terminal UI (a `Terminal.Gui` reference, `src/<Tool>/Tui/`, a `browse`-style command) it also reads `reference/ui-contract.md` (the catalog's UI contract) and `reference/ui-implementation.md` (composed `View` screens and components over Core state, `ListView`/`TableView` data sources, view tests on the ANSI driver). It decomposes the UI into a `Screen › Region › Component` tree first, keeps state and transitions in Core, and writes `[TestCategory("UI")]` view tests in `tests/<Tool>.Cli.Tests/Tui/` that render every visual state × `.ui-quality.yml` direction at a fixed size, assert keyboard behaviour once, capture `.ui-screenshots/<kind>/<Id>/<state>--<direction>--no-color.txt` through `UiScreenshots.SaveText`, and apply the asserted `tui-*` accessibility checks via `AccessibilityCheck.Apply` (helpers added when missing). See xref:guides/building-user-interfaces.adoc[Building user interfaces]. For any other project the `reference/` directory is not read.
+When the task adds or changes the optional Terminal.Gui terminal UI (a `Terminal.Gui` reference, `src/<Tool>/Tui/`, a `browse`-style command) it also reads `reference/ui-contract.md` (the catalog's UI contract) and `reference/ui-implementation.md` (composed `View` screens and components over Core state, `ListView`/`TableView` data sources, view tests on the ANSI driver). It decomposes the UI into a `Screen › Region › Component` tree first, keeps state and transitions in Core, and writes `[TestCategory("UI")]` view tests in `tests/<Tool>.Cli.Tests/Tui/` that render every visual state × `.ui-quality.yml` direction at a fixed size, assert keyboard behaviour once, capture `.ui-screenshots/<kind>/<Id>/<state>--<direction>--no-color.txt` through `UiScreenshots.SaveText`, and apply the asserted `tui-*` accessibility checks via `AccessibilityCheck.Apply` (helpers added when missing). See xref:guides/building-user-interfaces.adoc[Building user interfaces]. For any other project the `reference/` directory is not read, except that, whatever the project shape, a task that adds or changes an EF Core mapping, a query or a schema change also reads `reference/persistence.md` and `reference/query-and-index-review.md` (explain the query, decide on an index, ship it as an EF Core migration).
 
 Windows desktop app repositories (a `WinExe` project with `UseWPF`, `UseWinUI` or `UseWindowsForms`; `iru-explore`'s
 `windows-app`, plan key `windows`) are out of scope: the skill stops and hands the request to
@@ -105,8 +105,11 @@ flowchart TD
     W -- yes --> W2["Stop: hand the request to\nwindows-code-one-task"]
     W -- no --> X{"Step 0: CLI-shaped\n(Exe + System.CommandLine)?"}
     X -- yes --> X2["Read reference/README.md, cli.md,\ncli-contract.md (+ ui-contract.md,\nui-implementation.md for terminal UI)"]
-    X -- no --> B
-    X2 --> B["Step 1: re-check current\ncode state from disk"]
+    X -- no --> P{"Task adds/changes EF Core mapping,\nquery or schema change?"}
+    X2 --> P
+    P -- yes --> P2["Read reference/persistence.md and\nquery-and-index-review.md"]
+    P -- no --> B
+    P2 --> B["Step 1: re-check current\ncode state from disk"]
     B --> C["Step 2: implement exactly what the task specifies\n(CLI: also dotnet build -c Release\nfor trim/AOT errors; TUI: decompose first)"]
     C --> D["Step 3: write/update tests\n(xUnit/NUnit/MSTest; TUI: UI view tests;\nnot run here)"]
     D --> E{"Ambiguous, or approach\ninfeasible against real code?"}

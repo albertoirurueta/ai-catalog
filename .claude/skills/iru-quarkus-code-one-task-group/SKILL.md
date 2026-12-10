@@ -437,6 +437,20 @@ prefixed to a Gradle command.
    refresh it (that needs 3.8a's lock). Skip with a one-line note when 3.8 was unverified or skipped — **the
    bucket's coverage verdict doesn't change**.
 
+### Query and index review — an extra Step 3 gate
+
+Run this once for the bucket, after the code-quality item and before any container/integration stage, **only when the
+bucket's diff touches queries (Panache `find`/`list`, HQL, native SQL) or change units (Flyway migrations, Liquibase changelogs)**; otherwise skip it with a one-line note. Dispatch through `iru-gate-runner`:
+`Agent({description: "Review queries and indices for task group", subagent_type: "iru-gate-runner", prompt: "Invoke
+Skill({skill: \"iru-database-query-review\", args: \"<files the bucket changed>\"}) (add `env: <names>` only if the
+user named further environments). Report back only the compact summary: queries reviewed, verdict counts, change
+units created, environments checked, anything not verifiable and why."})`. It follows
+`reference/query-and-index-review.md` of this stack's task skill and never runs DDL outside the local database. A query
+on a non-trivial table with no suitable index, or an index without a change unit in the project's migration tool,
+fails the bucket like any other gate: trace it to the owning task, fix it, re-run the affected gates and re-check.
+"Not verifiable locally" (no local database could start) is a warning to record for Step 4 and the report, not a
+failure. Skip this item if `iru-database-query-review` is unavailable in this repository.
+
 ## Step 4 — Finalize progress notes and notify the user
 
 Once Step 3 passes (or leaves only explicitly accepted issues), replace each task's "group validation pending"

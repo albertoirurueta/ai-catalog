@@ -109,6 +109,14 @@ compiles manually with `./gradlew` instead of autobuild, and Dependabot uses the
 use `-Pvaadin.productionMode=true -Pvaadin.ci.build=true`.
 |===
 
+=== Schema migrations
+
+Schema migrations run as a separate step before the rollout, never at application startup of every replica (see
+xref:skills/iru-database-query-review.adoc[] and its `reference/query-and-index-review.md`). When the manifest's `migrations:` is not `none`, the migration job
+(Flyway, Liquibase or Flamingock run, or a `tofu`-managed one-shot task) stays ahead of the deploy step in `deploy.yml`
+and, for staged rollouts, ahead of the 0 percent deploy. Expand changes (new tables, columns, indices) run before the new
+version receives traffic; contract changes (drops) run only after the rollout is promoted.
+
 === Rolling deployments
 
 When the manifest's `deploy.rolling.enabled` is true (or `rolling: yes` arrives in `args`), `deploy.yml` becomes a
@@ -278,7 +286,7 @@ the skill warns, states where it contradicts this run's choices, and asks (unles
   GitHub Environments — plus the settings that are easy to miss: GitHub Pages served from `gh-pages` (only when `ci.pages: yes`), an OIDC trust
   policy scoped to the repository *and* the environment, and (for `security.yml`) Code scanning and Dependency
   graph enabled in repository settings so CodeQL and dependency review have somewhere to report into. The report also
-  states whether rolling deployments were enabled (strategy, advance, steps, bake minutes), whether the run created or updated the workflows, the action taken per file (created / updated / replaced /
+  states whether rolling deployments were enabled (strategy, advance, steps, bake minutes), which `migrations:` tool the manifest names and whether `deploy.yml` runs the migrations as a separate step ahead of the rollout (flagging a workflow that does not, and any pending change units the survey saw), whether the run created or updated the workflows, the action taken per file (created / updated / replaced /
   kept as is, with each mismatch for kept files), how `visibility`, `ci.tests` and `ci.pages` were resolved, and the
   Actions-minutes note for private/internal repositories.
 
@@ -298,7 +306,7 @@ flowchart TD
     D -- update, keep or replace --> E
     B2 --> E["Step 1: Write build.yml\n(unit vs full tests, Pages vs artifact)\n(build job + main-branch-only docs job:\nMaven site, OpenAPI/protobuf docs, AsyncAPI\nand GraphQL html, Antora, merge into ./doc)"]
     C --> E
-    E --> F["Step 2: Write deploy.yml\n(OIDC, image build, plan then apply, smoke check;\nwhen rolling is enabled: Step 2b staged rollout\nwith build, deploy at 0 percent, smoke test,\nshift with metric gate, automatic rollback)"]
+    E --> F["Step 2: Write deploy.yml\n(OIDC, image build, plan then apply, smoke check;\nmigration job kept ahead of the rollout\nwhen migrations is not none;\nwhen rolling is enabled: Step 2b staged rollout\nwith build, deploy at 0 percent, smoke test,\nshift with metric gate, automatic rollback)"]
     F -- "rolling enabled and strategy is not rolling" --> F2["Step 2c: Write promote.yml\n(advance, roll back or abort a rollout;\nstate read from the cloud)"]
     F -- "rolling disabled or strategy rolling" --> G
     F2 --> G["Step 3: Write undeploy.yml\n(typed confirmation, stop vs destroy;\nresets the traffic split first when rolling)"]
@@ -318,6 +326,8 @@ flowchart TD
 * xref:skills/iru-setup-java-springboot-pom.adoc[] — Step 0 (conditional), only offered when the survey finds the
   pom's (or Gradle build's) Sonar wiring missing although `sonar.mode` isn't `none`; the skill reports the drift and
   offers to re-run it rather than generating a Sonar step that is certain to fail.
+
+xref:skills/iru-database-query-review.adoc[] is not invoked; the migration-ordering rule in Step 2 follows its `reference/query-and-index-review.md`.
 
 Otherwise it reads `springboot-stack.yml` and surveys the repository, then writes workflow YAML.
 

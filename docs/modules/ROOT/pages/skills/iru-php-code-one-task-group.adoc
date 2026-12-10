@@ -19,7 +19,7 @@ pre-change `iru-php-code-quality` baseline, then implements each task through `i
 agents when the group is marked parallelizable, except for tasks editing the same file). Step 3 validates the bucket
 once, cheapest first, every check delegated to an `iru-gate-runner` agent: license headers, PHPDoc, informational
 `composer validate`/`composer audit`, scoped fast tests, an 80% line-coverage gate measured from fast tests only, the
-full fast suite, PHPStan/Psalm/Pint/PHP-CS-Fixer/PHPCS diffed against the baseline (Rector findings informational), and
+full fast suite, PHPStan/Psalm/Pint/PHP-CS-Fixer/PHPCS diffed against the baseline (Rector findings informational), a query and index review (`iru-database-query-review`) when the bucket touches queries or migrations, and
 last the integration stage behind the atomic `mkdir`-based `.integration-test.lock` (stale after 60 minutes, bounded
 ~45-minute wait, released on every exit path). An integration stage that cannot run is reported unverified, never
 silently skipped, and never affects the coverage verdict.
@@ -67,6 +67,7 @@ Shipped by the `iru-php` plugin of the `ai-catalog` marketplace (install with `/
   without the integration suite.
 * No new PHPStan/Psalm/Pint/PHP-CS-Fixer/PHPCS issues versus the one baseline; security-relevant findings
   (`WordPress.Security.*`, `WordPress.DB.*`, Psalm `Tainted*`) fixed or explicitly accepted.
+* When queries or migrations changed: a query and index review (via `iru-database-query-review`) confirming every query on a non-trivial table has a suitable index and every new index has a migration or upgrade script; "not verifiable locally" is recorded as a warning.
 * For UI buckets: the browser UI test result, screenshot counts per kind, any missing or malformed captures, and
   accessibility violations (count and rule ids) at the `.ui-quality.yml` level — or unverified / "no UI test setup".
 * `implementation_plan.md` with each task's checkbox checked and its note replaced by the final outcome (fast-test
@@ -99,7 +100,12 @@ flowchart TD
     G6 --> G7{"3.7 new quality issues\nvs baseline?"}
     G7 -- yes --> G8["Fix, re-run 3.4 and 3.6"]
     G8 --> G7
-    G7 -- no --> H{"Integration suite exists,\nis affected, and Docker available?"}
+    G7 -- no --> GQ{"Bucket touched queries\nor migrations?"}
+    GQ -- yes --> GQ1["Extra Step 3 gate: query and index review\n(iru-database-query-review, via iru-gate-runner)"]
+    GQ1 -- missing index or change unit --> GQ2["Fix via the owning task, re-check"]
+    GQ2 --> GQ1
+    GQ1 --> H
+    GQ -- no --> H{"Integration suite exists,\nis affected, and Docker available?"}
     H -- no --> H1["Report integration stage\nnot applicable or unverified"]
     H -- yes --> I["3.8a: acquire mkdir lock\n(wait, break stale, or time out)"]
     I -- timed out --> H1
@@ -129,6 +135,7 @@ this skill's context:
 * xref:skills/iru-php-phpdoc.adoc[] — Step 3.2, PHPDoc for the production files.
 * xref:skills/iru-php-test.adoc[] — Steps 3.4, 3.6, 3.8 and 3.9, scoped fast tests, the full fast suite, the integration run and the `ui` selector browser run.
 * xref:skills/iru-php-coverage.adoc[] — Step 3.5, fast-test line coverage for the bucket's targets.
+* xref:skills/iru-database-query-review.adoc[] — the query and index review gate (an extra Step 3 gate, after the code-quality check and before any container stage), only when the bucket's diff touches queries (Eloquent/query builder, Doctrine, PrestaShop `Db`/`DbQuery`, `$wpdb`) or change units (Laravel/Doctrine migrations, PrestaShop upgrade scripts); follows `reference/query-and-index-review.md` of the task skill and runs DDL only against the local database. Missing indices or index changes without a change unit fail the bucket; "not verifiable locally" is a warning. Skipped if not installed.
 
 === Invoked by
 

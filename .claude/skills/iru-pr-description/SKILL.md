@@ -76,7 +76,13 @@ Record the detected host — every later step's "use the host's tool" instructio
       to categorize (✨ feature, 🐛 fix, ♻️ refactor, 📝 docs, ✅ tests) —
       don't overuse them. A small Mermaid diagram (a fenced ```mermaid block) is fine when a change reshapes
       control/data flow in a way a diagram clarifies faster than prose; skip it for straightforward changes
-      regardless — most PRs don't need one. Don't invent behavior that isn't in the diff, and don't editorialize
+      regardless — most PRs don't need one. If the diff contains schema-evolution changes (Liquibase changelogs under
+      db/changelog/, Flyway migrations under db/migration/, Alembic revisions, */migrations/ of Django/EF
+      Core/Laravel/Doctrine, prisma/migrations/, Mongock/Flamingock change units), add a '## Database changes'
+      section listing the change units (path and what each does), the indices created or dropped (name, table,
+      columns), and a note starting 'Run before deploying:' that says to apply expand changes (new tables, columns, indices) to the database
+      before deploying the code, and contract changes (drops, renames) after it. Omit the section when the diff has
+      no such changes. Don't invent behavior that isn't in the diff, and don't editorialize
       about code quality. Report back only the drafted description text — not the diff or commit log.",
     run_in_background: false
   })
