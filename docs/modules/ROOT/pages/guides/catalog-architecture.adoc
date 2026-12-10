@@ -368,7 +368,7 @@ rollout and contract changes (drops) after it.
 
 == Agents (`+.claude/agents/<name>.md+`)
 
-This repository defines four custom agents for its most-duplicated sub-agent shapes:
+This repository defines five custom agents for its most-duplicated sub-agent shapes:
 
 * **`+iru-gate-runner+`** — runs a single verification/quality-gate skill (tests, coverage, code-quality/lint, license
 headers, doc-comment audits, security scans, or a full build), optionally diffs it against a baseline, and
@@ -393,11 +393,16 @@ exploration/planning transcript can't bias it, while the caller keeps running af
 delegate the entire `+iru-code+` run for a ticket.
 * **`+iru-change-summarizer+`** — fans out over a git commit/tag range and returns only the user-facing changes.
 Used by `+iru-setup-changelog+` to summarize one release at a time when backfilling a long tag history.
+* **`+iru-evidence-collector+`** — a `+sonnet+` agent (tools Bash, Read) that runs the captures of one evidence plan
+(screenshots, GIF/video, cURL, CLI runs) into a temp folder outside the repository and returns only paths, sizes and
+snippets; it never posts. Used by `+iru-evidence+`, the opt-in skill that `+iru-issue+` (or `+iru-pr-description+`) runs after the
+PR review to post one confirmed evidence comment per target; `+iru-code+` Step 7b copies the `+.ui-screenshots/+` captures out of
+the repository first so `+iru-update-docs+` deleting that directory cannot lose them.
 * **`+iru-functional-reviewer+`** — an `+opus+` read-only reviewer (tools Read, Grep, Glob, Bash, WebFetch) that checks a
 functional definition against `+reference/functional-definition-checklist.md+` in a fresh context and returns findings
 only. Used by `+iru-functional-definition+` and `+iru-review-functional-definition+`.
 
-Skills that need ad hoc context isolation beyond these four shapes still use Claude Code's _built-in_ agent
+Skills that need ad hoc context isolation beyond these shapes still use Claude Code's _built-in_ agent
 types via the `+Agent+` tool: `+iru-explore+` uses the `+Explore+` agent explicitly; one-off cases like bootstrapping
 `+iru-setup-antora+` mid-run (`+iru-generate-skill-docs+`, `+iru-update-docs+`) use `+general-purpose+`, the default.
 

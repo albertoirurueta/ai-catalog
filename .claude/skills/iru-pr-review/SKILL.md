@@ -282,7 +282,12 @@ If Step 6 didn't run, also look for, using general best practices for the langua
 For each finding, record: the file path, the line number *as it appears in the new version of the file in this
 diff* (needed for inline comments in Step 9 — pick a line that is actually part of a diff hunk), a one-sentence
 summary of the problem, and a concrete suggested fix. Skip anything that duplicates a point already made in the
-existing comments/reviews gathered in Step 3, or that `code-review` already posted in Step 6.
+existing comments/reviews gathered in Step 3, or that `code-review` already posted in Step 6. A comment posted by
+`iru-evidence` (headed "Evidence") is proof of behaviour, not a review comment: never count it as a prior finding when
+de-duplicating, and never reply to or resolve it.
+
+For a UI or API change whose ticket has acceptance criteria, add one informational note (never blocking, never an
+inline comment) when the PR has no evidence comment, suggesting `/iru-evidence <pr-id>`.
 
 If the diff is large, it's fine to work through it file by file rather than holding the whole thing in view at
 once — but every changed file must be considered, not just a sample.
@@ -299,7 +304,8 @@ Posting comments on a pull request is a visible, shared-state action — never d
 
 ## Step 9 — Post the review
 
-Only reached after explicit confirmation. Use plain comments only — never use any host's "approve" or "request
+Only reached after explicit confirmation. An existing `iru-evidence` comment is not a review comment: leave it
+untouched and keep it out of any de-duplication here. Use plain comments only — never use any host's "approve" or "request
 changes"/vote capability here; these are suggestions for the user to judge, not a verdict. The exact mechanism
 depends on the host detected in Step 2:
 

@@ -27,7 +27,8 @@ tool matching the detected host: if one does, it offers to replace that PR's bod
 offers to commit, push, and open a new one, asking for a branch name, destination branch, and title (each with an
 inferred default). Every step that writes to shared state — editing a PR body, committing, pushing, opening a PR
 — requires the user's explicit confirmation first; declining always leaves the drafted description as the
-deliverable.
+deliverable. Once a pull request exists it may also ask, once, whether to post evidence of the acceptance criteria and
+hand over to xref:skills/iru-evidence.adoc[]; binaries are never put in the PR body.
 
 == Purpose group
 
@@ -43,6 +44,7 @@ Shipped by the `iru-core` plugin of the `ai-catalog` marketplace (install with `
 ----
 /iru-pr-description
 /iru-pr-description base-branch: <branch-name>
+/iru-pr-description evidence: handled
 ----
 
 == Inputs
@@ -60,6 +62,11 @@ different base than the PR actually targets.
 |Resolved by inheritance instead: an `iru-issue` run earlier in the same conversation, then a `Base branch:` line
 in `implementation_plan.md` (or its archived copy under `.archive/`), then the repository's own default branch
 (`git symbolic-ref refs/remotes/origin/HEAD`, falling back to `main`/`master`).
+
+|`evidence`
+|No
+|`handled` skips the opt-in evidence step (Step 6b); `iru-issue` passes it because it runs xref:skills/iru-evidence.adoc[] itself.
+|The step runs when the plan's `Evidence:` line is `not asked` or absent.
 
 |_(everything else)_
 |—
@@ -111,22 +118,24 @@ flowchart TD
     K -- decline --> Y
     K -- accept --> L["Collect branch name, destination\nbranch, and title via AskUserQuestion"]
     L --> M["Commit (if needed), push,\ncreate PR via host-matching tool\n(destination defaults to the resolved base,\nnever a claude/* branch)"]
-    J --> N["Step 7: Report outcome"]
-    M --> N
+    J --> EV["Step 6b: opt-in evidence\n(skipped with evidence: handled)"]
+    M --> EV
+    EV --> N["Step 7: Report outcome\n(incl. evidence outcome)"]
 ....
 
 == Dependencies
 
 === Invokes
 
-None — `iru-pr-description` is a leaf skill. It only drafts text and, once the user explicitly confirms, runs
+Only xref:skills/iru-evidence.adoc[], Step 6b: when the plan's `Evidence:` line is `not asked` or absent and the caller did not pass
+`evidence: handled`, it asks the evidence question and invokes it with the PR number. Otherwise it is a leaf skill: it only drafts text and, once the user explicitly confirms, runs
 `git` and the host-matching tool directly (`gh`/GitHub MCP tools, Bitbucket MCP tools/REST API, `az repos`/Azure
 DevOps MCP tools); it does not call any other skill in this catalog. Its `## Database changes` section follows the conventions of
 xref:skills/iru-database-query-review.adoc[] but is drafted from the diff alone.
 
 === Invoked by
 
-* xref:skills/iru-issue.adoc[] — Step 8.4, to draft the PR description, passing base-branch.
+* xref:skills/iru-issue.adoc[] — Step 8.4, to draft the PR description, passing base-branch and `evidence: handled`.
 * xref:skills/iru-release.adoc[] — Step 11, fills in the release PR description.
 
 === Related agents

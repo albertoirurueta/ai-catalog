@@ -243,7 +243,7 @@ Handle the choice as follows:
   `implementation_plan.md` is ready for review at the repository root, and that once they've run `/iru-code`
   themselves and are happy with the result, they can invoke the `iru-pr-description` skill (or ask you to) to push the
   branch and open a pull request back to `<base-branch>`.
-- **Proceed automatically**: implementation must run with a clean context — carrying this whole
+- **Proceed automatically**: first ask the evidence question (below), then hand off. Implementation must run with a clean context — carrying this whole
   exploration/planning transcript into `iru-code`'s execution would waste context and risk it anchoring on
   intermediate exploration detail instead of the finished plan. Delegate the entire `iru-code` run to the
   `iru-isolated-skill-executor` agent rather than running it inline, since it starts from a fresh context by
@@ -270,6 +270,14 @@ Handle the choice as follows:
   here — do not proceed to Step 7 or Step 8 against unfinished or broken work (an incomplete run also won't have
   reached `iru-code`'s own archiving step, so Step 7 would have nothing to attach anyway).
 
+  **Evidence question** (asked once, before the hand-off; skipped for "Review manually first", where the plan keeps
+  `Evidence: not asked` and `iru-pr-description` asks later): ask via `AskUserQuestion` whether to post evidence that the
+  acceptance criteria work (screenshots, GIF, video, cURL, CLI transcript) on the PR and/or ticket, which types (pre-select
+  them from the plan's coverage table: its `Evidence` column and verification methods), and where (PR comment, ticket
+  comment, or both). Write the answer into the plan's Task summary as the `Evidence:` line, the same way Step 5 wrote
+  `Base branch:` - `Evidence: <types>; target: <pr|ticket|both>`, or `Evidence: none` when declined. A decline skips every
+  later evidence step (no capture, no `iru-evidence` call). Record the answer for Steps 8 and 9.
+
   **If the sub-agent reports that the security gate ever fired** — regardless of whether `iru-code` went on to
   resolve it and finish cleanly — treat this as a hard stop for this skill too, distinct from an ordinary
   blocker: do not proceed to Step 7 or Step 8. A branch that ever had a secret flagged on it is not one this skill
@@ -281,8 +289,8 @@ Handle the choice as follows:
   pushing the branch, opening a PR, or attaching anything to the ticket. Tell them to verify the finding
   themselves (confirm the secret was actually removed/rotated, or is genuinely a false positive per
   `iru-check-security`'s own audit step), and that once satisfied it's safe they can push and open the PR
-  themselves, or re-invoke `iru-pr-description` to do so. Then go to Step 9 to report, skipping Steps 7 and 8
-  entirely.
+  themselves, or re-invoke `iru-pr-description` to do so. State too that no evidence is captured or posted, anywhere,
+  because of the gate (even if the user opted in). Then go to Step 9 to report, skipping Steps 7 and 8 entirely.
 
 ## Step 7 — Attach the archived implementation plan to the ticket
 
@@ -358,8 +366,8 @@ push or open a PR off the back of a run where `iru-check-security` ever flagged 
      <branch-name> --title "<ticket-title> (<ticket-id>)" --description "Refs <ticket-id>."` (the Azure CLI with
      the `azure-devops` extension, pointed at the right org/project or on-prem collection URL), or Azure DevOps
      MCP tools if connected.
-4. Invoke `Skill({skill: "iru-pr-description", args: "base-branch: <base-branch>"})`, passing the base branch
-   resolved in Step 4.2 so it describes the diff against the same base this PR actually targets rather than
+4. Invoke `Skill({skill: "iru-pr-description", args: "base-branch: <base-branch> evidence: handled"})`, passing the base branch
+   resolved in Step 4.2 (and `evidence: handled`, since Step 8.6 handles evidence) so it describes the diff against the same base this PR actually targets rather than
    re-deriving the repository default. It will detect the PR just opened (same branch, via its own Step 3), draft
    a description from the actual diff, and ask whether to replace the placeholder body — confirm yes so the real
    description lands.
@@ -376,6 +384,11 @@ push or open a PR off the back of a run where `iru-check-security` ever flagged 
    If it reports it couldn't proceed (e.g. no PR could be fetched, which shouldn't happen since it was just
    created), surface that to the user rather than treating it as a hard failure of this skill — the PR itself is
    still open and usable.
+7. Evidence: unless the recorded answer is `none`, invoke `Skill({skill: "iru-evidence", args: "<pr-number>
+   <ticket-id> type: <types> target: <pr|ticket|both>"})` with the answer recorded in Step 6. `iru-evidence` shows
+   the comment draft and posts only after its own confirmation; wait for it to finish. A declined answer (`none`) runs
+   nothing. Note the outcome (posted, declined, or `not captured - <reason>` items) for Step 9; if it fails, report that
+   rather than failing this skill.
 
 ## Step 9 — Report
 
@@ -392,7 +405,8 @@ start implementing until they are resolved — one of:
   and nothing was attached to the ticket — restate what the user needs to verify before doing so themselves, or
 - the sub-agent's implementation summary, whether the archived plan was attached to the ticket (or added as a
   plain comment, or skipped, per Step 7), the PR URL, confirmation the ticket is linked, and `iru-pr-review`'s
-  outcome (findings posted, or the drafted review if the user declined to post) (Step 8).
+  outcome (findings posted, or the drafted review if the user declined to post), and the evidence outcome (posted where,
+  declined, or not captured with the reasons, or not posted because the security gate fired) (Step 8).
 
 If Step 8 ran, close with an explicit warning, not just a passing mention: the pull request was opened **as a
 draft** and still needs the user's own review before it's marked ready and merged — `iru-pr-review`'s automated pass

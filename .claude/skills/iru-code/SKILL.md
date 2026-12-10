@@ -369,7 +369,16 @@ task named) or unchecked row (a named task still `[ ]`) as a blocker, on the sam
 security gate: do not proceed to Step 8 or archive. Tell the user which rows are affected via `AskUserQuestion` and
 offer to add follow-up task(s) for them to `implementation_plan.md` (as a new group, with empty checkboxes, then
 return to Step 4) or, if the user says the criterion is out of scope, to edit the row in the plan accordingly. Only
-when every row is covered and checked proceed to Step 8.
+when every row is covered and checked proceed to Step 7b.
+
+## Step 7b — Preserve evidence captures
+
+Read the plan's `Evidence:` line. When it is `none`, `not asked` or absent, or lists no `screenshot`, `gif` or `video`,
+skip this step. Otherwise, before Step 8 runs (`iru-update-docs` copies what it needs from `.ui-screenshots/` into
+`images/ui/` and then deletes that directory), copy the files of `.ui-screenshots/` (and any recorded GIF/video) that the
+`Evidence` column of the coverage table names to a temp evidence folder outside the repository (e.g. `mktemp -d
+"${TMPDIR:-/tmp}/iru-evidence-<ticket-id>.XXXXXX"`), keeping their file names, and record that folder's path for Step 9.
+This only copies: never post, push or comment (this skill does not push); posting is `iru-evidence`'s job.
 
 ## Step 8 — Update documentation
 
@@ -424,7 +433,8 @@ documentation update done:
    the final security outcome (clean / not run, since a resolved-but-triggered gate is otherwise indistinguishable
    from clean once Step 7 passes), the acceptance-criteria coverage outcome (all rows covered and checked / skipped
    because the plan has no coverage section) and any clarification markers resolved in Step 2, what Step 8 updated in the documentation (or that there was no documentation
-   site to update), and where the plan was archived to.
+   site to update), where the plan was archived to, and, when Step 7b ran, the folder holding the captured evidence and
+   that `/iru-evidence` (or `/iru-pr-description`) will post it.
 4. Explicitly ask the user to review the code and documentation changes (e.g. `git diff` / `git status`) before
    anything is committed. Do not commit, push, or open a PR — this skill's job ends at working, tested, reviewable
    code. This applies with extra force if Step 7's security gate ever fired during this run: even though it must

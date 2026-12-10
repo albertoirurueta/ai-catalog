@@ -74,9 +74,9 @@ Both public and private marketplaces work the same way:
 include::partial$download-catalog.adoc[]
 
 This catalog is itself a marketplace named `ai-catalog` (`.claude-plugin/marketplace.json`, generated from
-`tools/plugins.json`). It splits the 199 skills into `iru-core` (the stack-independent pipeline: `iru-issue`,
+`tools/plugins.json`). It splits the 201 skills into `iru-core` (the stack-independent pipeline: `iru-issue`,
 `iru-explore`, `iru-plan`, `iru-code`, PR and release skills, ticket intake, license and security checks, documentation,
-the repository bootstrap front door, and the four agents), `iru-knowledge`, and one plugin per stack (`iru-java`,
+the repository bootstrap front door, evidence posting, and the five agents), `iru-knowledge`, and one plugin per stack (`iru-java`,
 `iru-springboot`, `iru-quarkus`, `iru-dotnet`, `iru-typescript`, `iru-nestjs`, `iru-nextjs`, `iru-react-native`,
 `iru-php`, `iru-python`, `iru-android`, `iru-swift`, `iru-kmp`, `iru-rust`, `iru-go`, `iru-cli`). Every stack plugin
 depends on `iru-core`, and a few depend on a sibling stack whose gates they reuse (`iru-springboot` and `iru-quarkus` on

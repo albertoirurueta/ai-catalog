@@ -250,6 +250,10 @@ all if the user chose to skip planning). Structure it as:
    `Base branch: develop`. A later `/iru-pr-description` run in a separate session reads this line to describe
    and target the pull request against the same base the work was branched from, instead of falling back to the
    repository's default branch. Omit the line when the base isn't known — don't guess one.
+   Record the evidence answer as its own line too: `Evidence: none` (the user declined), `Evidence: <types>; target:
+   <pr|ticket|both>` (e.g. `Evidence: screenshot,curl; target: both`), or `Evidence: not asked`. Write the first two only
+   when `iru-issue` or the user supplied the answer (see `iru-evidence`); otherwise write `Evidence: not asked`, which is
+   also how an absent line is read.
    End the Task summary with an `Open clarifications:` entry: one line per unresolved marker from Step 4 (the
    marker repeated verbatim, followed by the task it blocks), or the single line `Open clarifications: none`. The
    entry is mandatory even when nothing is open, so a reader can tell "none" from "forgotten".
@@ -259,12 +263,17 @@ all if the user chose to skip planning). Structure it as:
    ```
    ## Acceptance criteria coverage
 
-   | # | Criterion | Verification method | Covered by tasks |
-   |---|---|---|---|
-   | 1 | "<criterion quoted from the ticket>" | unit test `FooTest` | Task 2, Task 3.1 |
-   | 2 | derived: <verifiable statement> | Playwright UI test | Task 4 |
-   | 3 | "AC-DOC. Functional documentation: ..." | `/iru-update-docs` | Task 9 |
+   | # | Criterion | Verification method | Covered by tasks | Evidence |
+   |---|---|---|---|---|
+   | 1 | "<criterion quoted from the ticket>" | unit test `FooTest` | Task 2, Task 3.1 | text |
+   | 2 | derived: <verifiable statement> | Playwright UI test | Task 4 | screenshot |
+   | 3 | "AC-DOC. Functional documentation: ..." | `/iru-update-docs` | Task 9 | none |
    ```
+
+   The **Evidence** column (last, after the four columns above) is the default evidence type for the row, from its
+   verification method: `ui-browser`, `ui-simulator` and `form-input` screenshot; `api` curl; `cli` cli; `automated-test`,
+   `data` and `performance` text; `manual` and `AC-DOC` none (the user may change it when `iru-issue` asks). Evidence is
+   only captured when the `Evidence:` line of the Task summary opts in.
 
    List every acceptance criterion the ticket states, quoted, one row each. When the ticket states none (or the
    task came from a free-form description), derive 2–6 verifiable statements from the request and label each one

@@ -89,7 +89,7 @@ Conventions enforced by the tools (`tools/catalog-audit.py --check`):
   first 200, values quoted in YAML. **Model tiers** (one `model:` per skill, enforced): `haiku` for mechanical gates,
   version bumps and gitignore scaffolds; `sonnet` for coding skills and scaffold/workflow generators; `opus` only for
   `iru-explore`, `iru-plan` and `iru-pr-review`; the agents pin their own (`iru-gate-runner` and
-  `iru-change-summarizer` `haiku`, `iru-isolated-skill-executor` `inherit`, `iru-functional-reviewer` `opus`).
+  `iru-change-summarizer` `haiku`, `iru-isolated-skill-executor` `inherit`, `iru-functional-reviewer` `opus`, `iru-evidence-collector` `sonnet`).
 - **Templates**: a skill's embedded file templates live in `.claude/skills/<skill>/templates/<variant>/<path of the
   generated file>`; its `SKILL.md` keeps an index table and tells the agent to read only the variant it needs.
   Guidance goes in `reference/`. Keep all of a skill's files under its own directory so copying it still works.
@@ -130,7 +130,7 @@ An Antora site (`docs/antora.yml`, `docs/antora-playbook.yml`) with two kinds of
 
 Under `docs/modules/ROOT/pages/guides/`: `catalog-architecture.adoc` (the pipelines, repository bootstrap and shared
 inputs, ticket intake, release, the Android reference repository, guidance sources, the UI contract, template
-verification and the four custom agents — moved here from this file), `performance-and-token-budget.adoc` (budgets,
+verification and the five custom agents — moved here from this file), `performance-and-token-budget.adoc` (budgets,
 model tiers, prompt-cache analysis, before/after numbers), `plugins.adoc` and `packaging-and-distribution.adoc`
 (installing the catalog), `creating-skills-and-agents.adoc`, `extending-the-catalog.adoc`, `common-workflows.adoc`,
 `building-user-interfaces.adoc`, `rolling-deployments.adoc` and `creating-tickets.adoc`.
