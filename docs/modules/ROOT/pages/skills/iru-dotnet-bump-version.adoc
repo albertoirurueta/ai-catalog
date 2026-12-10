@@ -9,6 +9,8 @@ Set a .NET project's version to an exact literal value in every place that must 
 version. This skill never computes a version itself; it applies exactly the string it is given, after validating its
 shape, and never commits, tags, builds or packages anything.
 
+Model: haiku · Effort: low
+
 == Purpose
 
 `iru-dotnet-bump-version` is the .NET counterpart of `iru-java-bump-version`, `iru-php-bump-version` and the other

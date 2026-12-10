@@ -8,6 +8,8 @@ End-to-end bootstrap for a Swift repository of either flavor — a SwiftPM libra
 collects the project's identity and pipeline parameters once, resolves which flavor and branching model apply,
 and orchestrates six other skills in a fixed order so nothing is asked twice.
 
+Model: sonnet · Effort: low
+
 == Purpose
 
 `iru-setup-swift-repository` is the top-level entry point (standalone, or as the Swift/Apple branch of

@@ -7,6 +7,8 @@ NOTE: This documentation was generated with the assistance of AI. Please report 
 Create a root `CHANGELOG.md` for a repository by reconstructing its release history from git tags, GitHub
 Releases, and the actual code changes between them — not by guessing or leaving placeholder entries.
 
+Model: sonnet · Effort: low
+
 == Purpose
 
 `iru-setup-changelog` backfills one Keep a Changelog entry per past release, using whichever source is most

@@ -10,6 +10,8 @@ Generate the standard npm/TypeScript library toolchain at the repository root â€
 skeleton, from explicit house templates embedded in the skill itself. It announces whether it is creating the
 toolchain from scratch or updating an existing one, and asks per pre-existing file.
 
+Model: sonnet Â· Effort: low
+
 == Purpose
 
 `iru-setup-typescript-library` bootstraps a new npm/TypeScript library's build/test/lint/docs toolchain from a

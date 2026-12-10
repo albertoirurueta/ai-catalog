@@ -9,6 +9,8 @@ nothing else. This is the narrowest execution unit for a `kmp` task in the `iru-
 `iru-kmp-code-one-task-group` calls it once per task in a bucket (potentially many at once, in parallel agents via
 `iru-isolated-skill-executor`).
 
+Model: sonnet · Effort: medium
+
 == Purpose
 
 `iru-kmp-code-one-task` is the Kotlin Multiplatform counterpart of `iru-android-code-one-task` and

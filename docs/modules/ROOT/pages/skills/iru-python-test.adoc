@@ -6,6 +6,8 @@ NOTE: This documentation was generated with the assistance of AI. Please report 
 
 Run a Python project's pytest suite through whichever environment runner it actually uses, scope the run to what the caller asked for, and report a compact pass/fail summary parsed from pytest's own JUnit XML log. It is a read-only reporting skill: it never fixes a failing test, edits code, installs dependencies, relocks, or starts databases unless asked to as a follow-up.
 
+Model: haiku · Effort: low
+
 == Purpose
 
 Python projects differ in how they are run: `uv run --frozen`, `poetry run`, `pdm run`, `pipenv run`, a project `.venv`, or a bare interpreter. `iru-python-test` detects the runner, confirms pytest is really installed, reads the pytest configuration (markers, `addopts`, async mode, `DJANGO_SETTINGS_MODULE`) and detects plugins (pytest-django, anyio, pytest-asyncio, xdist, testcontainers). It then separates fast, container-free tests from integration tests that need Docker or a real database, runs exactly the requested selection, and reports counts and failures. A selector that matched nothing, a bad invocation, an unwired runner and an unavailable Docker daemon are each reported plainly, never as a clean run or as "0 tests".

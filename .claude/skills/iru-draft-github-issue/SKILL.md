@@ -2,6 +2,7 @@
 name: iru-draft-github-issue
 description: "Invoke as `/iru-draft-github-issue [functional|documentation] [<short description>]`. Interviews the user and writes a complete spec-style GitHub issue, auto-reviewed with `iru-review-github-issue`, optionally split via `iru-split-github-issue`, created after confirmation. GitHub-only. Use for detailed specs; `iru-create-github-issue` is the quick path."
 model: sonnet
+effort: medium
 ---
 
 # Draft GitHub Issue

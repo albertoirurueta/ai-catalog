@@ -9,6 +9,8 @@ language and build tool the `springboot-stack.yml` manifest records: a Maven rea
 dependency and plugin version, plus one `pom.xml` per module) for Java or Kotlin, or a Gradle Kotlin DSL multi-project
 build for Kotlin, together with the shared static-analysis configuration the build references.
 
+Model: sonnet · Effort: low
+
 == Purpose
 
 Which build is written depends on the manifest's `project.language` (`java`/`kotlin`) and `project.buildTool`

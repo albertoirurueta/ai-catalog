@@ -9,6 +9,8 @@ the bucket's validation scope once, capture a single pre-change analyzer baselin
 per task (in parallel when the group allows it), then validate the entire bucket once -- cheapest checks first, the
 FlaUI desktop UI stage last, only on Windows, and behind a repository-wide lock.
 
+Model: sonnet · Effort: medium
+
 == Purpose
 
 `iru-windows-code-one-task-group` is the Windows desktop counterpart to `iru-dotnet-code-one-task-group` and

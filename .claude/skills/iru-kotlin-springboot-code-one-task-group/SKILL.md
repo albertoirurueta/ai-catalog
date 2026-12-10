@@ -2,6 +2,7 @@
 name: iru-kotlin-springboot-code-one-task-group
 description: "Invoked as /iru-kotlin-springboot-code-one-task-group <bucket text> (group tasks, Parallelizable verdict, code state) via Skill. Implements one Kotlin Spring Boot (Maven or Gradle) task bucket: one baseline, iru-kotlin-springboot-code-one-task per task (parallel when allowed), then validates once (license, KDoc, tests, 80% coverage, detekt/ktlint, locked Testcontainers); finalizes checkboxes."
 model: sonnet
+effort: medium
 allowed-tools: Read Edit Write Bash(mvn *) Bash(./mvnw *) Bash(./gradlew *) Bash(gradle *) Bash(docker *) Bash(git status *) Bash(git diff *) Bash(git log *) Bash(find *) Bash(grep *) Bash(ls *) Bash(cat *) Bash(date *) Bash(mkdir .integration-test.lock*) Bash(rmdir .integration-test.lock*) Bash(rm -f .integration-test.lock/owner) Skill Agent
 ---
 
@@ -33,7 +34,7 @@ Four principles shape the validation order, the same as the Java group skill:
    (Gradle builds the projects a task depends on automatically, so there is no `-am` to add). Single-module
    builds drop the scoping.
 
-It uses a medium model on purpose: the plan carries the hard reasoning; this skill drives execution of it.
+It uses a medium model and `effort: medium` on purpose: the plan carries the hard reasoning; this skill drives execution of it.
 
 Agent dispatch: call the catalog agents as `subagent_type: "<agent-name>"` (for example `"iru-gate-runner"`) when installed under `.claude/agents/`, or as `"iru-core:<agent-name>"` when installed as a plugin — use whichever name appears in your available agent types. Every `subagent_type` below is written in the first form.
 
@@ -121,6 +122,7 @@ plumbing, resolves where the code goes, implements exactly what the task specifi
   Agent({
     description: "Implement <task N> via iru-kotlin-springboot-code-one-task",
     subagent_type: "iru-isolated-skill-executor",
+    model: "sonnet",
     prompt: "Invoke Skill({skill: \"iru-kotlin-springboot-code-one-task\", args: \"<the task's full text, including
       its exact implementation_plan.md checkbox line(s) for itself and its sub-tasks, its sub-tasks' own text, and
       any relevant Current code state context>\"}). Report back: the modules and files touched, any build change
@@ -166,13 +168,14 @@ integration result and the aggregate figure are lost.
    skip choice for the rest of the run. Skip if `iru-check-license` isn't installed.
 
 2. **KDoc**, via `iru-gate-runner`: `Agent({description: "Update KDoc for task group", subagent_type:
-   "iru-gate-runner", prompt: "Invoke Skill({skill: \"iru-kotlin-kdoc\", args: \"<ClassName1,ClassName2,... or
+   "iru-gate-runner", model: "sonnet", prompt: "Invoke Skill({skill: \"iru-kotlin-kdoc\", args: \"<ClassName1,ClassName2,... or
    file paths>\"}) scoped to every Kotlin file this bucket added or modified. Build: <Maven|Gradle>, modules:
    <module list>. Report back only whether KDoc was added/updated and for which declarations, whether any Dokka
    module/package include was created, and whether the Dokka build verification passed."})`. If touched Java files
    exist, run `iru-java-javadoc` for them in a second agent in the same response. If a doc build failed, fix and
    re-invoke until it passes. Skip a skill that isn't installed. The per-task skill already requires KDoc, so this
    should mostly confirm — a lot of backfilling here means the per-task skill was bypassed.
+   The call pins `model: "sonnet"` because the call's model decides, not the audited skill's own `model`.
 
 3. **Structural checks — only for a hexagonal reactor, and only what exists.** For a layered/feature service, skip
    this item with a one-line note. Otherwise, via `iru-gate-runner`:

@@ -8,6 +8,8 @@ Generate (or bring up to date) a WordPress plugin or block theme repository on t
 real code skeleton plus the build, test, lint and packaging configuration, verified with its own gates before it
 reports success.
 
+Model: sonnet · Effort: low
+
 == Purpose
 
 `iru-setup-php-wordpress` treats the repository root as the plugin or theme directory. With `flavor: plugin` it writes

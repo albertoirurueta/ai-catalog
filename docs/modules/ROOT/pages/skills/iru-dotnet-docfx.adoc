@@ -10,6 +10,8 @@ skills in its group, `iru-dotnet-docfx` does modify files: it writes `///` doc c
 behavior, signatures, or non-doc-comment code, and test classes are exempt from the documentation requirement.
 This is the .NET/C# equivalent of `iru-java-javadoc`.
 
+Model: sonnet · Effort: low
+
 == Purpose
 
 `iru-dotnet-docfx` closes documentation gaps without assuming a fixed house style: it first discovers this project's

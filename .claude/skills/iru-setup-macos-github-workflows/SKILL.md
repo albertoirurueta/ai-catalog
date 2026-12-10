@@ -2,6 +2,7 @@
 name: iru-setup-macos-github-workflows
 description: "Invoke as `/iru-setup-macos-github-workflows`, optionally with `args` (key: value lines such as `branching`, `macos-ci`, `ci-tests`, `distribution`, `pages`, `sonar`, `on-existing`); normally called by `iru-setup-macos-repository`. Creates build, release, sync and security workflows plus Dependabot for a macOS desktop app."
 model: sonnet
+effort: low
 allowed-tools: Read Write Edit AskUserQuestion Bash(gh *) Bash(git *) Bash(curl *) Bash(python3 *) Bash(ruby *) Bash(actionlint *) Bash(xcodegen *) Bash(xcodebuild *) Bash(xcrun *) Bash(swift *) Bash(swiftlint *) Bash(plutil *) Bash(mkdir *)
 ---
 

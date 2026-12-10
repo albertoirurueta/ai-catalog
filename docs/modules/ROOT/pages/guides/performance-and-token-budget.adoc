@@ -1,6 +1,6 @@
 = Performance and token budget
-:description: Measured token and size budgets for the catalog, the model tier for every skill and agent, the prompt-cache analysis behind the routing of gates through iru-gate-runner, the evaluation of extra agents, the plugin-mode agent dispatch rule, and the optimizations that were deliberately only documented.
-:keywords: token budget, skill descriptions, listing budget, model tiers, prompt cache, subagents, plugins, catalog-audit, performance
+:description: Measured token and size budgets for the catalog, the model and effort tier for every skill and agent, what a skill's `model` and `effort` do in each invocation form, the reasoning behind the routing of gates through iru-gate-runner, the evaluation of extra agents, the plugin-mode agent dispatch rule, and the optimizations that were deliberately only documented.
+:keywords: token budget, skill descriptions, listing budget, model tiers, effort tiers, prompt cache, subagents, plugins, catalog-audit, performance
 
 NOTE: This documentation was generated with the assistance of AI. Please report any inaccuracies.
 
@@ -24,7 +24,7 @@ Static audit totals (`python3 tools/catalog-audit.py --markdown`; the snapshot o
 |===
 | Metric | Before | After
 
-| Skills / agents | 196 / 3 | 196 / 3
+| Skills / agents | 196 / 3 | 201 / 5
 | Skill description characters (total) | 494,826 | 73,851
 | Agent description characters (total) | 5,092 | 1,459
 | Descriptions over 1,024 characters (skills and agents) | 189 | 0
@@ -37,9 +37,10 @@ Static audit totals (`python3 tools/catalog-audit.py --markdown`; the snapshot o
 | Bytes inside fenced code blocks of `SKILL.md` | 997,720 | 489,768
 | Supporting files (templates and references) / bytes | 302 / 4,290,070 | 524 / 4,851,168
 | Redundant bytes in duplicate supporting files | 364,713 | 365,397 (not lower: +684 bytes)
-| Models: haiku / sonnet / opus (skills) | 85 / 108 / 3 | 58 / 135 / 3
-| Agents with a pinned `model` | 0 of 3 | 3 of 3 (two `haiku`, one explicit `inherit`)
-| Inline cross-model `Skill()` calls | 21 | 17 (all accepted)
+| Models: haiku / sonnet / opus (skills) | 85 / 108 / 3 | 58 / 139 / 4
+| Agents with a pinned `model` | 0 of 3 | 5 of 5 (two `haiku`, one `sonnet`, one `opus`, one explicit `inherit`)
+| Skills / agents with an `effort` (`low` / `medium` / `high`) | 0 | all, except the `inherit` agent (see <<effort-tiers>>)
+| Inline cross-model `Skill()` calls | 21 | 14 (all accepted; the callee's `model` is not applied to them)
 |===
 
 Sample runs (`claude -p --output-format json --permission-mode acceptEdits`, Claude Code 2.1.260; the commands, fixtures and
@@ -53,6 +54,9 @@ caveats are in `tools/baseline/sample-runs-before.md`). Prompt-side tokens are `
 | S1 | `/iru-setup-typescript-github-workflows` on a TypeScript library fixture | 1,158,903 | 5,977 | 0.2993 | 69.0 s | 336,756 / 0.3932 / 73.6 s, on Sonnet instead of Haiku, and the run stopped to ask a question without writing files; the same prompt with the model forced back to Haiku: 1,598,692 / 0.3357 / 132.7 s (higher, it now follows the whole documented job) | Templates byte-identical (14 of 14 skills). Generated files not byte-identical: the model's own choices differ (integration branch, optional steps), see `tools/baseline/sample-runs-after.md`
 | S2 | `/iru-setup-android-gitignore` on an empty repository | 303,946 | 3,786 | 0.5287 | 58.1 s | 315,447 / 0.0999 / 31.8 s, on Haiku instead of Opus (the old frontmatter did not parse); it stopped to ask for module names. With the model line removed: 298,954 / 0.5744 / 76.0 s | Yes: the root `.gitignore` is identical (740 bytes) in the run on the default model
 | S3 | `/iru-explore` on the TypeScript library fixture | 259,764 | 3,835 | 0.6432 | 59.6 s | 257,500 / 0.6860 / 83.5 s (tokens slightly lower, cost and duration higher) | Same `Project type` and `Repository host`; the message now also carries a `Build & layout` line
+| S1 (effort tiers, #46) | `/iru-setup-typescript-github-workflows` on a recreated library fixture, tree of `main` against this tree, same model (Sonnet) | 964,074 | 11,903 | 0.5613 | 73.2 s | 1,068,670 / 0.5803 / 71.0 s (+10.9 % prompt side, +3.4 % cost, -3.1 % time; single runs) | Not byte-identical, functionally equivalent: same five files, four byte-identical; `build.yml` comments and a `permissions` block, and two `.gitignore` lines, differ
+| S2 (effort tiers, #46) | `/iru-setup-android-gitignore` on an empty repository, same model (Haiku) | 244,416 | 3,494 | 0.0119 | 19.2 s | 240,744 / 0.0110 / 13.8 s (-1.5 % prompt side, -7.6 % cost, -28 % time) | Yes: root `.gitignore` byte-identical (740 bytes)
+| `iru-java-javadoc` audit (effort tiers, #46) | `/iru-java-javadoc Calc` on a one-class Maven fixture, same model (Sonnet) | 219,372 | 1,885 | 0.1827 | 15.6 s | 367,383 / 0.1990 / 18.0 s (+67 % prompt side, +8.9 % cost; single run, two more turns) | Not byte-identical, functionally equivalent: the same six items documented with the same tags, wording differs
 |===
 
 Cost is only comparable between the before and after run of the same sample (the samples use different models and
@@ -78,77 +82,126 @@ error. CI runs it on every pull request (`.github/workflows/catalog-check.yml`).
 |===
 | Budget | Level | Why
 
-| `description` at most 1,024 characters, for every skill and agent | error | Claude Code caps each entry of the skill listing at 1,536 characters and gives the whole listing about 1 % of the context window. With 196 skills the listing cannot hold long descriptions: skills that do not fit are listed by name only, so Claude cannot tell when to use them.
+| `description` at most 1,024 characters, for every skill and agent | error | Claude Code caps each entry of the skill listing at 1,536 characters and gives the whole listing about 1 % of the context window. With 201 skills the listing cannot hold long descriptions: skills that do not fit are listed by name only, so Claude cannot tell when to use them.
 | The invocation form (`/iru-...` or "Invoke as") within the first 200 characters | error | The part of a description that survives truncation must say how the skill is called.
 | Internal skills (only ever invoked by other catalog skills through `Skill()`, listed in the budgets file) target 400 characters | warning | Nobody types them, so their description only has to be unambiguous to the calling skill.
 | `SKILL.md` at most 1,000 lines | error | The whole body is read on every invocation. Large generated-file templates live in `templates/` and are read only for the variant in use.
 | `SKILL.md` at most 500 lines | warning | The recommended size for a skill body.
 | Frontmatter parses with a strict YAML parser and `claude plugin validate` | error | An unquoted `: ` inside a description made 39 skills fail to parse; Claude Code then loads the skill with no description and no model.
 | Every agent pins a `model` | error | An unpinned `iru-gate-runner` inherited the caller's (more expensive) model.
+| Every skill, and every agent whose `model` is not `inherit`, sets an `effort` of `low`, `medium` or `high`; `haiku` skills and agents are `low`; `high` only on the allow-lists | error | Without it each skill runs at the fixed default of the model in use. See <<effort-tiers>>.
 | Shared reference files stay byte-identical | error | They are copied per skill so each skill stays self-contained.
 | `templates/` and `reference/` paths named in a `SKILL.md` exist, and every template is named | error | Moving content out of the body must not leave dangling or orphaned files.
 |===
 
 == Model tiers
 
-Each skill and agent carries one `model`. The tier follows the kind of work, not the language:
+Each skill and agent carries one `model`. The tier follows the kind of work, not the language. The `model` of a skill is applied only when the user types its slash command; an inline `Skill()` call keeps the caller's model (see <<model-in-practice>>), so the tier of a skill that other skills call inline is applied through the `Agent()` call that dispatches it instead:
 
 [cols="1,3,1",options="header"]
 |===
 | Model | Used for | Skills now
 
 | `haiku` | Mechanical work that runs a tool and reports: test, coverage and code-quality gates, version bumps, `-gitignore` scaffolds, `iru-check-license`, `iru-check-security`, `iru-build-docs`, `iru-knowledge-complete` and `iru-knowledge-setup`. | 58
-| `sonnet` | Writing code and files: every `iru-<key>-code-one-task` and `-code-one-task-group`, the `*-generate-all-tests` skills, the doc-audit skills that generate missing doc comments, scaffolds, workflow generators, orchestrators, ticket and PR skills (including `iru-functional-definition`, `iru-review-functional-definition` and the opt-in `iru-evidence`). | 140
-| `opus` | Judgment over an unfamiliar repository or an open-ended review: `iru-explore`, `iru-plan`, `iru-pr-review`. | 3
+| `sonnet` | Writing code and files: every `iru-<key>-code-one-task` and `-code-one-task-group`, the `*-generate-all-tests` skills, the doc-audit skills that generate missing doc comments, scaffolds, workflow generators, orchestrators, ticket and PR skills (including `iru-functional-definition`, `iru-review-functional-definition` and the opt-in `iru-evidence`). | 139
+| `opus` | Judgment over an unfamiliar repository or an open-ended review: `iru-explore`, `iru-plan`, `iru-pr-review`, and the orchestrator `iru-issue`, which runs those three inline and so needs their model for the whole turn (its coding is delegated to `sonnet` agents). | 4
 |===
 
-Agents: `iru-gate-runner` and `iru-change-summarizer` are `haiku`; `iru-evidence-collector` is `sonnet`, because captures need judgment (starting services, adapting recipes, deciding what the environment cannot produce) and, being opt-in, it costs nothing unless the user asks for evidence at the `iru-issue` or `iru-pr-description` prompt; `iru-isolated-skill-executor` is `inherit`, because it
-runs a whole coding skill whose own `model` must decide; `iru-functional-reviewer` is `opus`, because judging whether a
+Agents: `iru-gate-runner` and `iru-change-summarizer` are `haiku` (`effort: low`); `iru-evidence-collector` is `sonnet` (`effort: medium`), because captures need judgment (starting services, adapting recipes, deciding what the environment cannot produce) and, being opt-in, it costs nothing unless the user asks for evidence at the `iru-issue` or `iru-pr-description` prompt; `iru-isolated-skill-executor` is `inherit` and sets no `effort`, because the skill it runs sets its own level (and the `Agent()` call that dispatches it pins the `model`); `iru-functional-reviewer` is `opus` with `effort: high`, because judging whether a
 definition is complete and testable is an open-ended review, and it runs in an isolated context that returns findings only.
 The functional definition loop is capped at 3 review rounds, which bounds the `opus` reviewer to three invocations per draft. Before this change about 30 `iru-setup-*` scaffold and workflow
 skills were `haiku` while 32 comparable ones were `sonnet`, and no agent set a model.
 
-== Prompt-cache analysis
+[#model-in-practice]
+== What `model` does in each invocation form
 
-When a skill with a `model` that differs from the current one is invoked inline through the `Skill` tool, the model
-switches for the rest of the turn. The prompt cache belongs to one model, so the conversation prefix the new model sees
-is not cached and is paid for again as a cache write; returning to the first model later can find its entry expired.
-A single inline detour is cheap, but a coding skill that ran a haiku gate inline several times per task group would
-alternate models repeatedly.
+A probe on Claude Code 2.1.267 (re-run on 2.1.341; record and commands in `tools/spikes/effort-and-model.md`) showed:
 
-The catalog avoids this in two ways:
+[cols="2,3",options="header"]
+|===
+| Invocation | Model that runs
+| The user types the slash command | The skill's `model`; the session returns to its own model afterwards.
+| A skill is invoked inline with `Skill()`, in the main conversation or inside a subagent | The caller's model. The callee's `model` is ignored.
+| `Agent({... model: "..."})` | The `model` of the call, which wins over the agent definition's `model`.
+| `Agent({... subagent_type: "..."})` without `model` | The `model` of the agent definition.
+|===
+
+So a skill's `model` is a promise only for typed commands. For everything the catalog calls, the tier is applied
+where the work is dispatched:
 
 * Gates are not run inline. `iru-code`, `iru-code-one-task-group` and every `<key>-code-one-task-group` skill dispatch
   each test, coverage, quality, license and security run to the `iru-gate-runner` agent. A subagent has its own context,
-  its own (small) prefix and its own model, so the caller's cache is untouched, and only a compact summary comes back
-  into the caller's context. Whole coding skills run through `iru-isolated-skill-executor`, which inherits the model.
-  One accepted exception remains inside the gate runner: the 11 doc-comment audit skills (`iru-java-javadoc`,
-  `iru-kotlin-kdoc`, `iru-android-dokka`, `iru-kmp-dokka`, `iru-dotnet-docfx`, `iru-typescript-tsdoc`, `iru-php-phpdoc`,
-  `iru-python-docstrings`, `iru-swift-docc`, `iru-rust-rustdoc`, `iru-go-godoc`) are `sonnet`, because they write the
-  missing doc comments, and every group skill dispatches them through the `haiku` `iru-gate-runner`, so the model still
-  switches once inside that subagent. The switch stays out of the caller's context and cache, and the subagent's prefix
-  is small, which is why it is accepted rather than fixed; the audit does not report it because the call sits inside an
-  `Agent({...})` prompt.
-* `catalog-audit.py` reports every `Skill()` call whose caller and callee models differ and that is not delegated to an
-  agent (the "inline cross-model calls" section), so a new one cannot appear unnoticed. A call counts as delegated
-  when it sits inside an `Agent({...})` prompt or within 250 characters after a mention of `iru-gate-runner` or
-  `iru-isolated-skill-executor`: the `*-generate-all-tests` skills describe the dispatch in a sentence and write the
-  `Skill()` call as the prompt it carries.
+  its own (small) prefix and its own model, so the caller's context is untouched, the gate runs on `haiku` whatever the
+  caller uses, and only a compact summary comes back. Running the gate inline would run it on the caller's (more expensive)
+  model and fill the caller's context with raw reports.
+* Whole skills (coding skills, and the scaffold, workflow and gitignore skills the `*-repository` orchestrators run) go
+  through `iru-isolated-skill-executor`, which is `inherit`; because that agent would then inherit the orchestrator's
+  model, every such dispatch passes the model of the skill it runs (`model: "sonnet"`, or `model: "haiku"` for a
+  `-gitignore` skill) in its `Agent()` call.
+* The 11 doc-comment audit skills (`iru-java-javadoc`, `iru-kotlin-kdoc`, `iru-android-dokka`, `iru-kmp-dokka`,
+  `iru-dotnet-docfx`, `iru-typescript-tsdoc`, `iru-php-phpdoc`, `iru-python-docstrings`, `iru-swift-docc`,
+  `iru-rust-rustdoc`, `iru-go-godoc`) write missing doc comments, so they need `sonnet`. They are dispatched through the
+  `haiku` `iru-gate-runner` with `model: "sonnet"` in the `Agent()` call: the call's model decides, not the audited
+  skill's.
+* Unnamed `Agent({...})` calls (per-class test writing, the draft of a PR description, metadata extraction) also pin a
+  `model`, so they do not depend on what the caller runs on.
 
-The audit found 21 such calls in the original tree. Four of them (the `*-generate-all-tests` skills of `android`, `dotnet`,
-`kmp` and `swift`, which already run the test skill through `iru-gate-runner`) are recognised as delegated by the rule
-above and no longer reported. The 13 call sites that remain (12 caller/callee pairs) were all reviewed and are recorded
-with their reason under `accepted_cross_model_calls` in the budgets file:
+`catalog-audit.py` reports every `Skill()` call whose caller and callee models differ and that is not delegated to an
+agent (the "inline cross-model calls" section), so a new one cannot appear unnoticed. Because the callee's model is not
+applied, the list shows where a tier is not applied. A call counts as delegated when it sits inside an `Agent({...})`
+prompt or within 250 characters after a mention of `iru-gate-runner` or `iru-isolated-skill-executor`.
 
-* 10 are calls to `iru-explore` (`opus`) from skills that need its report (project type, technology stack, docs location)
-  in their own context; an agent would return only a summary, and the exploration is a one-off per run.
-* 2 are `iru-issue` calling `iru-plan` and `iru-pr-review` (`opus`): both are interactive (questions, confirmation before
-  posting comments), so they must run in the orchestrator's conversation, not in an isolated agent.
-* 1 is `iru-knowledge-compact` calling `iru-knowledge-complete` (`haiku`), a single-purpose file operation whose stop
-  message the caller reads; an agent per item would add a context for a few file edits.
+The audit lists 14 such calls, all recorded with their reason under `accepted_cross_model_calls` in the budgets file:
 
-The remaining differences of the original list (four `*-repository` orchestrators that were `haiku` calling `sonnet`
-scaffolds) disappeared when those orchestrators moved to `sonnet`.
+* 10 are calls to `iru-explore` from `sonnet` skills that only need its report (project type, technology stack, docs
+  location) in their own context; they get the report on the caller's model, which is enough, and an agent would return
+  only a summary.
+* 2 are `iru-issue` calling `iru-pr-description` and `iru-evidence`, which run on the orchestrator's `opus`.
+* 1 is `iru-knowledge-compact` calling `iru-knowledge-complete`, a single-purpose file operation whose stop message the
+  caller reads.
+
+`iru-issue` calling `iru-explore`, `iru-plan` and `iru-pr-review` is no longer a cross-model call: `iru-issue` is `opus`,
+so the three run on `opus` as intended.
+
+Prompt cache: a model switch inside one turn would re-pay the conversation prefix, but since an inline call does not
+switch the model, the cache is not the concern it was assumed to be; it only matters for typed commands and subagents,
+which already have their own context.
+
+[#effort-tiers]
+== Effort tiers
+
+Each skill and agent also carries one `effort` next to `model`: how much reasoning the model spends. The allowed values are
+`low`, `medium` and `high`. `xhigh` and `max` are not used: they multiply thinking tokens and duration for a catalog whose
+decisions are mostly taken by templates, tools and a plan, and the probe showed no case where `high` was not enough.
+Without an `effort`, a skill runs at the fixed default of the model in use, which is not the same for every model and
+cannot be audited; an explicit value makes the tier visible and enforceable.
+
+[cols="1,4",options="header"]
+|===
+| Effort | Used for
+
+| `high` | Where the pipeline decides: `iru-plan`, `iru-pr-review`, `iru-functional-definition`, `iru-split-github-issue`, `iru-database-query-review`; agent `iru-functional-reviewer`. Only these may use it (allow-lists in the budgets file).
+| `medium` | `iru-explore`; every `*-code-one-task` and `*-code-one-task-group` skill, `iru-code`, `iru-issue`, `iru-release`; the `*-generate-all-tests` skills; documentation, knowledge and ticket-intake skills (`iru-update-docs`, `iru-evidence`, `iru-knowledge-*`, `iru-create-github-issue`, `iru-create-jira-ticket`, `iru-draft-github-issue`); agent `iru-evidence-collector`.
+| `low` | Where a tool or a template decides: every `haiku` skill (mandatory), the `sonnet` `iru-setup-*` scaffolds, the doc-comment audits, `iru-pr-description`, `iru-review-functional-definition`, `iru-review-github-issue`, `iru-update-antora`, `iru-generate-skill-docs`; agents `iru-gate-runner` and `iru-change-summarizer`.
+| none | `iru-isolated-skill-executor` (`model: inherit`): the skill it runs sets its own level.
+|===
+
+How effort behaves (probe, same record as above):
+
+* `effort` is honored in skills, typed or inline, and in agents.
+* It leaks through inline calls: unlike `model`, the `effort` of a skill called inline applies for the rest of the turn.
+  For example `iru-plan` (`high`) called inline by `iru-issue` (`medium`) keeps `high` for the later steps, so those steps must
+  not rely on a lower level. The audit lists these calls as "inline cross-effort calls".
+* A subagent without `effort` inherits the level of the skill that spawns it; one that sets it uses its own.
+* When an agent with `effort` runs a skill with a different `effort`, the skill's effort wins, in both directions.
+
+Check on the `low` tier (single run per side, same model, tree of `main` against this tree, rows "effort tiers, #46" in the
+sample table above): `iru-setup-android-gitignore` wrote a byte-identical `.gitignore`; `iru-setup-typescript-github-workflows`
+and `iru-java-javadoc` produced the same files and the same documented items, differing only in wording, optional comments and
+one extra `permissions` block, which is model nondeterminism judged functionally. No `low` group regressed, so no skill was moved
+back to `medium` and there is no deviation to record. Cost and duration did not move measurably in either direction.
+
+The rules are enforced by `catalog-audit.py` (`effort-missing`, `effort-not-allowed`, `effort-tier`); see `tools/README.md`.
 
 [#splitting-the-catalog]
 == Splitting the catalog

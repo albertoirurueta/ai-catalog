@@ -8,6 +8,8 @@ Gives a Spring Boot service one definition of its runtime dependencies, used by 
 `./gradlew integrationTest`) and a developer running the application locally. Works for Java or Kotlin services on
 Maven or Gradle.
 
+Model: sonnet · Effort: low
+
 == Purpose
 
 The single most valuable property of this setup is that the two paths **cannot drift**: the integration tests start

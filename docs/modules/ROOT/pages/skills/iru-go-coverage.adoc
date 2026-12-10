@@ -6,6 +6,8 @@ NOTE: This documentation was generated with the assistance of AI. Please report 
 
 Run a Go module's (or Go workspace's) fast, container-free tests with Go's statement coverage and report the exact, measured coverage for the files the caller cares about, read from the coverprofile. It is a report-only skill: it never adds tests or modifies source or test code.
 
+Model: haiku · Effort: low
+
 == Purpose
 
 `go tool cover -func` only reports per-function figures, so `iru-go-coverage` runs `go test -covermode=atomic -coverpkg=<pattern> -coverprofile=build/coverage/cover.out` and reads the profile with a small stdlib Python parser. The parser merges the duplicate blocks `-coverpkg` writes once per test binary, maps import paths back to repository-relative files, excludes generated files (`// Code generated ... DO NOT EDIT.`), and reports the statement % for the total and per file, with uncovered line ranges for files under the bar.

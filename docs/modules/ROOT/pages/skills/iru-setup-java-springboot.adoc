@@ -12,6 +12,8 @@ the language, build tool, Kotlin version, whether the project is open source, it
 `springboot-stack.yml` manifest, and then delegates all file generation to seven sub-skills (eight when
 `frontend: hilla`).
 
+Model: sonnet · Effort: low
+
 == Purpose
 
 `iru-setup-java-springboot` is the top-level entry point for starting a Spring Boot microservice from nothing, or for updating a repository

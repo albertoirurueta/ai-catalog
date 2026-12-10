@@ -8,6 +8,8 @@ Carry out a single task's implementation, tests, and checkbox update against the
 This is the narrowest execution unit in the `iru-code` pipeline: `iru-swift-code-one-task-group` calls it once
 per task in a bucket (potentially many at once, in parallel agents via `iru-isolated-skill-executor`).
 
+Model: sonnet · Effort: medium
+
 == Purpose
 
 `iru-swift-code-one-task` is the Swift-specific implementation worker `iru-swift-code-one-task-group` calls once

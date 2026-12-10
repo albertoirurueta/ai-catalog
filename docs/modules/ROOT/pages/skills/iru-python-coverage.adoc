@@ -6,6 +6,8 @@ NOTE: This documentation was generated with the assistance of AI. Please report 
 
 Run a Python project's fast (container-free) pytest suite with coverage.py enabled and report the exact, measured line and branch coverage for the files the caller cares about, read from a Cobertura XML report. It is a read-only measuring skill: it never adds tests, modifies source or test code, or changes coverage configuration unless asked to as a follow-up.
 
+Model: haiku · Effort: low
+
 == Purpose
 
 A coverage number is only meaningful if coverage is actually wired and the right code is measured. `iru-python-coverage` checks that `pytest-cov` (or at least `coverage`) is installed, reads the project's `[tool.coverage.*]` configuration (`source`, `omit`, `branch`, `fail_under`, `concurrency`), runs the fast selection with coverage, and computes line %, branch % and coverage.py's combined % from the XML. The gate run always deselects integration tests, because a figure that depends on Docker cannot be reproduced without it. A missing wiring, a run that wrote no report, or a target outside the measured source is reported instead of a misleading percentage.

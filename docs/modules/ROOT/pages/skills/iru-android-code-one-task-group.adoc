@@ -10,6 +10,8 @@ once per task (in parallel when the group allows it), then validate the entire b
 license headers, KDoc, scoped unit tests, an 80% unit-test line-coverage bar, a full-suite run, and a code-quality
 regression check — plus, when the bucket touched UI, a UI stage (Robolectric/Roborazzi screenshots and accessibility checks).
 
+Model: sonnet · Effort: medium
+
 == Purpose
 
 `iru-android-code-one-task-group` is the Gradle/Kotlin counterpart to `iru-java-code-one-task-group` and

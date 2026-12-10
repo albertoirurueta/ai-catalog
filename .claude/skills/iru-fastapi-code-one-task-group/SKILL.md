@@ -2,6 +2,7 @@
 name: iru-fastapi-code-one-task-group
 description: "Invoked as /iru-fastapi-code-one-task-group <bucket text> (the group's tasks, Parallelizable verdict, code-state context) via Skill. Implements one FastAPI task bucket: one quality baseline, iru-fastapi-code-one-task per task (parallel when allowed), then validates the bucket once (license, docstrings, tests, 80% coverage, Ruff/mypy, Alembic, locked integration stage) and finalizes checkboxes."
 model: sonnet
+effort: medium
 allowed-tools: Read Edit Write Bash(uv run *) Bash(poetry run *) Bash(pdm run *) Bash(pipenv run *) Bash(.venv/bin/*) Bash(python *) Bash(python3 *) Bash(docker *) Bash(command -v *) Bash(git status *) Bash(git diff *) Bash(git log *) Bash(git rev-parse *) Bash(find *) Bash(grep *) Bash(ls *) Bash(cat *) Bash(date *) Bash(mkdir .integration-test.lock*) Bash(rmdir .integration-test.lock*) Bash(rm -f .integration-test.lock/owner) Skill Agent
 ---
 
@@ -28,7 +29,7 @@ Three things shape the validation order:
    inside `iru-python-code-quality` is the only check that sees a missing `await`, a wrong response type, or a type
    error in a test, so it is never skipped when configured.
 
-It uses a medium model on purpose: the plan carries the hard reasoning; this skill drives execution of it.
+It uses a medium model and `effort: medium` on purpose: the plan carries the hard reasoning; this skill drives execution of it.
 
 Agent dispatch: call the catalog agents as `subagent_type: "<agent-name>"` (for example `"iru-gate-runner"`) when installed under `.claude/agents/`, or as `"iru-core:<agent-name>"` when installed as a plugin — use whichever name appears in your available agent types. Every `subagent_type` below is written in the first form.
 
@@ -103,6 +104,7 @@ whole bucket. It is acquired in Step 3.9a, immediately before the run that needs
   Agent({
     description: "Implement <task N> via iru-fastapi-code-one-task",
     subagent_type: "iru-isolated-skill-executor",
+    model: "sonnet",
     prompt: "Invoke Skill({skill: \"iru-fastapi-code-one-task\", args: \"<the task's full text, including its exact
       implementation_plan.md checkbox line(s) for itself and its sub-tasks, its sub-tasks' own text, and any
       relevant Current code state context>\"}). Report back: the detected shape, the files touched (including
@@ -146,12 +148,13 @@ they pass**:
    choice for the rest of the run. Skip if `iru-check-license` isn't installed.
 
 2. **Docstrings**, via `iru-gate-runner`: `Agent({description: "Update docstrings for task group", subagent_type:
-   "iru-gate-runner", prompt: "Invoke Skill({skill: \"iru-python-docstrings\", args: \"<production files only — no
+   "iru-gate-runner", model: "sonnet", prompt: "Invoke Skill({skill: \"iru-python-docstrings\", args: \"<production files only — no
    tests, no Alembic revisions>\"}) in this FastAPI project. Report back only which public modules, classes,
    functions, path operations, and models were documented or completed, and whether the verification (Ruff D rules,
    interrogate if configured, the API-docs build — Sphinx, MkDocs, or pdoc, whichever the project has) passed or the
    run was audit-only."})`. Fix and re-invoke until any configured docs build passes. Skip if
    `iru-python-docstrings` isn't installed. A lot of backfilling here means the per-task skill was bypassed.
+   The call pins `model: "sonnet"` because the call's model decides, not the audited skill's own `model`.
 
 3. **Scoped fast tests**, via `iru-gate-runner`: `Agent({description: "Run fast tests for task group",
    subagent_type: "iru-gate-runner", prompt: "Invoke Skill({skill: \"iru-python-test\", args: \"fast <the fast test

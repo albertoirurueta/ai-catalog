@@ -8,6 +8,8 @@ Convert one or more pending/not-completed agreements from the `knowledge/` base 
 which agreement, gathering why it matters, and handing that off to `iru-create-jira-ticket` to actually draft
 and file it.
 
+Model: sonnet · Effort: medium
+
 == Purpose
 
 `iru-knowledge-to-jira` is the Jira counterpart to xref:skills/iru-knowledge-to-issue.adoc[`iru-knowledge-to-issue`]

@@ -9,6 +9,8 @@ agree with it: `lib/build.gradle.kts`'s `libraryVersion`, `app/build.gradle.kts`
 catalog's own convention, `versionCode`), and — optionally — `README.md`/Antora version mentions. This skill
 never computes a version itself; it only applies exactly the string it is given, after validating its shape.
 
+Model: haiku · Effort: low
+
 == Purpose
 
 `iru-android-bump-version` is the Android/Gradle-ecosystem equivalent of a Maven `pom.xml` version bump: a small,

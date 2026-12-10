@@ -9,6 +9,8 @@ app's toolchain (`expo` or `metro`) and the rest of its profile at runtime, load
 own `reference/` directory, and never runs Jest, `tsc`, ESLint, Gradle, CocoaPods, `xcodebuild`, Metro, `expo
 prebuild`, or any e2e flow.
 
+Model: sonnet · Effort: medium
+
 == Purpose
 
 `iru-react-native-code-one-task` is the narrowest execution unit for a `react-native`-tagged task in the `iru-code`

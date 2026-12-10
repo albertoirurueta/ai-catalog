@@ -2,6 +2,7 @@
 name: iru-evidence
 description: "/iru-evidence [<pr-id>] [<ticket-id>] [type: <screenshot|gif|video|curl|cli>,...] [target: pr|ticket|both] [captures: <dir>] - captures evidence that each acceptance criterion works (screenshots, GIF, video, cURL, CLI transcript, text), redacts secrets, shows the comment draft and, after confirmation, posts it on the PR and/or ticket (GitHub, Bitbucket, Azure DevOps/TFS, Jira). Opt-in; stops when the security gate fired. Use after implementing a ticket to prove the result."
 model: sonnet
+effort: medium
 ---
 
 # Evidence

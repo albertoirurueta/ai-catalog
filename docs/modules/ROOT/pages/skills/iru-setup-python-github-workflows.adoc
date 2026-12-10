@@ -8,6 +8,8 @@ Scaffolds or updates the CI/CD and security pipeline for a Python web repository
 or a Django project — driving everything through the uv commands that the matching `iru-setup-python-*` scaffold
 defines.
 
+Model: sonnet · Effort: low
+
 == Purpose
 
 `iru-setup-python-github-workflows` writes the GitHub Actions files a FastAPI or Django repository needs, matched to

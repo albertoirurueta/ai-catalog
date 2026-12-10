@@ -35,11 +35,12 @@ _SPEC.loader.exec_module(audit)
 SHARED = "same shared content\n"
 
 
-def skill_text(name, model="sonnet", description=None, body=""):
+def skill_text(name, model="sonnet", description=None, body="", effort=None):
     description = (
         description if description is not None else f"Does {name}. Invoke as `/{name}`."
     )
-    return f"---\nname: {name}\ndescription: {description}\nmodel: {model}\n---\n\n# {name}\n\n{body}"
+    effort_line = f"effort: {effort}\n" if effort else ""
+    return f"---\nname: {name}\ndescription: {description}\nmodel: {model}\n{effort_line}---\n\n# {name}\n\n{body}"
 
 
 class CatalogTestCase(unittest.TestCase):
@@ -455,6 +456,109 @@ class CheckTests(CatalogTestCase):
         self.assertIn(("warning", "inline-cross-model-call", "iru-a"), found)
         escalated = self.rules(dict(self.BUDGETS, inline_cross_model_level="error"))
         self.assertIn(("error", "inline-cross-model-call", "iru-a"), escalated)
+
+
+class EffortTests(CatalogTestCase):
+    BUDGETS: ClassVar[dict] = {
+        "require_effort": True,
+        "allowed_efforts": ["low", "medium", "high"],
+        "high_effort_skills": ["iru-deep"],
+        "high_effort_agents": ["iru-deep-agent"],
+    }
+
+    def rules(self, budgets=None):
+        budgets = budgets or self.BUDGETS
+        data = audit.analyse(self.root, budgets)
+        return {(v["level"], v["rule"], v["subject"]) for v in audit.run_checks(data, budgets)}
+
+    def test_entry_carries_effort(self):
+        self.skill("iru-a", effort="medium")
+        self.skill("iru-b")
+        self.agent("ag", "---\nname: ag\ndescription: d\nmodel: haiku\neffort: low\n---\nbody")
+        data = audit.analyse(self.root)
+        self.assertEqual(data["skills"]["iru-a"]["effort"], "medium")
+        self.assertIsNone(data["skills"]["iru-b"]["effort"])
+        self.assertEqual(data["agents"]["ag"]["effort"], "low")
+        view = audit.public_view(data)
+        self.assertEqual(view["skills"]["iru-a"]["effort"], "medium")
+        report = audit.markdown_report(data)
+        self.assertIn("Effort", report)
+
+    def test_missing_effort_is_an_error(self):
+        self.skill("iru-a")
+        self.agent("ag", "---\nname: ag\ndescription: d\nmodel: sonnet\n---\nbody")
+        self.agent("inh", "---\nname: inh\ndescription: d\nmodel: inherit\n---\nbody")
+        found = self.rules()
+        self.assertIn(("error", "effort-missing", "iru-a"), found)
+        self.assertIn(("error", "effort-missing", "agent:ag"), found)
+        self.assertNotIn(("error", "effort-missing", "agent:inh"), found)
+        self.assertNotIn(
+            ("error", "effort-missing", "iru-a"), self.rules({"require_effort": False})
+        )
+
+    def test_disallowed_effort_is_rejected(self):
+        self.skill("iru-max", effort="max")
+        self.skill("iru-xhigh", effort="xhigh")
+        found = self.rules()
+        self.assertIn(("error", "effort-not-allowed", "iru-max"), found)
+        self.assertIn(("error", "effort-not-allowed", "iru-xhigh"), found)
+
+    def test_haiku_requires_low(self):
+        self.skill("iru-h", model="haiku", effort="medium")
+        self.skill("iru-ok", model="haiku", effort="low")
+        found = self.rules()
+        self.assertIn(("error", "effort-tier", "iru-h"), found)
+        self.assertNotIn(("error", "effort-tier", "iru-ok"), found)
+
+    def test_high_only_in_allow_list(self):
+        self.skill("iru-other", effort="high")
+        self.skill("iru-deep", effort="high")
+        self.agent("a-high", "---\nname: a\ndescription: d\nmodel: opus\neffort: high\n---\nbody")
+        self.agent(
+            "iru-deep-agent",
+            "---\nname: a\ndescription: d\nmodel: opus\neffort: high\n---\nbody",
+        )
+        found = self.rules()
+        self.assertIn(("error", "effort-tier", "iru-other"), found)
+        self.assertNotIn(("error", "effort-tier", "iru-deep"), found)
+        self.assertIn(("error", "effort-tier", "agent:a-high"), found)
+        self.assertNotIn(("error", "effort-tier", "agent:iru-deep-agent"), found)
+
+    def test_inherit_agent_must_not_set_effort(self):
+        self.agent(
+            "inh", "---\nname: inh\ndescription: d\nmodel: inherit\neffort: low\n---\nbody"
+        )
+        self.assertIn(("error", "effort-tier", "agent:inh"), self.rules())
+
+    def test_inline_cross_effort_call_is_reported(self):
+        self.skill(
+            "iru-a",
+            effort="medium",
+            body='Run `Skill({skill: "iru-b"})` and `Skill({skill: "iru-c"})`.\n',
+        )
+        self.skill("iru-b", effort="low")
+        self.skill("iru-c", effort="medium")
+        self.skill(
+            "iru-d",
+            effort="medium",
+            body='Agent({description: "x", prompt: "Invoke Skill({skill: \\"iru-b\\"})"})\n',
+        )
+        data = audit.analyse(self.root, {})
+        self.assertEqual(
+            [(c["caller"], c["callee"]) for c in data["inline_cross_effort_calls"]],
+            [("iru-a", "iru-b")],
+        )
+        violations = audit.run_checks(data, {})
+        self.assertEqual(
+            [(v["level"], v["rule"]) for v in violations if v["rule"].startswith("inline-cross-effort")],
+            [("warning", "inline-cross-effort-call")],
+        )
+        escalated = audit.run_checks(data, {"inline_cross_effort_level": "error"})
+        self.assertIn(
+            ("error", "inline-cross-effort-call"),
+            {(v["level"], v["rule"]) for v in escalated},
+        )
+        self.assertIn("rest of the turn", audit.markdown_report(data))
 
 
 class AssetPathTests(CatalogTestCase):

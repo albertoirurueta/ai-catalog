@@ -2,6 +2,7 @@
 name: iru-setup-swift-github-workflows
 description: "/iru-setup-swift-github-workflows [args] creates or updates build.yml, release.yml, sync.yml, security.yml and dependabot.yml for a Swift repository from iru-setup-swift-library (flavor library) or iru-setup-apple-app (flavor app). Key args: flavor (required), platforms, runner, signing, ci-tests, pages, on-existing. Asks Update/Keep/Replace/Stop on existing files."
 model: sonnet
+effort: low
 ---
 
 # Setup Swift GitHub Workflows

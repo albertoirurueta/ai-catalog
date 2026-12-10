@@ -10,6 +10,8 @@ Periphery — then report every issue found, grouped by tool and classified by r
 read-only reporting skill: it runs static analysis and formatting checks and reports results, it never fixes
 issues or edits any tool's configuration.
 
+Model: haiku · Effort: low
+
 == Purpose
 
 `iru-swift-code-quality` is the Swift-stack equivalent of `iru-java-code-quality`/`iru-typescript-code-quality`/

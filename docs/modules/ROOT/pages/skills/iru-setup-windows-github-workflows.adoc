@@ -8,6 +8,8 @@ Scaffold or update the CI/CD pipeline for a Windows desktop app built by `iru-se
 everything that can run on Linux runs on `ubuntu-latest`, and only what needs Windows uses `windows-latest`, because
 Windows minutes cost about 1.7x Linux minutes on a private repository.
 
+Model: sonnet · Effort: low
+
 == Purpose
 
 `iru-setup-windows-github-workflows` is the CI/CD step of the Windows chain run by `iru-setup-windows-repository`, and it

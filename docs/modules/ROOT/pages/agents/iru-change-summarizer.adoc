@@ -8,6 +8,8 @@ A custom agent that, given a git commit/tag range, reads the actual commits and 
 a short bullet list of real, user-facing changes — filtering out tooling/CI/formatting-only noise, and grouping
 into Keep a Changelog categories when asked.
 
+Model: haiku · Effort: low
+
 == Purpose
 
 `iru-change-summarizer` generalizes a fan-out pattern `iru-setup-changelog` needs when backfilling a long tag history:

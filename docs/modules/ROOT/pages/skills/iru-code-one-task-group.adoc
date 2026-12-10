@@ -8,6 +8,8 @@ Implement every task and sub-task in a single task group from an `implementation
 dispatching each task by its declared language/framework key to the matching `<key>-code-one-task-group` skill
 — falling back to a best-effort direct implementation when its key has no matching skill installed.
 
+Model: sonnet · Effort: medium
+
 == Purpose
 
 `iru-code-one-task-group` is the generic, language-agnostic dispatcher `iru-code` calls once per plan group. It resolves

@@ -11,6 +11,8 @@ by tool. This is the .NET/C# equivalent of `iru-java-code-quality` (StyleCop.Ana
 SpotBugs combined). It is a read-only reporting skill: it runs static analysis and reports results, it does not
 fix issues unless asked to as an explicit follow-up.
 
+Model: haiku · Effort: low
+
 == Purpose
 
 `iru-dotnet-code-quality` gives a fast, focused lint pass without a separate per-tool CLI invocation — both

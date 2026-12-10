@@ -8,6 +8,8 @@ Run the Kover coverage a Kotlin Multiplatform (Android + iOS) project has wired 
 line/branch coverage for the requested scope -- per class, per module and for the whole project. This is a
 report-only skill: it never adds tests or modifies source, test or build files.
 
+Model: haiku · Effort: low
+
 == Purpose
 
 `iru-kmp-coverage` checks whether the Kover Gradle plugin is wired (root aggregation via

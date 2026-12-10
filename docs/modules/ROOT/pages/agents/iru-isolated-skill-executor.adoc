@@ -8,6 +8,8 @@ A custom agent that runs a single named skill end to end in a completely fresh c
 caller's prior conversation — so an earlier exploration/planning transcript can't bias the run, while the caller
 keeps executing afterward.
 
+Model: inherit · Effort: none
+
 == Purpose
 
 `iru-isolated-skill-executor` formalizes a delegation shape distinct from xref:agents/iru-gate-runner.adoc[]: instead of

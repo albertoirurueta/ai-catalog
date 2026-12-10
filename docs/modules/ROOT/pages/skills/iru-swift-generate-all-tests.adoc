@@ -9,6 +9,8 @@ every production type (struct, class, enum, actor) with no test at all or with m
 then write or extend tests for each until it clears it. Swift Package Manager and Xcode projects only; it never
 runs against, or falls back to, any other language.
 
+Model: sonnet · Effort: medium
+
 == Purpose
 
 `iru-swift-generate-all-tests` answers "bring this whole Swift codebase's test coverage up to a bar" rather than

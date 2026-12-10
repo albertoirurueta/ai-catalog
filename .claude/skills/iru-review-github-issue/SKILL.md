@@ -2,6 +2,7 @@
 name: iru-review-github-issue
 description: "/iru-review-github-issue <issue-number> or /iru-review-github-issue draft:<path> (draft file: first line '# <title>', rest the body); optional kind: functional|documentation overrides auto-detection. Reviews a GitHub issue against a quality checklist and returns classified findings (gap / pending / inconsistency / doubt), each with the exact question to ask, plus size signals hinting at /iru-split-github-issue. Read-only: on an existing issue it posts a comment or edits the body only after explicit confirmation. GitHub-only. Use before picking up an issue with /iru-issue, or as the review loop of /iru-draft-github-issue."
 model: sonnet
+effort: low
 ---
 
 # Review GitHub Issue

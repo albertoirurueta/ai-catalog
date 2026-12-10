@@ -9,6 +9,8 @@ Quarkus), using this repository's own `.gitignore` as the
 concrete reference template — never overwriting an existing file without showing the user exactly what would
 change and getting an explicit Update / Keep / Replace decision first.
 
+Model: haiku · Effort: low
+
 == Purpose
 
 `iru-setup-java-gitignore` composes a JVM-appropriate `.gitignore`: a universal base (compiled classes, logs,

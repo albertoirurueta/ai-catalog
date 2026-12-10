@@ -9,6 +9,8 @@ flavor, branching model and mode once, collects the project's identity and share
 prints a setup-mode statement (from scratch, or an inventory of the prior setup it found), then orchestrates six
 other skills in a fixed order so nothing is asked twice.
 
+Model: sonnet · Effort: low
+
 == Purpose
 
 `iru-setup-android-repository` is the Android-specific stack orchestrator invoked by `iru-setup-repository` (or

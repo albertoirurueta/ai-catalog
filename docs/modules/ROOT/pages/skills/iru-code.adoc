@@ -8,6 +8,8 @@ Execute `implementation_plan.md` end to end, one task group at a time — implem
 validate the group once, check off its checkboxes in `implementation_plan.md`, and move to the next. This
 skill orchestrates the actual implementation work; it is the execution counterpart to the `iru-plan` skill.
 
+Model: sonnet · Effort: medium
+
 == Purpose
 
 `iru-code` is the autonomous orchestration engine of the catalog. Given a plan produced by `iru-plan` (or by `iru-issue`,

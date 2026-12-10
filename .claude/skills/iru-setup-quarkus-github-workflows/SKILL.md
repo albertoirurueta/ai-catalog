@@ -2,6 +2,7 @@
 name: iru-setup-quarkus-github-workflows
 description: "Invoked as /iru-setup-quarkus-github-workflows with optional key: value args (branches, ci-tests, pages, distribution, sonar, native, security-*, on-existing), usually by iru-setup-quarkus-repository. Creates or updates build, release, sync and security workflows plus Dependabot for a Quarkus service, from quarkus-stack.yml."
 model: sonnet
+effort: low
 ---
 
 # Setup Quarkus GitHub Workflows

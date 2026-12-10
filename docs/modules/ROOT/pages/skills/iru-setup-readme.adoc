@@ -8,6 +8,8 @@ Create or refresh a repository's root `README.md` by exploring what actually exi
 workflows, quality-tool config, documentation, license, and source code — and composing only the sections that
 real material supports.
 
+Model: sonnet · Effort: low
+
 == Purpose
 
 `iru-setup-readme` never invents version numbers, badge URLs, dashboard links, or example code that don't

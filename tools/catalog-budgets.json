@@ -18,6 +18,23 @@
     "inherit"
   ],
   "inline_cross_model_level": "warning",
+  "allowed_efforts": [
+    "low",
+    "medium",
+    "high"
+  ],
+  "require_effort": true,
+  "high_effort_skills": [
+    "iru-plan",
+    "iru-pr-review",
+    "iru-functional-definition",
+    "iru-split-github-issue",
+    "iru-database-query-review"
+  ],
+  "high_effort_agents": [
+    "iru-functional-reviewer"
+  ],
+  "inline_cross_effort_level": "warning",
   "external_skills": [
     "code-review"
   ],
@@ -238,72 +255,67 @@
     {
       "caller": "iru-create-github-issue",
       "callee": "iru-explore",
-      "reason": "Intentional direct call: iru-explore is opus by the model-tier policy and its report (Project type, Tech stack, docs location) must land in the caller's own context; routing it through an agent would return only a summary and change what the caller can use."
+      "reason": "Accepted inline call: the callee's model is not applied to an inline Skill() call (iru-explore runs on the caller's model, not its own opus). The caller only needs the stack report (Project type, Tech stack, docs location), which must land in its own context, so running it on the caller's model is enough and routing it through an agent would return only a summary."
     },
     {
       "caller": "iru-create-jira-ticket",
       "callee": "iru-explore",
-      "reason": "Intentional direct call: iru-explore is opus by the model-tier policy and its report (Project type, Tech stack, docs location) must land in the caller's own context; routing it through an agent would return only a summary and change what the caller can use."
+      "reason": "Accepted inline call: the callee's model is not applied to an inline Skill() call (iru-explore runs on the caller's model, not its own opus). The caller only needs the stack report (Project type, Tech stack, docs location), which must land in its own context, so running it on the caller's model is enough and routing it through an agent would return only a summary."
     },
     {
       "caller": "iru-database-code-one-task",
       "callee": "iru-explore",
-      "reason": "Intentional direct call: iru-explore is opus by the model-tier policy and its report (Project type, Tech stack, docs location) must land in the caller's own context; routing it through an agent would return only a summary and change what the caller can use."
+      "reason": "Accepted inline call: the callee's model is not applied to an inline Skill() call (iru-explore runs on the caller's model, not its own opus). The caller only needs the stack report (Project type, Tech stack, docs location), which must land in its own context, so running it on the caller's model is enough and routing it through an agent would return only a summary."
     },
     {
       "caller": "iru-database-query-review",
       "callee": "iru-explore",
-      "reason": "Intentional direct call: iru-explore is opus by the model-tier policy and its report (Project type, Tech stack, docs location) must land in the caller's own context; routing it through an agent would return only a summary and change what the caller can use."
+      "reason": "Accepted inline call: the callee's model is not applied to an inline Skill() call (iru-explore runs on the caller's model, not its own opus). The caller only needs the stack report (Project type, Tech stack, docs location), which must land in its own context, so running it on the caller's model is enough and routing it through an agent would return only a summary."
     },
     {
       "caller": "iru-draft-github-issue",
       "callee": "iru-explore",
-      "reason": "Intentional direct call: iru-explore is opus by the model-tier policy and its report (Project type, Tech stack, docs location) must land in the caller's own context; routing it through an agent would return only a summary and change what the caller can use."
+      "reason": "Accepted inline call: the callee's model is not applied to an inline Skill() call (iru-explore runs on the caller's model, not its own opus). The caller only needs the stack report (Project type, Tech stack, docs location), which must land in its own context, so running it on the caller's model is enough and routing it through an agent would return only a summary."
     },
     {
       "caller": "iru-functional-definition",
       "callee": "iru-explore",
-      "reason": "Intentional direct call: iru-explore is opus by the model-tier policy and its report (Project type, Tech stack, docs location) must land in the caller's own context; routing it through an agent would return only a summary and change what the caller can use."
+      "reason": "Accepted inline call: the callee's model is not applied to an inline Skill() call (iru-explore runs on the caller's model, not its own opus). The caller only needs the stack report (Project type, Tech stack, docs location), which must land in its own context, so running it on the caller's model is enough and routing it through an agent would return only a summary."
     },
     {
       "caller": "iru-issue",
-      "callee": "iru-explore",
-      "reason": "Intentional direct call: iru-explore is opus by the model-tier policy and its report (Project type, Tech stack, docs location) must land in the caller's own context; routing it through an agent would return only a summary and change what the caller can use."
+      "callee": "iru-evidence",
+      "reason": "Accepted inline call: the callee's model is not applied to an inline Skill() call, so iru-evidence runs on iru-issue's opus. It must run in the orchestrator's conversation (it asks the user and shares its context); it is opt-in and its captures run in the iru-evidence-collector agent, so only the short planning steps run on the opus orchestrator."
     },
     {
       "caller": "iru-issue",
-      "callee": "iru-plan",
-      "reason": "Intentional direct call: iru-plan is opus by policy and interactive (AskUserQuestion, plan review with the user); it must run in the orchestrator's conversation, not in an isolated agent."
-    },
-    {
-      "caller": "iru-issue",
-      "callee": "iru-pr-review",
-      "reason": "Intentional direct call: iru-pr-review is opus by policy and asks the user to confirm before posting comments; it must run in the orchestrator's conversation, not in an isolated agent."
+      "callee": "iru-pr-description",
+      "reason": "Accepted inline call: the callee's model is not applied to an inline Skill() call, so iru-pr-description runs on iru-issue's opus. It must run in the orchestrator's conversation (it asks the user and shares its context); the PR description is drafted by a sonnet Agent() inside iru-pr-description (pinned model), so running its own steps on the opus orchestrator costs little."
     },
     {
       "caller": "iru-knowledge-compact",
       "callee": "iru-knowledge-complete",
-      "reason": "Intentional direct call: iru-knowledge-complete is a single-purpose haiku file operation (delete a pending file, check off one item) whose stop-on-inconsistency message the caller must read; an agent per task would add a context for a few file edits."
+      "reason": "Accepted inline call: the callee's model is not applied to an inline Skill() call, so iru-knowledge-complete runs on the caller's model. It is a single-purpose file operation (delete a pending file, check off one item) whose stop-on-inconsistency message the caller must read; an agent per task would add a context for a few file edits."
     },
     {
       "caller": "iru-knowledge-to-issue",
       "callee": "iru-explore",
-      "reason": "Intentional direct call: iru-explore is opus by the model-tier policy and its report (Project type, Tech stack, docs location) must land in the caller's own context; routing it through an agent would return only a summary and change what the caller can use."
+      "reason": "Accepted inline call: the callee's model is not applied to an inline Skill() call (iru-explore runs on the caller's model, not its own opus). The caller only needs the stack report (Project type, Tech stack, docs location), which must land in its own context, so running it on the caller's model is enough and routing it through an agent would return only a summary."
     },
     {
       "caller": "iru-knowledge-to-jira",
       "callee": "iru-explore",
-      "reason": "Intentional direct call: iru-explore is opus by the model-tier policy and its report (Project type, Tech stack, docs location) must land in the caller's own context; routing it through an agent would return only a summary and change what the caller can use."
+      "reason": "Accepted inline call: the callee's model is not applied to an inline Skill() call (iru-explore runs on the caller's model, not its own opus). The caller only needs the stack report (Project type, Tech stack, docs location), which must land in its own context, so running it on the caller's model is enough and routing it through an agent would return only a summary."
     },
     {
       "caller": "iru-setup-readme",
       "callee": "iru-explore",
-      "reason": "Intentional direct call: iru-explore is opus by the model-tier policy and its report (Project type, Tech stack, docs location) must land in the caller's own context; routing it through an agent would return only a summary and change what the caller can use."
+      "reason": "Accepted inline call: the callee's model is not applied to an inline Skill() call (iru-explore runs on the caller's model, not its own opus). The caller only needs the stack report (Project type, Tech stack, docs location), which must land in its own context, so running it on the caller's model is enough and routing it through an agent would return only a summary."
     },
     {
       "caller": "iru-setup-repository",
       "callee": "iru-explore",
-      "reason": "Intentional direct call: iru-explore is opus by the model-tier policy and its report (Project type, Tech stack, docs location) must land in the caller's own context; routing it through an agent would return only a summary and change what the caller can use."
+      "reason": "Accepted inline call: the callee's model is not applied to an inline Skill() call (iru-explore runs on the caller's model, not its own opus). The caller only needs the stack report (Project type, Tech stack, docs location), which must land in its own context, so running it on the caller's model is enough and routing it through an agent would return only a summary."
     }
   ]
 }

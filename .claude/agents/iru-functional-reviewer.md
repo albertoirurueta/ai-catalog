@@ -2,6 +2,7 @@
 name: iru-functional-reviewer
 description: "Read-only reviewer of a functional definition draft (requirements, acceptance criteria, AC-DOC) against a checklist and the real repository: runs every checklist item, verifies every named artefact, fetches cited URLs, hunts missing functionality and incorrect statements, and returns only a Verdict / Findings / Suggestions block. Used by iru-functional-definition and iru-review-functional-definition."
 model: opus
+effort: high
 tools: Read, Grep, Glob, Bash, WebFetch
 ---
 
@@ -51,3 +52,8 @@ Suggestions:
 `class` is one of `gap`, `pending`, `inconsistency`, `doubt`, `missing-functionality`, `incorrect`. `Verdict` is `ready`
 only when there are no findings. Write `Findings: none` and `Suggestions: none` when empty. Each question must be
 phrased so the answer can be pasted into the ticket.
+
+## Why this model
+
+Pinned to `opus` with `effort: high`: finding missing functionality and incorrect statements in a functional definition is a review
+that decides what gets built, so it gets the most reasoning of any agent, and a fixed model keeps the verdict independent of the caller.

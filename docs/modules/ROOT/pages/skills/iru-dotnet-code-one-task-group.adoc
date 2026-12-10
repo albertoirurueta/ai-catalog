@@ -9,6 +9,8 @@ baseline, run `iru-dotnet-code-one-task` once per task (in parallel when the gro
 entire bucket once — license headers, XML doc comments, scoped tests, coverage, a full-suite run, and a
 code-quality regression check (and, when the bucket touches queries or mappings, a query and index review).
 
+Model: sonnet · Effort: medium
+
 == Purpose
 
 `iru-dotnet-code-one-task-group` is the .NET/C# counterpart to `iru-java-code-one-task-group` — same shape, built on

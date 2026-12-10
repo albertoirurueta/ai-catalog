@@ -9,6 +9,8 @@ update every place that names the current release/pre-release version, draft the
 pull request. This mirrors the repository's existing release history (`release_1.0.0` … `release_1.3.0`, each a
 PR into `main`) — it follows that gitflow convention rather than inventing its own.
 
+Model: sonnet · Effort: medium
+
 == Purpose
 
 `iru-release` automates the mechanical parts of cutting a release so nothing gets missed or drifts out of sync,

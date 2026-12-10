@@ -2,6 +2,7 @@
 name: iru-setup-java-github-workflows
 description: "Invoked as /iru-setup-java-github-workflows with optional key: value args, usually by iru-setup-java-library-repository. Creates or updates the develop, main, sync and security GitHub Actions workflows plus Dependabot for a Java/Maven library: build, static analysis, JaCoCo, Sonar, docs to Pages, Maven Central publish and version sync."
 model: sonnet
+effort: low
 ---
 
 # Setup Java GitHub Workflows

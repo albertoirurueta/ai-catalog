@@ -8,6 +8,8 @@ Create or refresh the root `.gitignore` for a TypeScript/npm project, mirroring 
 contract for the npm ecosystem — never overwriting an existing file without showing the user exactly what would
 change and getting explicit approval first.
 
+Model: haiku · Effort: low
+
 == Purpose
 
 `iru-setup-typescript-gitignore` composes a TypeScript-appropriate `.gitignore`: a universal base

@@ -6,6 +6,8 @@ NOTE: This documentation was generated with the assistance of AI. Please report 
 
 Review one functional definition and report the verdict of the `iru-functional-reviewer` agent.
 
+Model: sonnet · Effort: low
+
 == Purpose
 
 `iru-review-functional-definition` fetches a ticket (or reads a local draft), dispatches the read-only

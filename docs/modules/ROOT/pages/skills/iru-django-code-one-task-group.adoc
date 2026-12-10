@@ -6,6 +6,8 @@ NOTE: This documentation was generated with the assistance of AI. Please report 
 
 Implement one bucket of Django tasks from a plan's task group end to end, in any Django project, with one quality baseline up front and one consolidated validation pass at the end, and with the container-backed integration stage serialized behind a repository-wide lock.
 
+Model: sonnet · Effort: medium
+
 == Purpose
 
 `iru-django-code-one-task-group` is the Django counterpart to `iru-php-code-one-task-group` and `iru-nestjs-code-one-task-group`, built on the four Python gate skills. Step 1 detects once the runner prefix, `manage.py` location and Django version, test and production settings modules, app layout, API style (DRF with or without drf-spectacular, Ninja, plain views), test runner, and — decided by what a test needs, not by its name — the fast and integration selections. It captures one pre-change `iru-python-code-quality` baseline, then implements each task through `iru-django-code-one-task`, in parallel agents when the group is parallelizable. Tasks that change models in the same app, share a `urls.py`, settings module, `admin.py` or `models.py`, or depend on another task's new code always run sequentially so migrations and edits cannot collide.

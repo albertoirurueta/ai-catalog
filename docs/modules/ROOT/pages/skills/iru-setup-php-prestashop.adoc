@@ -8,6 +8,8 @@ Scaffold a PrestaShop module for PrestaShop 8.x and 9.x in the repository root, 
 catalog's toolchain, then prove the scaffold with its own unit, coverage, static-analysis, formatting and packaging
 gates.
 
+Model: sonnet · Effort: low
+
 == Purpose
 
 `iru-setup-php-prestashop` treats the repository as the module directory, named after the module's technical name,

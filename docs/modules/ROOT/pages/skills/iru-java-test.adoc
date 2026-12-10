@@ -9,6 +9,8 @@ Run a JVM (Java or Kotlin) project's JUnit test suite through the Maven Surefire
 class, a single method, a wildcard/package pattern, or a tag expression. This is a read-only reporting skill: it runs
 tests and summarizes the outcome, it does not fix failures unless asked to as an explicit follow-up.
 
+Model: haiku · Effort: low
+
 == Purpose
 
 `iru-java-test` turns a loosely-specified request ("run the FooTest", "just the fast tests", "everything") into the

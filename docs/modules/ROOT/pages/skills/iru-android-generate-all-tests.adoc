@@ -9,6 +9,8 @@ every class with no test class at all, or with measured coverage below the bar, 
 each until it clears it. Kotlin/Android/Gradle only; it never runs against, or falls back to, any other language
 or build tool.
 
+Model: sonnet · Effort: medium
+
 == Purpose
 
 `iru-android-generate-all-tests` answers "bring this whole module's test coverage up to a bar" rather than

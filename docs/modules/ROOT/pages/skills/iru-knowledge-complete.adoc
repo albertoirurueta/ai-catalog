@@ -7,6 +7,8 @@ NOTE: This documentation was generated with the assistance of AI. Please report 
 Mark a single pending agreement/task as completed: remove its `knowledge/pending/pending-<task-id>.md` file
 and check off the matching numbered item in its meeting's agreement file.
 
+Model: haiku · Effort: low
+
 == Purpose
 
 `iru-knowledge-complete` closes the loop `iru-knowledge-process-inbox` opens: given a task id (the

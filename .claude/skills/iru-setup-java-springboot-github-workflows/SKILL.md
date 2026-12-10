@@ -2,6 +2,7 @@
 name: iru-setup-java-springboot-github-workflows
 description: "Invoked as `/iru-setup-java-springboot-github-workflows` (args: `stack-file`, branches, `security-*`, `ci-tests`, `pages`, `sonar`, `on-existing`), normally by `iru-setup-java-springboot`. Creates build, deploy, undeploy (optionally staged-rollout and promote) and security workflows plus Dependabot for a Spring Boot service, from the manifest."
 model: sonnet
+effort: low
 ---
 
 # Setup Java Spring Boot GitHub Workflows

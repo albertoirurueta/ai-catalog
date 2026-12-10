@@ -9,6 +9,8 @@ library holds all behavior behind a thin `main.rs`, sample commands that are eac
 terminal UI, quality configuration, and an `xtask` that generates man pages, shell completions and the Antora CLI
 reference.
 
+Model: sonnet · Effort: low
+
 == Purpose
 
 `iru-setup-rust-cli` writes the catalog's Rust CLI scaffold contract, which the Rust coding and gate skills and

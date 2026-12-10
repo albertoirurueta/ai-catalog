@@ -7,6 +7,8 @@ NOTE: This documentation was generated with the assistance of AI. Please report 
 Draft and file a new Jira ticket that is ready to be picked up by the `/iru-issue`, `/iru-plan`, `/iru-code` flow. This
 skill only files a ticket; it does not branch, plan, or write code.
 
+Model: sonnet · Effort: medium
+
 == Purpose
 
 `iru-create-jira-ticket` is the Jira counterpart to `iru-create-github-issue` — same shape, but sourced through connected

@@ -8,6 +8,8 @@ Scaffolds or updates the CI/CD and security pipeline of an agent-friendly comman
 Go, Swift or C#/.NET — the layouts produced by `iru-setup-rust-cli`, `iru-setup-go-cli`, `iru-setup-swift-cli` and
 `iru-setup-dotnet-cli`.
 
+Model: sonnet · Effort: low
+
 == Purpose
 
 `iru-setup-cli-github-workflows` follows two rules. Everything that can run on Linux runs on `ubuntu-latest` (lint,

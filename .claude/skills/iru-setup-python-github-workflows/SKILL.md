@@ -2,6 +2,7 @@
 name: iru-setup-python-github-workflows
 description: "Invoked as /iru-setup-python-github-workflows with optional key: value args (flavor, branches, ci-tests, pages, distribution, sonar, security-*, on-existing), usually by iru-setup-python-repository. Creates or updates build, release, sync and security workflows plus Dependabot for a FastAPI or Django repository."
 model: sonnet
+effort: low
 allowed-tools: Read Write Edit AskUserQuestion Bash(gh *) Bash(git *) Bash(curl *) Bash(docker *) Bash(actionlint *) Bash(python3 *) Bash(uv *) Bash(uvx *) Bash(npm *) Bash(npx *) Bash(mkdir *) Bash(ls *) Bash(cat *) Bash(grep *) Bash(find *) Bash(sed -n *) Bash(chmod *)
 ---
 

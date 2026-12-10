@@ -2,6 +2,7 @@
 name: iru-knowledge-to-issue
 description: "/iru-knowledge-to-issue [<id-filename-or-description>] - converts pending agreements from the knowledge/ base into a GitHub issue. Accepts a pending task id, a pending or agreement filename (plus item number), or a plain description; no argument asks which to convert. Adds meeting transcription and codebase context (iru-explore), files via iru-create-github-issue, attaches or links the meeting files, and records the issue URL on the pending file so a re-run does not duplicate. Does not mark the agreement complete (iru-knowledge-complete does). Stops if knowledge/ is missing or the host is not GitHub. Use to turn meeting action items into GitHub issues."
 model: sonnet
+effort: medium
 ---
 
 # Knowledge to Issue

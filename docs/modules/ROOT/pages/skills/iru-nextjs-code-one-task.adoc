@@ -8,6 +8,8 @@ Implement a single task from a Next.js `implementation_plan.md` — the implemen
 update — for the exact Next.js profile the project actually has. It is the narrowest execution unit for a
 `nextjs`-tagged task in the `iru-code` pipeline and the Next.js counterpart to `iru-typescript-code-one-task`.
 
+Model: sonnet · Effort: medium
+
 == Purpose
 
 The same Next.js code means different things across versions and caching models: `fetch` is cached by default in 14

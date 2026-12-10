@@ -2,6 +2,7 @@
 name: iru-database-code-one-task
 description: "Invoked as /iru-database-code-one-task <task description> via Skill. Generates the queries a database-tagged plan task calls for, grounded in iru-explore findings; executes only read-only queries through a connected database MCP, never writes. Records everything in database-report.md. Used per task by iru-database-code-one-task-group."
 model: sonnet
+effort: medium
 ---
 
 # Implement one plan task (Database)

@@ -8,6 +8,8 @@ Draft a pull request description from the real code changes, then either apply i
 help open a new one. This skill never pushes, commits, or opens/edits a PR without the user explicitly
 confirming the specific action first.
 
+Model: sonnet · Effort: low
+
 == Purpose
 
 `iru-pr-description` detects which platform hosts the repository — GitHub, Bitbucket, Azure DevOps, or TFS — and uses

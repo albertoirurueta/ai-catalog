@@ -13,6 +13,8 @@ the `.gitignore` additions the frontend needs, and — only when Sonar analysis 
 manifest's `project.language` (`java`/`kotlin`) and `project.buildTool` (`maven`/`gradle`) and adapts the build wiring
 accordingly; the frontend files are identical in every combination.
 
+Model: sonnet · Effort: low
+
 == Purpose
 
 `iru-setup-java-springboot-hilla` fills in the one part of a Spring Boot reactor that `iru-setup-java-springboot-pom`

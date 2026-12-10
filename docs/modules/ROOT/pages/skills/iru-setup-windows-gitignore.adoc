@@ -7,6 +7,8 @@ NOTE: This documentation was generated with the assistance of AI. Please report 
 Create or refresh the root `.gitignore` of a Windows desktop application built on .NET (WPF, WinUI 3 or Windows Forms),
 from a trimmed house template rather than GitHub's 400-line `VisualStudio.gitignore`.
 
+Model: haiku · Effort: low
+
 == Purpose
 
 `iru-setup-windows-gitignore` is the `.gitignore` step of the Windows chain run by `iru-setup-windows-repository`, and it

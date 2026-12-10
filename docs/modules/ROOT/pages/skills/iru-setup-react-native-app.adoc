@@ -10,6 +10,8 @@ the React Native Community CLI's default TypeScript template (a bare app with co
 projects). In both cases this catalog's standard test, lint, build and Sonar tooling is layered on top using explicit
 example templates kept in the skill's `reference/` directory.
 
+Model: sonnet · Effort: low
+
 == Purpose
 
 `iru-setup-react-native-app` bootstraps a React Native app's scaffold plus its tooling, per toolchain:

@@ -8,6 +8,8 @@ End-to-end bootstrap for an npm/TypeScript repository of any of seven flavors. I
 project's identity, and the shared pipeline parameters once, announces whether it is setting up from scratch or
 updating an existing repository, then orchestrates six other skills in a fixed order so nothing is asked twice.
 
+Model: sonnet · Effort: low
+
 == Purpose
 
 `iru-setup-typescript-repository` is the front door for starting (or catching up) a brand-new npm/TypeScript

@@ -8,6 +8,8 @@ Scaffold (or update) the `build.yml`, `release.yml`, `sync.yml` (gitflow only), 
 `.github/dependabot.yml` GitHub Actions workflows for a Swift repository produced by `iru-setup-swift-library`
 (a SwiftPM package) or `iru-setup-apple-app` (an XcodeGen/Tuist-generated Xcode app).
 
+Model: sonnet · Effort: low
+
 == Purpose
 
 `iru-setup-swift-github-workflows` wires up the house CI/CD pipeline for the Swift/Apple stack: SwiftLint +

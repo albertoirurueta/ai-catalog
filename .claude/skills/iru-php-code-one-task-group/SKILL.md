@@ -2,6 +2,7 @@
 name: iru-php-code-one-task-group
 description: "Invoked as /iru-php-code-one-task-group <bucket text> (group tasks, Parallelizable verdict, code state) via Skill. Implements one PHP task bucket: one baseline, iru-php-code-one-task per task (parallel when allowed), then validates once (license, PHPDoc, fast tests, 80% coverage, static analysis, locked integration/UI); finalizes checkboxes."
 model: sonnet
+effort: medium
 allowed-tools: Read Edit Write Bash(php *) Bash(vendor/bin/*) Bash(./vendor/bin/*) Bash(composer *) Bash(npx wp-env *) Bash(ddev *) Bash(docker *) Bash(command -v *) Bash(git status *) Bash(git diff *) Bash(git log *) Bash(find *) Bash(grep *) Bash(ls *) Bash(cat *) Bash(date *) Bash(mkdir .integration-test.lock*) Bash(rmdir .integration-test.lock*) Bash(rm -f .integration-test.lock/owner) Skill Agent
 ---
 
@@ -30,7 +31,7 @@ Three things shape the validation order:
    static analysis — has passed before anything starts wp-env or touches a shared database, and only one such run
    may be in flight repository-wide (Step 3.8a).
 
-It uses a medium model on purpose: the plan carries the hard reasoning; this skill drives execution of it.
+It uses a medium model and `effort: medium` on purpose: the plan carries the hard reasoning; this skill drives execution of it.
 
 Agent dispatch: call the catalog agents as `subagent_type: "<agent-name>"` (for example `"iru-gate-runner"`) when installed under `.claude/agents/`, or as `"iru-core:<agent-name>"` when installed as a plugin — use whichever name appears in your available agent types. Every `subagent_type` below is written in the first form.
 
@@ -116,6 +117,7 @@ writes its tests, runs only the fast tests it touched, and checks off its own ch
   Agent({
     description: "Implement <task N> via iru-php-code-one-task",
     subagent_type: "iru-isolated-skill-executor",
+    model: "sonnet",
     prompt: "Invoke Skill({skill: \"iru-php-code-one-task\", args: \"<the task's full text, including its exact
       implementation_plan.md checkbox line(s) for itself and its sub-tasks, its sub-tasks' own text, and any
       relevant Current code state context>\"}). Report back: the files touched, the fast tests added/updated and
@@ -166,12 +168,13 @@ fully gated on a machine with no Docker; only the integration result is lost.
    `iru-check-license` isn't installed.
 
 2. **PHPDoc**, via `iru-gate-runner`: `Agent({description: "Update PHPDoc for task group", subagent_type:
-   "iru-gate-runner", prompt: "Invoke Skill({skill: \"iru-php-phpdoc\", args: \"<production file1,file2,...>\"}).
+   "iru-gate-runner", model: "sonnet", prompt: "Invoke Skill({skill: \"iru-php-phpdoc\", args: \"<production file1,file2,...>\"}).
    Project flavor: <flavor>. Report back only which symbols (and, for WordPress, which hook invocations) were
    documented or completed, in which files, and whether the verification (PHPStan/Psalm, PHPCS docs sniffs,
    phpDocumentor where configured) passed."})`. If verification failed, fix and re-invoke until it passes. Skip if
    `iru-php-phpdoc` isn't installed. The per-task skill already writes docblocks; a lot of backfilling here means
    it was bypassed.
+   The call pins `model: "sonnet"` because the call's model decides, not the audited skill's own `model`.
 
 3. **Composer manifest checks — informational, never a gate.** Only when the project has a `composer.json`
    (many WordPress plugins and themes don't — note "no composer.json" and move on). Via `iru-gate-runner`:

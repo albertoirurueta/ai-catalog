@@ -7,6 +7,8 @@ NOTE: This documentation was generated with the assistance of AI. Please report 
 Keep `knowledge/pending` and `knowledge/agreements` honest: one pending file per distinct piece of outstanding
 work, and nothing still marked open once its tracked issue says it's done.
 
+Model: sonnet · Effort: medium
+
 == Purpose
 
 `iru-knowledge-compact` compacts the knowledge base that xref:skills/iru-knowledge-process-inbox.adoc[`iru-knowledge-process-inbox`]

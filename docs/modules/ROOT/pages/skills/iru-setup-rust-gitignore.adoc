@@ -9,6 +9,8 @@ xref:skills/iru-setup-rust-cli.adoc[] or any other Cargo crate or workspace. Car
 directory, so the work lies in not ignoring what must stay tracked. An existing `.gitignore` is never overwritten
 without showing a diff and getting approval.
 
+Model: haiku · Effort: low
+
 == Purpose
 
 `iru-setup-rust-gitignore` writes a short template: the anchored `/target/` directory (which also holds xtask output

@@ -9,6 +9,8 @@ package, `xcodebuild test` for an Xcode app/workspace project — scoped to what
 report a compact pass/fail summary. This is a read-only reporting skill: it runs tests and summarizes the
 outcome, it does not fix failures or modify source/test code unless asked to as an explicit follow-up.
 
+Model: haiku · Effort: low
+
 == Purpose
 
 `iru-swift-test` turns a loosely-specified request ("run FooTests", "just testBar", "everything") into the

@@ -10,6 +10,8 @@ README/Antora mentions of the current version. This skill never computes a versi
 the exact string it is given, after checking that the string looks like an attempted version at all. React
 Native apps are handed to `iru-react-native-bump-version`, which owns their store-facing version files.
 
+Model: haiku · Effort: low
+
 == Purpose
 
 `iru-typescript-bump-version` is the npm-ecosystem equivalent of a Java `pom.xml` version bump: a small,

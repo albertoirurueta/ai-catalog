@@ -6,6 +6,8 @@ NOTE: This documentation was generated with the assistance of AI. Please report 
 
 Generate a complete, buildable, agent-friendly command-line tool in Go at the repository root: a thin entry point, all behaviour in `internal/` packages with unit and end-to-end tests, quality and release configuration, and a docs generator.
 
+Model: sonnet · Effort: low
+
 == Purpose
 
 `iru-setup-go-cli` bootstraps a Go CLI from templates embedded in the skill's `reference/` files. The behaviour is the catalog's language-agnostic CLI contract (streams, a single exit-code table, TTY/colour/prompt rules, machine-readable output, safety annotations, flags-env-config precedence, self-description, signal handling) implemented idiomatically with Cobra.

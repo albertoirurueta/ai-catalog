@@ -8,6 +8,8 @@ Produce a concrete, step-by-step implementation plan for a task — grounded in 
 codebase — and write it to `implementation_plan.md` at the repository root. This skill does not modify
 source code; its only output artifact is the plan file itself.
 
+Model: opus · Effort: high
+
 == Purpose
 
 `iru-plan` turns a tracked ticket (a GitHub issue or a Jira ticket, auto-detected like `iru-explore`) or a

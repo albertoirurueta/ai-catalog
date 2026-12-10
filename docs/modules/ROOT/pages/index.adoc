@@ -154,1013 +154,1415 @@ features, and where the underlying models genuinely differ.
 
 == Skills reference
 
-[cols="2,2,4,1", options="header"]
+[cols="2,2,4,1,1,1", options="header"]
 |===
-|Name |Group |Purpose |Detail page
+|Name |Group |Purpose |Model |Effort |Detail page
 
 |`iru-android-bump-version`
 |xref:index.adoc#group-android[Android Development Tooling]
 |Sets an Android project's version in lib/app Gradle scripts, optionally syncing README and Antora mentions.
+|`haiku`
+|`low`
 |xref:skills/iru-android-bump-version.adoc[]
 
 |`iru-android-code-one-task`
 |xref:index.adoc#group-android[Android Development Tooling]
 |Implements one Android/Kotlin task from an implementation plan, detecting lib/app, applying bundled conventions and the UI contract for UI tasks.
+|`sonnet`
+|`medium`
 |xref:skills/iru-android-code-one-task.adoc[]
 
 |`iru-android-code-one-task-group`
 |xref:index.adoc#group-android[Android Development Tooling]
 |Implements one bucket of Android/Kotlin tasks per Gradle module, then validates once for license, KDoc, tests, coverage, quality and the UI contract.
+|`sonnet`
+|`medium`
 |xref:skills/iru-android-code-one-task-group.adoc[]
 
 |`iru-android-code-quality`
 |xref:index.adoc#group-android[Android Development Tooling]
 |Runs Android Lint, Detekt, and ktlint on a module and reports every static-analysis issue by tool.
+|`haiku`
+|`low`
 |xref:skills/iru-android-code-quality.adoc[]
 
 |`iru-android-coverage`
 |xref:index.adoc#group-android[Android Development Tooling]
 |Detects and runs a module's wired Android coverage path (Kover, AGP, or vendored JaCoCo CLI) and reports exact percentages.
+|`haiku`
+|`low`
 |xref:skills/iru-android-coverage.adoc[]
 
 |`iru-android-dokka`
 |xref:index.adoc#group-android[Android Development Tooling]
 |Audits Kotlin classes/packages for KDoc completeness, generates missing KDoc, and verifies the Dokka build.
+|`sonnet`
+|`low`
 |xref:skills/iru-android-dokka.adoc[]
 
 |`iru-android-generate-all-tests`
 |xref:index.adoc#group-android[Android Development Tooling]
 |Brings a Kotlin/Android Gradle module's JVM unit test coverage to 80% per class via generated/extended tests.
+|`sonnet`
+|`medium`
 |xref:skills/iru-android-generate-all-tests.adoc[]
 
 |`iru-android-test`
 |xref:index.adoc#group-android[Android Development Tooling]
 |Runs Android JUnit 4 unit tests via testDebugUnitTest by class/method/pattern/path, plus a ui selector for Roborazzi screenshot and accessibility runs.
+|`haiku`
+|`low`
 |xref:skills/iru-android-test.adoc[]
 
 |`iru-build-docs`
 |xref:index.adoc#group-maintenance[Repository Maintenance]
 |Build the existing Antora documentation site as-is, scaffolding it first via `iru-setup-antora` if needed.
+|`haiku`
+|`low`
 |xref:skills/iru-build-docs.adoc[]
 
 |`iru-check-license`
 |xref:index.adoc#group-maintenance[Repository Maintenance]
 |Verify (and backfill) license headers on source/test files against the repository's actual license.
+|`haiku`
+|`low`
 |xref:skills/iru-check-license.adoc[]
 
 |`iru-check-security`
 |xref:index.adoc#group-maintenance[Repository Maintenance]
 |Scan for accidentally committed secrets via `detect-secrets`, maintaining a `.secrets.baseline`.
+|`haiku`
+|`low`
 |xref:skills/iru-check-security.adoc[]
 
 |`iru-code`
 |xref:index.adoc#group-cycle[Issue-to-PR Development Cycle]
 |Executes implementation_plan.md group by group, validates, updates docs, and archives the plan.
+|`sonnet`
+|`medium`
 |xref:skills/iru-code.adoc[]
 
 |`iru-code-one-task-group`
 |xref:index.adoc#group-cycle[Issue-to-PR Development Cycle]
 |Dispatches one plan group's tasks to matching key-specific code-one-task-group skills; checks off plan boxes live.
+|`sonnet`
+|`medium`
 |xref:skills/iru-code-one-task-group.adoc[]
 
 |`iru-create-github-issue`
 |xref:index.adoc#group-intake[Ticket Intake]
 |Draft and file a new GitHub issue from an embedded functional definition (requirements, criteria, AC-DOC), filed only on a ready review verdict after confirmation.
+|`sonnet`
+|`medium`
 |xref:skills/iru-create-github-issue.adoc[]
 
 |`iru-create-jira-ticket`
 |xref:index.adoc#group-intake[Ticket Intake]
 |Draft and file a new Jira ticket via connected Jira MCP tools from an embedded functional definition, the Jira counterpart to `iru-create-github-issue`.
+|`sonnet`
+|`medium`
 |xref:skills/iru-create-jira-ticket.adoc[]
 
 |`iru-database-code-one-task`
 |xref:index.adoc#group-database[Database Development Tooling]
 |Generate (and, if a matching MCP allows it, execute) the queries a single database plan task calls for.
+|`sonnet`
+|`medium`
 |xref:skills/iru-database-code-one-task.adoc[]
 
 |`iru-database-code-one-task-group`
 |xref:index.adoc#group-database[Database Development Tooling]
 |Implement a bucket of database tasks sequentially, one task at a time — no baseline or bucket-wide validation.
+|`sonnet`
+|`medium`
 |xref:skills/iru-database-code-one-task-group.adoc[]
 
 |`iru-database-query-review`
 |xref:index.adoc#group-database[Database Development Tooling]
 |Review the queries a change adds or modifies: explain each one, check indices, generate production-safe index change units and record verdicts in `database-report.md`.
+|`sonnet`
+|`high`
 |xref:skills/iru-database-query-review.adoc[]
 
 |`iru-django-code-one-task`
 |xref:index.adoc#group-python[Python Development Tooling]
 |Implements one Django plan task (models, migrations, DRF/Ninja APIs, admin) with fast pytest tests and checks off its box.
+|`sonnet`
+|`medium`
 |xref:skills/iru-django-code-one-task.adoc[]
 
 |`iru-django-code-one-task-group`
 |xref:index.adoc#group-python[Python Development Tooling]
 |Implements one bucket of Django tasks, then validates the bucket once, with the PostgreSQL integration tier behind a repo-wide lock.
+|`sonnet`
+|`medium`
 |xref:skills/iru-django-code-one-task-group.adoc[]
 
 |`iru-dotnet-bump-version`
 |xref:index.adoc#group-dotnet[.NET Development Tooling]
 |Sets a .NET project's version in Directory.Build.props/csproj and the MSIX package identity, for releases.
+|`haiku`
+|`low`
 |xref:skills/iru-dotnet-bump-version.adoc[]
 
 |`iru-dotnet-code-one-task`
 |xref:index.adoc#group-dotnet[.NET Development Tooling]
 |Implement a single .NET plan task's code and tests only — validation is handled by `iru-dotnet-code-one-task-group`.
+|`sonnet`
+|`medium`
 |xref:skills/iru-dotnet-code-one-task.adoc[]
 
 |`iru-dotnet-code-one-task-group`
 |xref:index.adoc#group-dotnet[.NET Development Tooling]
 |Implement a bucket of .NET tasks (in parallel where safe) and validate the whole bucket once.
+|`sonnet`
+|`medium`
 |xref:skills/iru-dotnet-code-one-task-group.adoc[]
 
 |`iru-dotnet-code-quality`
 |xref:index.adoc#group-dotnet[.NET Development Tooling]
 |Run StyleCop.Analyzers/CA Roslyn analyzers via a SARIF-logged build and summarize every issue found.
+|`haiku`
+|`low`
 |xref:skills/iru-dotnet-code-quality.adoc[]
 
 |`iru-dotnet-coverage`
 |xref:index.adoc#group-dotnet[.NET Development Tooling]
 |Run Coverlet via `dotnet test` and report the exact measured coverage percentage for target class(es).
+|`haiku`
+|`low`
 |xref:skills/iru-dotnet-coverage.adoc[]
 
 |`iru-dotnet-docfx`
 |xref:index.adoc#group-dotnet[.NET Development Tooling]
 |Audit and complete XML doc-comment coverage for given types, then attempt a DocFX build.
+|`sonnet`
+|`low`
 |xref:skills/iru-dotnet-docfx.adoc[]
 
 |`iru-dotnet-generate-all-tests`
 |xref:index.adoc#group-dotnet[.NET Development Tooling]
 |Scans a .NET codebase for classes lacking tests or below 80% coverage, writes unit tests to clear the bar, and adds UI tests for screens that have none.
+|`sonnet`
+|`medium`
 |xref:skills/iru-dotnet-generate-all-tests.adoc[]
 
 |`iru-dotnet-test`
 |xref:index.adoc#group-dotnet[.NET Development Tooling]
 |Runs .NET tests via dotnet test by selector, Windows-desktop aware, with a ui selector for FlaUI and Terminal.Gui UI tests, screenshots and accessibility.
+|`haiku`
+|`low`
 |xref:skills/iru-dotnet-test.adoc[]
 
 |`iru-draft-github-issue`
 |xref:index.adoc#group-intake[Ticket Intake]
 |Interview the user and write a spec-style GitHub issue (functional or documentation), review it in a loop, offer a split, and file it after confirmation.
+|`sonnet`
+|`medium`
 |xref:skills/iru-draft-github-issue.adoc[]
 
 |`iru-evidence`
 |xref:index.adoc#group-pr[Pull Request Lifecycle]
 |Opt-in evidence that acceptance criteria work: captures screenshots, GIF, video, cURL or CLI output, redacts secrets and posts one confirmed comment on the PR and/or ticket.
+|`sonnet`
+|`medium`
 |xref:skills/iru-evidence.adoc[]
 
 |`iru-explore`
 |xref:index.adoc#group-cycle[Issue-to-PR Development Cycle]
 |Read-only repository and ticket exploration that reports tech stack and a normalized Project type line.
+|`opus`
+|`medium`
 |xref:skills/iru-explore.adoc[]
 
 |`iru-fastapi-code-one-task`
 |xref:index.adoc#group-python[Python Development Tooling]
 |Implements one FastAPI plan task (routers, Pydantic schemas, services, Alembic migrations) with fast pytest tests.
+|`sonnet`
+|`medium`
 |xref:skills/iru-fastapi-code-one-task.adoc[]
 
 |`iru-fastapi-code-one-task-group`
 |xref:index.adoc#group-python[Python Development Tooling]
 |Implements one bucket of FastAPI tasks, then validates the bucket once, with the PostgreSQL integration tier behind a repo-wide lock.
+|`sonnet`
+|`medium`
 |xref:skills/iru-fastapi-code-one-task-group.adoc[]
 
 |`iru-functional-definition`
 |xref:index.adoc#group-intake[Ticket Intake]
 |Write or update a testable functional definition (requirements, acceptance criteria, AC-DOC) for a GitHub issue or Jira ticket.
+|`sonnet`
+|`high`
 |xref:skills/iru-functional-definition.adoc[]
 
 |`iru-generate-skill-docs`
 |xref:index.adoc#group-tooling[Catalog Tooling]
 |Regenerate this documentation site itself from the current set of skills and agents on disk.
+|`sonnet`
+|`low`
 |xref:skills/iru-generate-skill-docs.adoc[]
 
 |`iru-go-bump-version`
 |xref:index.adoc#group-go[Go Development Tooling]
 |Sets a Go module's in-tree Version literal to an exact value and verifies -ldflags -X overrides point at it.
+|`haiku`
+|`low`
 |xref:skills/iru-go-bump-version.adoc[]
 
 |`iru-go-code-one-task`
 |xref:index.adoc#group-go[Go Development Tooling]
 |Implements a Go task from a plan in any module or Cobra CLI, incl. Bubble Tea screens per the UI contract, writes tests, compile-checks, checks it off.
+|`sonnet`
+|`medium`
 |xref:skills/iru-go-code-one-task.adoc[]
 
 |`iru-go-code-one-task-group`
 |xref:index.adoc#group-go[Go Development Tooling]
 |Implements a bucket of Go tasks, then validates once: licenses, godoc, tests, 80% coverage, race detector, quality, terminal-UI captures, container tests.
+|`sonnet`
+|`medium`
 |xref:skills/iru-go-code-one-task-group.adoc[]
 
 |`iru-go-code-quality`
 |xref:index.adoc#group-go[Go Development Tooling]
 |Runs golangci-lint v2, go vet, gofmt and govulncheck on a Go module; reports issues by tool and rule id.
+|`haiku`
+|`low`
 |xref:skills/iru-go-code-quality.adoc[]
 
 |`iru-go-coverage`
 |xref:index.adoc#group-go[Go Development Tooling]
 |Measures Go statement coverage from container-free tests via -coverpkg; reports per-file gaps against a bar.
+|`haiku`
+|`low`
 |xref:skills/iru-go-coverage.adoc[]
 
 |`iru-go-godoc`
 |xref:index.adoc#group-go[Go Development Tooling]
 |Audits Go packages for complete doc comments, fills gaps from the code, verifies with revive/godot/go doc.
+|`sonnet`
+|`low`
 |xref:skills/iru-go-godoc.adoc[]
 
 |`iru-go-test`
 |xref:index.adoc#group-go[Go Development Tooling]
 |Runs Go tests with go test -json, race detector and testscript, splits fast from integration tests, checks terminal-UI captures, reports a summary.
+|`haiku`
+|`low`
 |xref:skills/iru-go-test.adoc[]
 
 |`iru-issue`
 |xref:index.adoc#group-cycle[Issue-to-PR Development Cycle]
 |Takes a GitHub issue or Jira ticket from branch creation through plan, implementation and a reviewed draft PR.
+|`opus`
+|`medium`
 |xref:skills/iru-issue.adoc[]
 
 |`iru-java-bump-version`
 |xref:index.adoc#group-java[Java Development Tooling]
 |Sets a Maven or Gradle JVM (Java/Kotlin) project's version to an exact value, with optional README/Antora sync.
+|`haiku`
+|`low`
 |xref:skills/iru-java-bump-version.adoc[]
 
 |`iru-java-code-one-task`
 |xref:index.adoc#group-java[Java Development Tooling]
 |Implement a single Java plan task's code and tests only, against its bundled Java code agreements — validation is handled by `iru-java-code-one-task-group`.
+|`sonnet`
+|`medium`
 |xref:skills/iru-java-code-one-task.adoc[]
 
 |`iru-java-code-one-task-group`
 |xref:index.adoc#group-java[Java Development Tooling]
 |Implement a bucket of Java tasks (in parallel where safe) and validate the whole bucket once.
+|`sonnet`
+|`medium`
 |xref:skills/iru-java-code-one-task-group.adoc[]
 
 |`iru-java-code-quality`
 |xref:index.adoc#group-java[Java Development Tooling]
 |Runs Checkstyle, PMD and SpotBugs via Maven or Gradle and summarizes issues by tool and file; read-only.
+|`haiku`
+|`low`
 |xref:skills/iru-java-code-quality.adoc[]
 
 |`iru-java-coverage`
 |xref:index.adoc#group-java[Java Development Tooling]
 |Measures exact JaCoCo/Kover line coverage for JVM classes (Maven/Gradle, Quarkus) against an optional bar; read-only.
+|`haiku`
+|`low`
 |xref:skills/iru-java-coverage.adoc[]
 
 |`iru-java-generate-all-tests`
 |xref:index.adoc#group-java[Java Development Tooling]
 |Find every Java class with no tests or under 80% coverage and generate/extend tests until it clears the bar.
+|`sonnet`
+|`medium`
 |xref:skills/iru-java-generate-all-tests.adoc[]
 
 |`iru-java-javadoc`
 |xref:index.adoc#group-java[Java Development Tooling]
 |Audit and complete Javadoc coverage for given classes, then verify it builds cleanly.
+|`sonnet`
+|`low`
 |xref:skills/iru-java-javadoc.adoc[]
 
 |`iru-java-springboot-code-one-task`
 |xref:index.adoc#group-springboot[Spring Boot Development Tooling]
 |Implement one Spring Boot plan task — module resolved first, bundled best-practice reference, unit tests only.
+|`sonnet`
+|`medium`
 |xref:skills/iru-java-springboot-code-one-task.adoc[]
 
 |`iru-java-springboot-code-one-task-group`
 |xref:index.adoc#group-springboot[Spring Boot Development Tooling]
 |Implement a bucket of Spring Boot tasks and validate it once — owns module boundaries and integration tests.
+|`sonnet`
+|`medium`
 |xref:skills/iru-java-springboot-code-one-task-group.adoc[]
 
 |`iru-java-springboot-performance-tests`
 |xref:index.adoc#group-springboot[Spring Boot Development Tooling]
 |Generate JMeter load tests for a service's main happy paths, correlating response time, CPU, and memory against concurrency.
+|`sonnet`
+|`medium`
 |xref:skills/iru-java-springboot-performance-tests.adoc[]
 
 |`iru-java-test`
 |xref:index.adoc#group-java[Java Development Tooling]
 |Runs a JVM project's JUnit tests via Maven Surefire or Gradle test, scoped by class/method/pattern/tag, and reports.
+|`haiku`
+|`low`
 |xref:skills/iru-java-test.adoc[]
 
 |`iru-jira-custom-context`
 |xref:index.adoc#group-intake[Ticket Intake]
 |Extension point: gather organization-specific context for a Jira ticket, called by `iru-create-jira-ticket`.
+|`sonnet`
+|`low`
 |xref:skills/iru-jira-custom-context.adoc[]
 
 |`iru-kmp-bump-version`
 |xref:index.adoc#group-kmp[Kotlin Multiplatform Development Tooling]
 |Sets a Kotlin Multiplatform app's version in gradle.properties and, for releases, the iOS Config.xcconfig.
+|`haiku`
+|`low`
 |xref:skills/iru-kmp-bump-version.adoc[]
 
 |`iru-kmp-code-one-task`
 |xref:index.adoc#group-kmp[Kotlin Multiplatform Development Tooling]
 |Implements one Kotlin Multiplatform task in the right source set, with tests, UI tests and screenshots for UI work, and compile checks for every target.
+|`sonnet`
+|`medium`
 |xref:skills/iru-kmp-code-one-task.adoc[]
 
 |`iru-kmp-code-one-task-group`
 |xref:index.adoc#group-kmp[Kotlin Multiplatform Development Tooling]
 |Implements a Kotlin Multiplatform task bucket, then validates once across Android/JVM and iOS: license, KDoc, tests, 80% coverage, quality, UI captures.
+|`sonnet`
+|`medium`
 |xref:skills/iru-kmp-code-one-task-group.adoc[]
 
 |`iru-kmp-code-quality`
 |xref:index.adoc#group-kmp[Kotlin Multiplatform Development Tooling]
 |Runs detekt, ktlint, Android Lint and SwiftLint across a Kotlin Multiplatform project and reports issues by rule id.
+|`haiku`
+|`low`
 |xref:skills/iru-kmp-code-quality.adoc[]
 
 |`iru-kmp-coverage`
 |xref:index.adoc#group-kmp[Kotlin Multiplatform Development Tooling]
 |Reports Kover line/branch coverage for a Kotlin Multiplatform project's JVM/Android targets; iOS is not measurable.
+|`haiku`
+|`low`
 |xref:skills/iru-kmp-coverage.adoc[]
 
 |`iru-kmp-dokka`
 |xref:index.adoc#group-kmp[Kotlin Multiplatform Development Tooling]
 |Audits KDoc coverage across every Kotlin Multiplatform source set (expect/actual aware) and builds the Dokka site.
+|`sonnet`
+|`low`
 |xref:skills/iru-kmp-dokka.adoc[]
 
 |`iru-kmp-generate-all-tests`
 |xref:index.adoc#group-kmp[Kotlin Multiplatform Development Tooling]
 |Brings a Kotlin Multiplatform module's JVM-measured coverage to 80% per class with kotlin.test tests, and adds UI tests for screens that have none.
+|`sonnet`
+|`medium`
 |xref:skills/iru-kmp-generate-all-tests.adoc[]
 
 |`iru-kmp-test`
 |xref:index.adoc#group-kmp[Kotlin Multiplatform Development Tooling]
 |Runs Kotlin Multiplatform tests per target (Android host, JVM, iOS simulator, XCTest) plus a ui selector for screenshots and accessibility.
+|`haiku`
+|`low`
 |xref:skills/iru-kmp-test.adoc[]
 
 |`iru-knowledge-briefing`
 |xref:index.adoc#group-knowledge[Knowledge Base Management]
 |Summarize the most relevant agreements/pending tasks about a subject, scoped by person/meeting if given.
+|`sonnet`
+|`medium`
 |xref:skills/iru-knowledge-briefing.adoc[]
 
 |`iru-knowledge-compact`
 |xref:index.adoc#group-knowledge[Knowledge Base Management]
 |Collapse duplicate pending tasks and close out agreements whose tracked issue is already done.
+|`sonnet`
+|`medium`
 |xref:skills/iru-knowledge-compact.adoc[]
 
 |`iru-knowledge-complete`
 |xref:index.adoc#group-knowledge[Knowledge Base Management]
 |Mark one pending agreement/task completed: check off its agreement item and delete its pending file.
+|`haiku`
+|`low`
 |xref:skills/iru-knowledge-complete.adoc[]
 
 |`iru-knowledge-process-inbox`
 |xref:index.adoc#group-knowledge[Knowledge Base Management]
 |File `knowledge/inbox` transcriptions into meetings, people profiles, agreements, and pending tasks.
+|`sonnet`
+|`medium`
 |xref:skills/iru-knowledge-process-inbox.adoc[]
 
 |`iru-knowledge-setup`
 |xref:index.adoc#group-knowledge[Knowledge Base Management]
 |Bootstrap the `knowledge/` directory structure (`inbox`, `meetings`, `people`, `agreements`, `pending`).
+|`haiku`
+|`low`
 |xref:skills/iru-knowledge-setup.adoc[]
 
 |`iru-knowledge-to-issue`
 |xref:index.adoc#group-knowledge[Knowledge Base Management]
 |Convert a pending/not-completed agreement into a GitHub issue via `iru-explore` + `iru-create-github-issue`.
+|`sonnet`
+|`medium`
 |xref:skills/iru-knowledge-to-issue.adoc[]
 
 |`iru-knowledge-to-jira`
 |xref:index.adoc#group-knowledge[Knowledge Base Management]
 |Convert a pending/not-completed agreement into a Jira ticket via `iru-explore` + `iru-create-jira-ticket`.
+|`sonnet`
+|`medium`
 |xref:skills/iru-knowledge-to-jira.adoc[]
 
 |`iru-kotlin-code-quality`
 |xref:index.adoc#group-kotlin[Kotlin Development Tooling]
 |Runs detekt and ktlint on JVM Kotlin projects (Gradle/Maven/Spotless) and reports issues by tool and rule id.
+|`haiku`
+|`low`
 |xref:skills/iru-kotlin-code-quality.adoc[]
 
 |`iru-kotlin-kdoc`
 |xref:index.adoc#group-kotlin[Kotlin Development Tooling]
 |Audits Kotlin classes/packages for complete KDoc, fills gaps, wires Dokka module docs, verifies the Dokka build.
+|`sonnet`
+|`low`
 |xref:skills/iru-kotlin-kdoc.adoc[]
 
 |`iru-kotlin-springboot-code-one-task`
 |xref:index.adoc#group-springboot[Spring Boot Development Tooling]
 |Implements one Kotlin Spring Boot plan task with unit tests only, checking Kotlin/Spring build plumbing first.
+|`sonnet`
+|`medium`
 |xref:skills/iru-kotlin-springboot-code-one-task.adoc[]
 
 |`iru-kotlin-springboot-code-one-task-group`
 |xref:index.adoc#group-springboot[Spring Boot Development Tooling]
 |Implements one Kotlin Spring Boot task bucket, then validates once: unit coverage gate and lock-serialized integration tests.
+|`sonnet`
+|`medium`
 |xref:skills/iru-kotlin-springboot-code-one-task-group.adoc[]
 
 |`iru-nestjs-code-one-task`
 |xref:index.adoc#group-typescript[TypeScript Development Tooling]
 |Implements one NestJS plan task with unit and e2e specs and checks off its box.
+|`sonnet`
+|`medium`
 |xref:skills/iru-nestjs-code-one-task.adoc[]
 
 |`iru-nestjs-code-one-task-group`
 |xref:index.adoc#group-typescript[TypeScript Development Tooling]
 |Implements one bucket of NestJS tasks, then validates it once with unit coverage, type-check, build and a locked e2e stage.
+|`sonnet`
+|`medium`
 |xref:skills/iru-nestjs-code-one-task-group.adoc[]
 
 |`iru-nextjs-code-one-task`
 |xref:index.adoc#group-typescript[TypeScript Development Tooling]
 |Implements one Next.js plan task and tests for the detected version/router/caching profile, then ticks its checkbox.
+|`sonnet`
+|`medium`
 |xref:skills/iru-nextjs-code-one-task.adoc[]
 
 |`iru-nextjs-code-one-task-group`
 |xref:index.adoc#group-typescript[TypeScript Development Tooling]
 |Implements one Next.js task bucket, then validates once: unit coverage, quality, next build route table, serialized Playwright.
+|`sonnet`
+|`medium`
 |xref:skills/iru-nextjs-code-one-task-group.adoc[]
 
 |`iru-php-bump-version`
 |xref:index.adoc#group-php[PHP Development Tooling]
 |Sets a PHP project's version to an exact value in every Laravel/WordPress/PrestaShop location (x.y.z-dev convention).
+|`haiku`
+|`low`
 |xref:skills/iru-php-bump-version.adoc[]
 
 |`iru-php-code-one-task`
 |xref:index.adoc#group-php[PHP Development Tooling]
 |Implements one PHP plan task (Laravel/WordPress/PrestaShop/library) with fast tests and checks off its box.
+|`sonnet`
+|`medium`
 |xref:skills/iru-php-code-one-task.adoc[]
 
 |`iru-php-code-one-task-group`
 |xref:index.adoc#group-php[PHP Development Tooling]
 |Implements one bucket of PHP tasks, then validates the bucket once, with an integration stage behind a repo-wide lock.
+|`sonnet`
+|`medium`
 |xref:skills/iru-php-code-one-task-group.adoc[]
 
 |`iru-php-code-quality`
 |xref:index.adoc#group-php[PHP Development Tooling]
 |Runs PHPStan, Psalm, Pint, PHP-CS-Fixer, PHPCS and Rector and reports issues by rule id.
+|`haiku`
+|`low`
 |xref:skills/iru-php-code-quality.adoc[]
 
 |`iru-php-coverage`
 |xref:index.adoc#group-php[PHP Development Tooling]
 |Runs PHP tests with PCOV or Xdebug and reports exact per-class line and method coverage from Clover XML.
+|`haiku`
+|`low`
 |xref:skills/iru-php-coverage.adoc[]
 
 |`iru-php-phpdoc`
 |xref:index.adoc#group-php[PHP Development Tooling]
 |Audits PHP files for complete PHPDoc, fills gaps per Laravel/WordPress/PrestaShop conventions, verifies with PHPStan/phpcs.
+|`sonnet`
+|`low`
 |xref:skills/iru-php-phpdoc.adoc[]
 
 |`iru-php-test`
 |xref:index.adoc#group-php[PHP Development Tooling]
 |Runs PHP tests via Pest, PHPUnit or artisan on host, Sail, ddev or wp-env and reports a summary.
+|`haiku`
+|`low`
 |xref:skills/iru-php-test.adoc[]
 
 |`iru-plan`
 |xref:index.adoc#group-cycle[Issue-to-PR Development Cycle]
 |Writes a dependency-grouped, checkbox-driven implementation_plan.md with an acceptance-criteria coverage table (verification methods, AC-DOC), decomposing UI designs into component tasks.
+|`opus`
+|`high`
 |xref:skills/iru-plan.adoc[]
 
 |`iru-pr-description`
 |xref:index.adoc#group-pr[Pull Request Lifecycle]
 |Drafts a PR description from the real diff against an inherited base branch; opens or updates the PR on its host.
+|`sonnet`
+|`low`
 |xref:skills/iru-pr-description.adoc[]
 
 |`iru-pr-review`
 |xref:index.adoc#group-pr[Pull Request Lifecycle]
 |Reviews an open PR by id for ticket intent, convention drift and stack pitfalls; posts findings only after confirmation.
+|`opus`
+|`high`
 |xref:skills/iru-pr-review.adoc[]
 
 |`iru-python-bump-version`
 |xref:index.adoc#group-python[Python Development Tooling]
 |Sets a Python project's version in pyproject.toml and related locations, optionally syncing README and Antora mentions.
+|`haiku`
+|`low`
 |xref:skills/iru-python-bump-version.adoc[]
 
 |`iru-python-code-quality`
 |xref:index.adoc#group-python[Python Development Tooling]
 |Runs Ruff, mypy/Pyright, Bandit and framework linters as wired and reports issues by rule code.
+|`haiku`
+|`low`
 |xref:skills/iru-python-code-quality.adoc[]
 
 |`iru-python-coverage`
 |xref:index.adoc#group-python[Python Development Tooling]
 |Runs pytest with coverage.py and reports exact per-module line and branch coverage from Cobertura XML.
+|`haiku`
+|`low`
 |xref:skills/iru-python-coverage.adoc[]
 
 |`iru-python-docstrings`
 |xref:index.adoc#group-python[Python Development Tooling]
 |Audits Python modules for complete docstrings, fills gaps in the project's style, and verifies with Ruff and Sphinx.
+|`sonnet`
+|`low`
 |xref:skills/iru-python-docstrings.adoc[]
 
 |`iru-python-test`
 |xref:index.adoc#group-python[Python Development Tooling]
 |Runs a Python project's pytest suite (incl. pytest-django) via uv, Poetry, PDM or a venv and reports a summary.
+|`haiku`
+|`low`
 |xref:skills/iru-python-test.adoc[]
 
 |`iru-quarkus-code-one-task`
 |xref:index.adoc#group-quarkus[Quarkus Development Tooling]
 |Implements one plan task in a Quarkus service (Java/Kotlin) with tests, running only container-free test levels.
+|`sonnet`
+|`medium`
 |xref:skills/iru-quarkus-code-one-task.adoc[]
 
 |`iru-quarkus-code-one-task-group`
 |xref:index.adoc#group-quarkus[Quarkus Development Tooling]
 |Implements one Quarkus task bucket, then validates it once with unit-stage coverage and a lock-serialized container stage.
+|`sonnet`
+|`medium`
 |xref:skills/iru-quarkus-code-one-task-group.adoc[]
 
 |`iru-react-native-bump-version`
 |xref:index.adoc#group-typescript[TypeScript Development Tooling]
 |Sets a React Native app's version for the expo or metro toolchain, including native build numbers where owned.
+|`haiku`
+|`low`
 |xref:skills/iru-react-native-bump-version.adoc[]
 
 |`iru-react-native-code-one-task`
 |xref:index.adoc#group-typescript[TypeScript Development Tooling]
 |Implements a single React Native plan task for Expo or bare Metro apps, with tests and checkbox update, deferring every gate to the group skill.
+|`sonnet`
+|`medium`
 |xref:skills/iru-react-native-code-one-task.adoc[]
 
 |`iru-react-native-code-one-task-group`
 |xref:index.adoc#group-typescript[TypeScript Development Tooling]
 |Implements a bucket of React Native tasks for Expo or Metro apps, then validates once: Jest, coverage, tsc, native builds, Expo prebuild, and e2e.
+|`sonnet`
+|`medium`
 |xref:skills/iru-react-native-code-one-task-group.adoc[]
 
 |`iru-release`
 |xref:index.adoc#group-maintenance[Repository Maintenance]
 |Cuts a release_x.y.z branch from develop, delegates the version bump, drafts release notes and opens the release PR.
+|`sonnet`
+|`medium`
 |xref:skills/iru-release.adoc[]
 
 |`iru-review-functional-definition`
 |xref:index.adoc#group-intake[Ticket Intake]
 |Read-only review of a functional definition (ticket or draft) by the reviewer agent, printing the verdict unchanged.
+|`sonnet`
+|`low`
 |xref:skills/iru-review-functional-definition.adoc[]
 
 |`iru-review-github-issue`
 |xref:index.adoc#group-intake[Ticket Intake]
 |Review a GitHub issue or draft against a quality checklist and return classified findings with the exact question for each.
+|`sonnet`
+|`low`
 |xref:skills/iru-review-github-issue.adoc[]
 
 |`iru-rust-bump-version`
 |xref:index.adoc#group-rust[Rust Development Tooling]
 |Sets a Rust crate or Cargo workspace to an exact SemVer version across Cargo.toml, path deps and Cargo.lock.
+|`haiku`
+|`low`
 |xref:skills/iru-rust-bump-version.adoc[]
 
 |`iru-rust-code-one-task`
 |xref:index.adoc#group-rust[Rust Development Tooling]
 |Implements one Rust plan task (code + tests) in a Cargo crate/workspace, rustfmt + cargo check, then checks it off.
+|`sonnet`
+|`medium`
 |xref:skills/iru-rust-code-one-task.adoc[]
 
 |`iru-rust-code-one-task-group`
 |xref:index.adoc#group-rust[Rust Development Tooling]
 |Implements one Rust task bucket, then validates it once: license, rustdoc, tests, 80% coverage, clippy diff.
+|`sonnet`
+|`medium`
 |xref:skills/iru-rust-code-one-task-group.adoc[]
 
 |`iru-rust-code-quality`
 |xref:index.adoc#group-rust[Rust Development Tooling]
 |Runs Clippy, rustfmt and cargo-deny on a Rust workspace; reports issues by tool and rule id, with baseline diff.
+|`haiku`
+|`low`
 |xref:skills/iru-rust-code-quality.adoc[]
 
 |`iru-rust-coverage`
 |xref:index.adoc#group-rust[Rust Development Tooling]
 |Measures Rust line/region coverage with cargo-llvm-cov (lcov + JSON), reporting uncovered ranges per target.
+|`haiku`
+|`low`
 |xref:skills/iru-rust-coverage.adoc[]
 
 |`iru-rust-rustdoc`
 |xref:index.adoc#group-rust[Rust Development Tooling]
 |Audits Rust public items for complete rustdoc, fills gaps, verifies via doc lints, `cargo doc` and doctests.
+|`sonnet`
+|`low`
 |xref:skills/iru-rust-rustdoc.adoc[]
 
 |`iru-rust-test`
 |xref:index.adoc#group-rust[Rust Development Tooling]
 |Runs Rust tests via cargo-nextest or `cargo test`, plus doctests and `#[ignore]` container tests; compact summary.
+|`haiku`
+|`low`
 |xref:skills/iru-rust-test.adoc[]
 
 |`iru-setup-android-app`
 |xref:index.adoc#group-android-bootstrap[Android Bootstrap]
 |Scaffolds a Gradle Kotlin DSL Android application module with signing, Compose/Views UI, Sonar, and distribution wiring.
+|`sonnet`
+|`low`
 |xref:skills/iru-setup-android-app.adoc[]
 
 |`iru-setup-android-github-workflows`
 |xref:index.adoc#group-android-bootstrap[Android Bootstrap]
 |Creates or updates gitflow/main-only GitHub Actions CI/CD, security workflows and Dependabot config for an Android/Gradle repo.
+|`sonnet`
+|`low`
 |xref:skills/iru-setup-android-github-workflows.adoc[]
 
 |`iru-setup-android-gitignore`
 |xref:index.adoc#group-android-bootstrap[Android Bootstrap]
 |Creates or updates (Update / Keep / Replace) root and per-module `.gitignore` files for an Android Gradle project.
+|`haiku`
+|`low`
 |xref:skills/iru-setup-android-gitignore.adoc[]
 
 |`iru-setup-android-library`
 |xref:index.adoc#group-android-bootstrap[Android Bootstrap]
 |Scaffolds a Gradle/Kotlin Android library repository (wrapper, lib module, Compose app sample) from a house template.
+|`sonnet`
+|`low`
 |xref:skills/iru-setup-android-library.adoc[]
 
 |`iru-setup-android-repository`
 |xref:index.adoc#group-android-bootstrap[Android Bootstrap]
 |Orchestrates an Android/Gradle repository's flavor scaffold, Antora docs, gitignore, CI workflows, changelog, and README.
+|`sonnet`
+|`low`
 |xref:skills/iru-setup-android-repository.adoc[]
 
 |`iru-setup-angular-web`
 |xref:index.adoc#group-typescript-bootstrap[TypeScript/Node Bootstrap]
 |Scaffolds an Angular app via `ng new`, then adds Vitest coverage, ESLint, Prettier, Stylelint, Playwright, Compodoc, and Sonar.
+|`sonnet`
+|`low`
 |xref:skills/iru-setup-angular-web.adoc[]
 
 |`iru-setup-antora`
 |xref:index.adoc#group-bootstrap[Repository Bootstrap]
 |Creates or updates a working Antora docs site on the pinned toolchain with Pagefind search, adding a User interface section for UI projects.
+|`sonnet`
+|`low`
 |xref:skills/iru-setup-antora.adoc[]
 
 |`iru-setup-apple-app`
 |xref:index.adoc#group-swift-bootstrap[Swift/Apple Bootstrap]
 |Scaffold a native iOS/iPadOS/macOS/watchOS/visionOS app (SwiftUI or UIKit, MVVM or MVC): XcodeGen/Tuist, SwiftPM Core, tests, Fastlane.
+|`sonnet`
+|`low`
 |xref:skills/iru-setup-apple-app.adoc[]
 
 |`iru-setup-changelog`
 |xref:index.adoc#group-bootstrap[Repository Bootstrap]
 |Creates or updates a root CHANGELOG.md from tags, GitHub Releases, readme.txt and diffs in Keep a Changelog format.
+|`sonnet`
+|`low`
 |xref:skills/iru-setup-changelog.adoc[]
 
 |`iru-setup-cli-github-workflows`
 |xref:index.adoc#group-cli-bootstrap[Command-Line Tool Bootstrap]
 |Creates or updates CI, contract smoke test, release, sync and security workflows for Rust/Go/Swift/.NET CLI tools.
+|`sonnet`
+|`low`
 |xref:skills/iru-setup-cli-github-workflows.adoc[]
 
 |`iru-setup-cli-repository`
 |xref:index.adoc#group-cli-bootstrap[Command-Line Tool Bootstrap]
 |Orchestrates a Rust/Go/Swift/.NET CLI repository bootstrap: scaffold, docs, gitignore, CI/release, changelog, README.
+|`sonnet`
+|`low`
 |xref:skills/iru-setup-cli-repository.adoc[]
 
 |`iru-setup-dotnet-cli`
 |xref:index.adoc#group-cli-bootstrap[Command-Line Tool Bootstrap]
 |Scaffolds an agent-friendly .NET 10 CLI: Core contract library, System.CommandLine AOT tool, MSTest tests, DocFX.
+|`sonnet`
+|`low`
 |xref:skills/iru-setup-dotnet-cli.adoc[]
 
 |`iru-setup-dotnet-gitignore`
 |xref:index.adoc#group-cli-bootstrap[Command-Line Tool Bootstrap]
 |Creates or merges a .NET command-line tool's root `.gitignore` (bin/obj, publish output, coverage, docs build).
+|`haiku`
+|`low`
 |xref:skills/iru-setup-dotnet-gitignore.adoc[]
 
 |`iru-setup-go-cli`
 |xref:index.adoc#group-cli-bootstrap[Command-Line Tool Bootstrap]
 |Scaffolds an agent-friendly Go CLI (Cobra, exit-code contract, testscript, golangci-lint, GoReleaser, gendocs).
+|`sonnet`
+|`low`
 |xref:skills/iru-setup-go-cli.adoc[]
 
 |`iru-setup-go-gitignore`
 |xref:index.adoc#group-cli-bootstrap[Command-Line Tool Bootstrap]
 |Creates or merges a Go command-line tool's root `.gitignore` (binaries, GoReleaser dist, coverage, docs build).
+|`haiku`
+|`low`
 |xref:skills/iru-setup-go-gitignore.adoc[]
 
 |`iru-setup-ionic-app`
 |xref:index.adoc#group-typescript-bootstrap[TypeScript/Node Bootstrap]
 |Scaffolds a new Ionic Angular/React app via the Ionic CLI, then adds Vitest, ESLint/Prettier, Playwright, Maestro, and Sonar.
+|`sonnet`
+|`low`
 |xref:skills/iru-setup-ionic-app.adoc[]
 
 |`iru-setup-java-github-workflows`
 |xref:index.adoc#group-bootstrap[Repository Bootstrap]
 |Creates or updates develop, main, sync and security GitHub Actions workflows plus dependabot.yml for Java/Maven.
+|`sonnet`
+|`low`
 |xref:skills/iru-setup-java-github-workflows.adoc[]
 
 |`iru-setup-java-gitignore`
 |xref:index.adoc#group-bootstrap[Repository Bootstrap]
 |Creates or updates a JVM project's root .gitignore (Java/Kotlin, Maven/Gradle, Quarkus); asks Update/Keep/Replace.
+|`haiku`
+|`low`
 |xref:skills/iru-setup-java-gitignore.adoc[]
 
 |`iru-setup-java-library`
 |xref:index.adoc#group-bootstrap[Repository Bootstrap]
 |Generates `pom.xml` and the standard Maven source layout for a new Java library, gated by open-source/publish/sonar args.
+|`sonnet`
+|`low`
 |xref:skills/iru-setup-java-library.adoc[]
 
 |`iru-setup-java-library-repository`
 |xref:index.adoc#group-bootstrap[Repository Bootstrap]
 |Orchestrator: bootstraps or updates a Java library repository end to end in one pass, gated by open-source/visibility/ci/publish/sonar args.
+|`sonnet`
+|`low`
 |xref:skills/iru-setup-java-library-repository.adoc[]
 
 |`iru-setup-java-springboot`
 |xref:index.adoc#group-service-bootstrap[Spring Boot Service Bootstrap]
 |Interviews once, then bootstraps or updates a Spring Boot hexagonal multi-module service (Java or Kotlin) via sub-skills.
+|`sonnet`
+|`low`
 |xref:skills/iru-setup-java-springboot.adoc[]
 
 |`iru-setup-java-springboot-apis`
 |xref:index.adoc#group-service-bootstrap[Spring Boot Service Bootstrap]
 |Sets up a Spring Boot service's contract-first apis/ tree and OpenAPI/gRPC/GraphQL/AVRO/AsyncAPI generators (Java/Kotlin, Maven/Gradle).
+|`sonnet`
+|`low`
 |xref:skills/iru-setup-java-springboot-apis.adoc[]
 
 |`iru-setup-java-springboot-github-workflows`
 |xref:index.adoc#group-service-bootstrap[Spring Boot Service Bootstrap]
 |Generates build, deploy, undeploy and security GitHub Actions workflows plus Dependabot for a Java/Kotlin Spring Boot service.
+|`sonnet`
+|`low`
 |xref:skills/iru-setup-java-springboot-github-workflows.adoc[]
 
 |`iru-setup-java-springboot-hilla`
 |xref:index.adoc#group-service-bootstrap[Spring Boot Service Bootstrap]
 |Scaffold a Hilla React frontend into a Spring Boot web module (Java or Kotlin, Maven or Gradle).
+|`sonnet`
+|`low`
 |xref:skills/iru-setup-java-springboot-hilla.adoc[]
 
 |`iru-setup-java-springboot-modules`
 |xref:index.adoc#group-service-bootstrap[Spring Boot Service Bootstrap]
 |Scaffolds the hexagonal source tree, profiles, migrations and ArchUnit test of a Java or Kotlin Spring Boot service.
+|`sonnet`
+|`low`
 |xref:skills/iru-setup-java-springboot-modules.adoc[]
 
 |`iru-setup-java-springboot-platform`
 |xref:index.adoc#group-service-bootstrap[Spring Boot Service Bootstrap]
 |Generate the OpenTofu infrastructure-as-code deploying the service to AWS or Google Cloud.
+|`sonnet`
+|`low`
 |xref:skills/iru-setup-java-springboot-platform.adoc[]
 
 |`iru-setup-java-springboot-pom`
 |xref:index.adoc#group-service-bootstrap[Spring Boot Service Bootstrap]
 |Generates the Maven or Gradle KTS multi-module build for a hexagonal Spring Boot service (Java/Kotlin) from springboot-stack.yml
+|`sonnet`
+|`low`
 |xref:skills/iru-setup-java-springboot-pom.adoc[]
 
 |`iru-setup-java-springboot-testcontainers`
 |xref:index.adoc#group-service-bootstrap[Spring Boot Service Bootstrap]
 |Writes compose.yaml, an API mock and a Testcontainers IT harness for a Spring Boot service (Java/Kotlin, Maven/Gradle).
+|`sonnet`
+|`low`
 |xref:skills/iru-setup-java-springboot-testcontainers.adoc[]
 
 |`iru-setup-kmp-app`
 |xref:index.adoc#group-kmp-bootstrap[Kotlin Multiplatform Bootstrap]
 |Scaffolds a Kotlin Multiplatform Android + iOS app: shared module, androidApp, XcodeGen iosApp, Kover and quality tools.
+|`sonnet`
+|`low`
 |xref:skills/iru-setup-kmp-app.adoc[]
 
 |`iru-setup-kmp-github-workflows`
 |xref:index.adoc#group-kmp-bootstrap[Kotlin Multiplatform Bootstrap]
 |Creates build, release, sync and security GitHub Actions workflows for a Kotlin Multiplatform app, with gated macOS jobs.
+|`sonnet`
+|`low`
 |xref:skills/iru-setup-kmp-github-workflows.adoc[]
 
 |`iru-setup-kmp-gitignore`
 |xref:index.adoc#group-kmp-bootstrap[Kotlin Multiplatform Bootstrap]
 |Creates or updates root and per-module .gitignore files for a Kotlin Multiplatform Android + iOS app.
+|`haiku`
+|`low`
 |xref:skills/iru-setup-kmp-gitignore.adoc[]
 
 |`iru-setup-kmp-repository`
 |xref:index.adoc#group-kmp-bootstrap[Kotlin Multiplatform Bootstrap]
 |Orchestrates a Kotlin Multiplatform app repository: scaffold, Antora, gitignore, workflows, changelog, and README.
+|`sonnet`
+|`low`
 |xref:skills/iru-setup-kmp-repository.adoc[]
 
 |`iru-setup-macos-app`
 |xref:index.adoc#group-swift-bootstrap[Swift/Apple Bootstrap]
 |Scaffolds a native macOS app: XcodeGen project, UI-free Core package, Swift Testing/XCUITest, entitlements, DMG script.
+|`sonnet`
+|`low`
 |xref:skills/iru-setup-macos-app.adoc[]
 
 |`iru-setup-macos-github-workflows`
 |xref:index.adoc#group-swift-bootstrap[Swift/Apple Bootstrap]
 |Creates build, release, sync, security and Dependabot GitHub workflows for a macOS app, with a cost-gated macOS job.
+|`sonnet`
+|`low`
 |xref:skills/iru-setup-macos-github-workflows.adoc[]
 
 |`iru-setup-macos-repository`
 |xref:index.adoc#group-swift-bootstrap[Swift/Apple Bootstrap]
 |Orchestrates a native macOS app repository: scaffold, Antora, gitignore, workflows, changelog, and README.
+|`sonnet`
+|`low`
 |xref:skills/iru-setup-macos-repository.adoc[]
 
 |`iru-setup-nestjs-app`
 |xref:index.adoc#group-typescript-bootstrap[TypeScript/Node Bootstrap]
 |Scaffolds or updates a NestJS service with shared npm scripts, validated config, health checks, ORM option, Dockerfile and Sonar.
+|`sonnet`
+|`low`
 |xref:skills/iru-setup-nestjs-app.adoc[]
 
 |`iru-setup-nextjs-web`
 |xref:index.adoc#group-typescript-bootstrap[TypeScript/Node Bootstrap]
 |Scaffold a Next.js app via create-next-app flags plus Vitest, ESLint, Playwright, TypeDoc, Sonar, and static or Docker output.
+|`sonnet`
+|`low`
 |xref:skills/iru-setup-nextjs-web.adoc[]
 
 |`iru-setup-php-github-workflows`
 |xref:index.adoc#group-php-bootstrap[PHP Bootstrap]
 |Writes build, release, sync, security and Dependabot GitHub workflows for Laravel, WordPress and PrestaShop repos.
+|`sonnet`
+|`low`
 |xref:skills/iru-setup-php-github-workflows.adoc[]
 
 |`iru-setup-php-gitignore`
 |xref:index.adoc#group-php-bootstrap[PHP Bootstrap]
 |Creates or updates the root .gitignore for PHP/Composer projects with Laravel/WordPress/PrestaShop sections.
+|`haiku`
+|`low`
 |xref:skills/iru-setup-php-gitignore.adoc[]
 
 |`iru-setup-php-laravel`
 |xref:index.adoc#group-php-bootstrap[PHP Bootstrap]
 |Scaffolds or updates a Laravel app with Pest, Pint, Larastan, composer scripts, a tested sample slice and Playwright browser UI tests with accessibility checks.
+|`sonnet`
+|`low`
 |xref:skills/iru-setup-php-laravel.adoc[]
 
 |`iru-setup-php-prestashop`
 |xref:index.adoc#group-php-bootstrap[PHP Bootstrap]
 |Scaffolds a PrestaShop 8/9 module with Composer, PHPUnit, PHPStan, PHP-CS-Fixer and a packaging script.
+|`sonnet`
+|`low`
 |xref:skills/iru-setup-php-prestashop.adoc[]
 
 |`iru-setup-php-repository`
 |xref:index.adoc#group-php-bootstrap[PHP Bootstrap]
 |Bootstraps a Laravel, WordPress plugin/theme or PrestaShop module repository: scaffold, docs, gitignore, CI, changelog, README.
+|`sonnet`
+|`low`
 |xref:skills/iru-setup-php-repository.adoc[]
 
 |`iru-setup-php-wordpress`
 |xref:index.adoc#group-php-bootstrap[PHP Bootstrap]
 |Scaffolds a WordPress plugin or block theme with Composer, WPCS, PHPStan, Brain Monkey and wp-env tests.
+|`sonnet`
+|`low`
 |xref:skills/iru-setup-php-wordpress.adoc[]
 
 |`iru-setup-python-django`
 |xref:index.adoc#group-python-bootstrap[Python Bootstrap]
 |Scaffolds or updates a Django project with DRF or Ninja, pytest-django, Ruff, mypy, a Dockerfile and a tested sample app.
+|`sonnet`
+|`low`
 |xref:skills/iru-setup-python-django.adoc[]
 
 |`iru-setup-python-fastapi`
 |xref:index.adoc#group-python-bootstrap[Python Bootstrap]
 |Scaffolds or updates a FastAPI service with SQLModel/SQLAlchemy, Alembic, pytest, Ruff, mypy and a Dockerfile.
+|`sonnet`
+|`low`
 |xref:skills/iru-setup-python-fastapi.adoc[]
 
 |`iru-setup-python-github-workflows`
 |xref:index.adoc#group-python-bootstrap[Python Bootstrap]
 |Scaffolds build, release, sync, security and Dependabot GitHub workflows for a FastAPI or Django repository.
+|`sonnet`
+|`low`
 |xref:skills/iru-setup-python-github-workflows.adoc[]
 
 |`iru-setup-python-gitignore`
 |xref:index.adoc#group-python-bootstrap[Python Bootstrap]
 |Creates or updates the root .gitignore for Python projects with FastAPI/Django sections, never ignoring lock files.
+|`haiku`
+|`low`
 |xref:skills/iru-setup-python-gitignore.adoc[]
 
 |`iru-setup-python-repository`
 |xref:index.adoc#group-python-bootstrap[Python Bootstrap]
 |Orchestrator: bootstraps a FastAPI or Django repository end to end — scaffold, Antora, gitignore, workflows, changelog, README.
+|`sonnet`
+|`low`
 |xref:skills/iru-setup-python-repository.adoc[]
 
 |`iru-setup-quarkus-github-workflows`
 |xref:index.adoc#group-quarkus-bootstrap[Quarkus Service Bootstrap]
 |Creates/updates Quarkus service CI/CD and security GitHub Actions workflows, Dependabot and a secrets table.
+|`sonnet`
+|`low`
 |xref:skills/iru-setup-quarkus-github-workflows.adoc[]
 
 |`iru-setup-quarkus-repository`
 |xref:index.adoc#group-quarkus-bootstrap[Quarkus Service Bootstrap]
 |Bootstraps a Quarkus service repository: build, docs, gitignore, CI workflows, changelog and README.
+|`sonnet`
+|`low`
 |xref:skills/iru-setup-quarkus-repository.adoc[]
 
 |`iru-setup-quarkus-service`
 |xref:index.adoc#group-quarkus-bootstrap[Quarkus Service Bootstrap]
 |Scaffolds or updates a Quarkus service (Java/Kotlin, Maven/Gradle, single or hexagonal) from live code.quarkus.io data.
+|`sonnet`
+|`low`
 |xref:skills/iru-setup-quarkus-service.adoc[]
 
 |`iru-setup-react-native-app`
 |xref:index.adoc#group-typescript-bootstrap[TypeScript/Node Bootstrap]
 |Scaffolds a React Native app on Expo or bare Metro with Jest, a11y linting, a dev UI gallery, Maestro smoke and screenshot flows, build profiles and Sonar.
+|`sonnet`
+|`low`
 |xref:skills/iru-setup-react-native-app.adoc[]
 
 |`iru-setup-react-web`
 |xref:index.adoc#group-typescript-bootstrap[TypeScript/Node Bootstrap]
 |Scaffolds a React + Vite + TypeScript web app with Vitest, ESLint or Oxlint, Prettier, Stylelint, Playwright e2e, UI-contract screenshot and axe tests, and optional Storybook.
+|`sonnet`
+|`low`
 |xref:skills/iru-setup-react-web.adoc[]
 
 |`iru-setup-readme`
 |xref:index.adoc#group-bootstrap[Repository Bootstrap]
 |Creates or refreshes the root README.md (badges, status table, docs links, install or run steps) from the repo's real state.
+|`sonnet`
+|`low`
 |xref:skills/iru-setup-readme.adoc[]
 
 |`iru-setup-repository`
 |xref:index.adoc#group-bootstrap[Repository Bootstrap]
 |Catalog-wide bootstrap front door: detects project type, asks shared cost-aware inputs, delegates to one stack orchestrator.
+|`sonnet`
+|`low`
 |xref:skills/iru-setup-repository.adoc[]
 
 |`iru-setup-rust-cli`
 |xref:index.adoc#group-cli-bootstrap[Command-Line Tool Bootstrap]
 |Scaffolds an agent-friendly Rust CLI: Cargo workspace, clap, exit codes, JSON output, optional Ratatui, xtask docs.
+|`sonnet`
+|`low`
 |xref:skills/iru-setup-rust-cli.adoc[]
 
 |`iru-setup-rust-gitignore`
 |xref:index.adoc#group-cli-bootstrap[Command-Line Tool Bootstrap]
 |Creates or merges a Rust command-line tool's root `.gitignore` (target/, dist output, coverage, docs build).
+|`haiku`
+|`low`
 |xref:skills/iru-setup-rust-gitignore.adoc[]
 
 |`iru-setup-swift-cli`
 |xref:index.adoc#group-cli-bootstrap[Command-Line Tool Bootstrap]
 |Scaffolds an agent-friendly Swift CLI: SwiftPM package, thin ArgumentParser executable, Kit library, tests, DocC.
+|`sonnet`
+|`low`
 |xref:skills/iru-setup-swift-cli.adoc[]
 
 |`iru-setup-swift-github-workflows`
 |xref:index.adoc#group-swift-bootstrap[Swift/Apple Bootstrap]
 |Create/update build, release, sync, security and Dependabot GitHub workflows for a Swift package or Apple app repo.
+|`sonnet`
+|`low`
 |xref:skills/iru-setup-swift-github-workflows.adoc[]
 
 |`iru-setup-swift-gitignore`
 |xref:index.adoc#group-swift-bootstrap[Swift/Apple Bootstrap]
 |Creates or refreshes a Swift/Xcode project's root `.gitignore`, showing a diff before overwriting an existing one.
+|`haiku`
+|`low`
 |xref:skills/iru-setup-swift-gitignore.adoc[]
 
 |`iru-setup-swift-library`
 |xref:index.adoc#group-swift-bootstrap[Swift/Apple Bootstrap]
 |Scaffolds a SwiftPM library's `Package.swift`, source/test layout, SwiftLint, formatter, DocC, and Sonar config.
+|`sonnet`
+|`low`
 |xref:skills/iru-setup-swift-library.adoc[]
 
 |`iru-setup-swift-repository`
 |xref:index.adoc#group-swift-bootstrap[Swift/Apple Bootstrap]
 |Bootstraps a Swift package or Apple app repository end to end: scaffold, docs, gitignore, CI, changelog, README.
+|`sonnet`
+|`low`
 |xref:skills/iru-setup-swift-repository.adoc[]
 
 |`iru-setup-typescript-github-workflows`
 |xref:index.adoc#group-typescript-bootstrap[TypeScript/Node Bootstrap]
 |Creates or updates build/release/sync/security workflows and Dependabot for seven npm/TypeScript flavors, per-file choices.
+|`sonnet`
+|`low`
 |xref:skills/iru-setup-typescript-github-workflows.adoc[]
 
 |`iru-setup-typescript-gitignore`
 |xref:index.adoc#group-typescript-bootstrap[TypeScript/Node Bootstrap]
 |Creates or updates a TypeScript/npm project's .gitignore, asking Update, Keep as is or Replace when one exists.
+|`haiku`
+|`low`
 |xref:skills/iru-setup-typescript-gitignore.adoc[]
 
 |`iru-setup-typescript-library`
 |xref:index.adoc#group-typescript-bootstrap[TypeScript/Node Bootstrap]
 |Scaffolds `package.json`, tsconfig, Vitest, ESLint, TypeDoc, and a src/test skeleton for a new npm/TypeScript library.
+|`sonnet`
+|`low`
 |xref:skills/iru-setup-typescript-library.adoc[]
 
 |`iru-setup-typescript-repository`
 |xref:index.adoc#group-typescript-bootstrap[TypeScript/Node Bootstrap]
 |Orchestrates scaffold, Antora, gitignore, CI workflows, changelog and README for a seven-flavor npm/TypeScript repository.
+|`sonnet`
+|`low`
 |xref:skills/iru-setup-typescript-repository.adoc[]
 
 |`iru-setup-windows-app`
 |xref:index.adoc#group-windows-bootstrap[Windows Desktop Bootstrap]
 |Scaffolds a .NET 10 Windows desktop app (WPF, WinUI 3 or WinForms): UI-free Core, MSTest, analyzers, DocFX, MSIX.
+|`sonnet`
+|`low`
 |xref:skills/iru-setup-windows-app.adoc[]
 
 |`iru-setup-windows-github-workflows`
 |xref:index.adoc#group-windows-bootstrap[Windows Desktop Bootstrap]
 |Creates build, release, sync, security and Dependabot GitHub workflows for a Windows desktop app, with FlaUI and MSIX jobs.
+|`sonnet`
+|`low`
 |xref:skills/iru-setup-windows-github-workflows.adoc[]
 
 |`iru-setup-windows-gitignore`
 |xref:index.adoc#group-windows-bootstrap[Windows Desktop Bootstrap]
 |Creates or updates the root .gitignore for a .NET Windows desktop app: build output, IDE state, MSIX, signing material.
+|`haiku`
+|`low`
 |xref:skills/iru-setup-windows-gitignore.adoc[]
 
 |`iru-setup-windows-repository`
 |xref:index.adoc#group-windows-bootstrap[Windows Desktop Bootstrap]
 |Orchestrates a Windows desktop app repository: scaffold, Antora, gitignore, workflows, changelog, and README.
+|`sonnet`
+|`low`
 |xref:skills/iru-setup-windows-repository.adoc[]
 
 |`iru-split-github-issue`
 |xref:index.adoc#group-intake[Ticket Intake]
 |Split an oversized GitHub issue into dependency-ordered sub-issues under a root issue and milestone, after confirmation.
+|`sonnet`
+|`high`
 |xref:skills/iru-split-github-issue.adoc[]
 
 |`iru-springboot-rolling-deployments`
 |xref:index.adoc#group-service-bootstrap[Spring Boot Service Bootstrap]
 |Enables, disables or changes blue/green rolling deployments of an existing Spring Boot service.
+|`sonnet`
+|`medium`
 |xref:skills/iru-springboot-rolling-deployments.adoc[]
 
 |`iru-swift-bump-version`
 |xref:index.adoc#group-swift[Swift Development Tooling]
 |Sets a SwiftPM library's `version.txt`/CHANGELOG/README or an Apple app's `MARKETING_VERSION`/`CURRENT_PROJECT_VERSION`.
+|`haiku`
+|`low`
 |xref:skills/iru-swift-bump-version.adoc[]
 
 |`iru-swift-code-one-task`
 |xref:index.adoc#group-swift[Swift Development Tooling]
 |Implements one Swift task from a plan in a package, Apple app or swift-argument-parser CLI, applying Swift 6 conventions, then checking it off.
+|`sonnet`
+|`medium`
 |xref:skills/iru-swift-code-one-task.adoc[]
 
 |`iru-swift-code-one-task-group`
 |xref:index.adoc#group-swift[Swift Development Tooling]
 |Implements a bucket of Swift tasks, then validates it once for license headers, DocC, tests, coverage, and quality, serializing simulator runs.
+|`sonnet`
+|`medium`
 |xref:skills/iru-swift-code-one-task-group.adoc[]
 
 |`iru-swift-code-quality`
 |xref:index.adoc#group-swift[Swift Development Tooling]
 |Runs SwiftLint, the wired Swift formatter, and Periphery, and reports issues grouped by tool and rule id.
+|`haiku`
+|`low`
 |xref:skills/iru-swift-code-quality.adoc[]
 
 |`iru-swift-coverage`
 |xref:index.adoc#group-swift[Swift Development Tooling]
 |Reports exact Swift line/function coverage via `llvm-cov` (SwiftPM) or `xccov` (Xcode); branch coverage is not available.
+|`haiku`
+|`low`
 |xref:skills/iru-swift-coverage.adoc[]
 
 |`iru-swift-docc`
 |xref:index.adoc#group-swift[Swift Development Tooling]
 |Audits Swift declarations and DocC catalogs for missing documentation, generates it, and verifies the doc build.
+|`sonnet`
+|`low`
 |xref:skills/iru-swift-docc.adoc[]
 
 |`iru-swift-generate-all-tests`
 |xref:index.adoc#group-swift[Swift Development Tooling]
 |Brings a Swift codebase's test coverage to 80% by generating or extending Swift Testing/XCTest tests per type.
+|`sonnet`
+|`medium`
 |xref:skills/iru-swift-generate-all-tests.adoc[]
 
 |`iru-swift-test`
 |xref:index.adoc#group-swift[Swift Development Tooling]
 |Runs a Swift project's tests via swift test or xcodebuild -only-testing by selector, plus a ui selector for screenshot and accessibility runs.
+|`haiku`
+|`low`
 |xref:skills/iru-swift-test.adoc[]
 
 |`iru-typescript-bump-version`
 |xref:index.adoc#group-typescript[TypeScript Development Tooling]
 |Sets an npm/TypeScript project's version to an exact value across `package.json` and its lockfile.
+|`haiku`
+|`low`
 |xref:skills/iru-typescript-bump-version.adoc[]
 
 |`iru-typescript-code-one-task`
 |xref:index.adoc#group-typescript[TypeScript Development Tooling]
 |Implements one TypeScript task from a plan, loading only its framework's reference material, handing React Native apps to their own key, then checks it off.
+|`sonnet`
+|`medium`
 |xref:skills/iru-typescript-code-one-task.adoc[]
 
 |`iru-typescript-code-one-task-group`
 |xref:index.adoc#group-typescript[TypeScript Development Tooling]
 |Implements every TypeScript task in a plan bucket, then validates the whole group once for headers, TSDoc, tests, coverage, and quality.
+|`sonnet`
+|`medium`
 |xref:skills/iru-typescript-code-one-task-group.adoc[]
 
 |`iru-typescript-code-quality`
 |xref:index.adoc#group-typescript[TypeScript Development Tooling]
 |Runs ESLint/Oxlint/Biome, tsc, Prettier, Stylelint (NestJS/Next.js aware) and reports issues by tool and rule id.
+|`haiku`
+|`low`
 |xref:skills/iru-typescript-code-quality.adoc[]
 
 |`iru-typescript-coverage`
 |xref:index.adoc#group-typescript[TypeScript Development Tooling]
 |Runs Vitest/Jest/ng test with coverage (NestJS/Next.js aware) and reports exact line/branch % and uncovered ranges.
+|`haiku`
+|`low`
 |xref:skills/iru-typescript-coverage.adoc[]
 
 |`iru-typescript-generate-all-tests`
 |xref:index.adoc#group-typescript[TypeScript Development Tooling]
 |Scans a TypeScript/npm codebase for files with no tests or below 80% coverage, writes or extends unit tests, and adds Playwright UI tests for web UI gaps.
+|`sonnet`
+|`medium`
 |xref:skills/iru-typescript-generate-all-tests.adoc[]
 
 |`iru-typescript-test`
 |xref:index.adoc#group-typescript[TypeScript Development Tooling]
 |Runs TypeScript unit tests via Vitest, Jest or ng test, plus opt-in e2e and UI suites (Playwright, Maestro, Detox) with screenshots and accessibility.
+|`haiku`
+|`low`
 |xref:skills/iru-typescript-test.adoc[]
 
 |`iru-typescript-tsdoc`
 |xref:index.adoc#group-typescript[TypeScript Development Tooling]
 |Audits and fills TSDoc on exported TypeScript symbols, then verifies with TypeDoc or Compodoc, incl. NestJS/Next.js.
+|`sonnet`
+|`low`
 |xref:skills/iru-typescript-tsdoc.adoc[]
 
 |`iru-update-antora`
 |xref:index.adoc#group-maintenance[Repository Maintenance]
 |Upgrade an existing Antora toolchain to the pinned set, replace Lunr with Pagefind and npm ci workflows, and prove it with a build diff.
+|`sonnet`
+|`low`
 |xref:skills/iru-update-antora.adoc[]
 
 |`iru-update-docs`
 |xref:index.adoc#group-maintenance[Repository Maintenance]
 |Updates Antora AsciiDoc or Markdown pages from a git diff, with optional target, pages and content kinds, a UI section with UI-test screenshots, never source code.
+|`sonnet`
+|`medium`
 |xref:skills/iru-update-docs.adoc[]
 
 |`iru-update-java-springboot-documentation`
 |xref:index.adoc#group-service-bootstrap[Spring Boot Service Bootstrap]
 |Creates and refreshes a Java or Kotlin Spring Boot service's Antora docs: architecture, use cases, database model, APIs, metrics, and a Hilla UI section.
+|`sonnet`
+|`medium`
 |xref:skills/iru-update-java-springboot-documentation.adoc[]
 
 |`iru-windows-code-one-task`
 |xref:index.adoc#group-dotnet[.NET Development Tooling]
 |Implements one plan task in a Windows desktop app on .NET 10 (WPF, WinUI 3, WinForms): Core-first code, UI components, tests, compile-check, checkbox.
+|`sonnet`
+|`medium`
 |xref:skills/iru-windows-code-one-task.adoc[]
 
 |`iru-windows-code-one-task-group`
 |xref:index.adoc#group-dotnet[.NET Development Tooling]
 |Implements one bucket of Windows desktop app tasks, then validates once: license, docs, Core tests, 80% coverage, quality diff, FlaUI UI tests, UI contract.
+|`sonnet`
+|`medium`
 |xref:skills/iru-windows-code-one-task-group.adoc[]
 
 |===
@@ -1171,28 +1573,38 @@ This repository defines five custom agents, all grouped under xref:index.adoc#gr
 Infrastructure]; the built-in agent types it also relies on (`Explore`, `general-purpose`) have no `SKILL.md`-style
 file of their own and are instead described together in xref:agents/overview.adoc[].
 
-[cols="2,4,1", options="header"]
+[cols="2,4,1,1,1", options="header"]
 |===
-|Name |Purpose |Detail page
+|Name |Purpose |Model |Effort |Detail page
 
 |`iru-change-summarizer`
 |Fan out over a git commit/tag range and return only the user-facing changes.
+|`haiku`
+|`low`
 |xref:agents/iru-change-summarizer.adoc[]
 
 |`iru-evidence-collector`
 |Run the captures of one evidence plan (screenshots, GIF/video, cURL, CLI) in an isolated context and return only paths, sizes and snippets; never posts.
+|`sonnet`
+|`medium`
 |xref:agents/iru-evidence-collector.adoc[]
 
 |`iru-functional-reviewer`
 |Read-only review of a functional definition draft against the checklist and the repository, returning a verdict with findings.
+|`opus`
+|`high`
 |xref:agents/iru-functional-reviewer.adoc[]
 
 |`iru-gate-runner`
 |Run a single verification/quality-gate skill (tests, coverage, lint, license, docs, security, build) for any supported stack — Java/Kotlin on Maven or Gradle, PHP, Python (FastAPI/Django), .NET, TypeScript incl. NestJS/Next.js/React Native, Android, Kotlin Multiplatform, Swift — and report back only a compact summary, optionally vs. a baseline.
+|`haiku`
+|`low`
 |xref:agents/iru-gate-runner.adoc[]
 
 |`iru-isolated-skill-executor`
 |Run one named skill end to end in a fresh context, so the caller can keep running afterward.
+|`inherit`
+|`none`
 |xref:agents/iru-isolated-skill-executor.adoc[]
 |===
 

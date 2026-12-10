@@ -9,6 +9,8 @@ xref:skills/iru-setup-go-cli.adoc[]. The template is a trimmed, house-style vers
 extended with what this catalog's scaffold, gates and release tooling write. It never overwrites an existing
 `.gitignore` without showing a diff and getting approval.
 
+Model: haiku · Effort: low
+
 == Purpose
 
 `iru-setup-go-gitignore` ignores the binaries `go build` leaves at the repository root (root-anchored, so

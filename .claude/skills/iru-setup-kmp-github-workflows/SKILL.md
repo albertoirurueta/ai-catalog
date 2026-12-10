@@ -2,6 +2,7 @@
 name: iru-setup-kmp-github-workflows
 description: "Invoke as `/iru-setup-kmp-github-workflows`, optionally with `args` (key: value lines such as `branching`, `ios-ci`, `ci-tests`, `distribution`, `pages`, `sonar`, `on-existing`); normally called by `iru-setup-kmp-repository`. Creates build, release, sync and security workflows plus Dependabot for a Kotlin Multiplatform app."
 model: sonnet
+effort: low
 allowed-tools: Read Write Edit AskUserQuestion Bash(gh *) Bash(git *) Bash(curl *) Bash(python3 *) Bash(ruby *) Bash(actionlint *) Bash(./gradlew *) Bash(xcrun *)
 ---
 

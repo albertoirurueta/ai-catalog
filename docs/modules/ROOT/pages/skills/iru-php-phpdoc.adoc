@@ -8,6 +8,8 @@ Make sure a set of PHP files carry complete, well-formed PHPDoc, filling in what
 result is valid through the project's own tooling. It only adds or completes documentation comments — it never
 changes behavior, signatures, native types, attributes or non-comment code.
 
+Model: sonnet · Effort: low
+
 == Purpose
 
 `iru-php-phpdoc` detects the project flavor (Laravel, WordPress plugin or theme, PrestaShop module, or plain

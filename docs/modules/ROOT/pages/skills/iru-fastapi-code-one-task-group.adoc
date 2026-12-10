@@ -6,6 +6,8 @@ NOTE: This documentation was generated with the assistance of AI. Please report 
 
 Implement one bucket of FastAPI tasks from a plan's task group end to end: one quality baseline up front, each task implemented with its fast tests, then the whole bucket validated once — with the container-backed stage serialized behind a repository-wide lock.
 
+Model: sonnet · Effort: medium
+
 == Purpose
 
 `iru-fastapi-code-one-task-group` is the FastAPI counterpart to `iru-nestjs-code-one-task-group` and `iru-php-code-one-task-group`, built on the shared Python gate skills (`iru-python-test`, `-coverage`, `-code-quality`, `-docstrings`), each run through an `iru-gate-runner` agent. Step 1 detects the runner prefix, layout, persistence stack, sync versus async, Alembic, the fast versus `integration` test split, wired quality tools and Docker availability, and captures one pre-change quality baseline. It then implements each task through `iru-fastapi-code-one-task` (in parallel agents when allowed, except tasks sharing `main.py`, `dependencies.py`, a model module or `conftest.py`, or each adding an Alembic revision).

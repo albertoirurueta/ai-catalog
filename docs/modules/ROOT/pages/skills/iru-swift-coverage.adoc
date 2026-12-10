@@ -11,6 +11,8 @@ line/function coverage percentage for the scope the caller cares about. This is 
 measures and reports coverage, it does not add tests or modify source/test code unless asked to as an explicit
 follow-up.
 
+Model: haiku · Effort: low
+
 == Purpose
 
 `iru-swift-coverage` answers "does this file/type meet the coverage bar?" with an exact, tool-derived percentage

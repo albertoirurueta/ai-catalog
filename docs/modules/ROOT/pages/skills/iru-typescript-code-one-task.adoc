@@ -8,6 +8,8 @@ Carry out a single task's implementation, tests, and checkbox update against the
 This is the narrowest execution unit in the `iru-code` pipeline: `iru-typescript-code-one-task-group` calls it
 once per task in a bucket (potentially many at once, in parallel agents).
 
+Model: sonnet · Effort: medium
+
 == Purpose
 
 `iru-typescript-code-one-task` is the TypeScript-specific implementation worker `iru-typescript-code-one-task-group`

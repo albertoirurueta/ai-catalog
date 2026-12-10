@@ -8,6 +8,8 @@ Bring an Antora-based documentation module's `.adoc` pages (or, in a repository 
 pages; and its `nav.adoc`/`antora.yml` if structure or version changed) up to date with changes already made to the codebase. This skill only edits documentation — it
 never changes source code, and it never invents documented behavior that isn't actually in the code.
 
+Model: sonnet · Effort: medium
+
 == Purpose
 
 `iru-update-docs` closes the gap between a code change and a stale documentation site. It reads the actual diff, not

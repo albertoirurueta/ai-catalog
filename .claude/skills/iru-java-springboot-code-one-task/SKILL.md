@@ -2,6 +2,7 @@
 name: iru-java-springboot-code-one-task
 description: "Invoked as /iru-java-springboot-code-one-task <task description> (the task's text with its implementation_plan.md checkbox lines) via Skill. Implements one Spring Boot hexagonal-module plan task and its tests, compile-checks, ticks the checkbox with a group-validation-pending note; no baseline or full gates, which iru-java-springboot-code-one-task-group runs."
 model: sonnet
+effort: medium
 allowed-tools: Read Edit Write Bash(mvn *) Bash(git status *) Bash(git diff *) Bash(git log *) Bash(find *) Bash(grep *) Bash(ls *)
 ---
 
@@ -21,7 +22,7 @@ Two things make it different from that skill, and both matter:
    framework on their classpath and their tests are near-instant. Integration tests are categorically out of
    scope — see Step 6.
 
-It uses a medium model on purpose: the plan already carries the hard reasoning, and this skill's own architectural
+It uses a medium model and `effort: medium` on purpose: the plan already carries the hard reasoning, and this skill's own architectural
 guidance is in `reference/` rather than re-derived per task.
 
 ## Step 1 — Read only the reference material this task needs

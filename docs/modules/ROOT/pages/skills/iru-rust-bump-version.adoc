@@ -7,6 +7,8 @@ NOTE: This documentation was generated with the assistance of AI. Please report 
 Set a Rust project's version to an exact, caller-supplied value across every place that must agree with it, following
 the catalog's `x.y.z-dev` development-version convention.
 
+Model: haiku · Effort: low
+
 == Purpose
 
 `iru-rust-bump-version` never computes a version; it validates the given string as SemVer 2.0 (what Cargo requires),

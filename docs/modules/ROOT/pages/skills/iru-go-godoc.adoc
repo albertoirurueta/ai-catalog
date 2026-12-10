@@ -9,6 +9,8 @@ whatever is missing, then prove the result through revive's doc rules, `godot` a
 comments (and a `doc.go` file holding a package comment when none exists) — it never changes behavior, signatures,
 imports or any non-comment code.
 
+Model: sonnet · Effort: low
+
 == Purpose
 
 `iru-go-godoc` detects the Go module (and `go.work` workspace) and the installed golangci-lint version, then discovers

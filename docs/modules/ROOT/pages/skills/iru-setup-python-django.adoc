@@ -6,6 +6,8 @@ NOTE: This documentation was generated with the assistance of AI. Please report 
 
 Scaffolds a Django 6.1 project with uv and `startproject`, or brings an existing Django project up to date, and layers this catalog's Python toolchain and a small, tested project skeleton on top.
 
+Model: sonnet · Effort: low
+
 == Purpose
 
 `iru-setup-python-django` runs `uv init --bare`, `uv add` and `django-admin startproject config .`, then post-processes the result:

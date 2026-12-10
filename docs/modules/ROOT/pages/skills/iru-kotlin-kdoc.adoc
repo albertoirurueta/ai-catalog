@@ -8,6 +8,8 @@ Make sure a set of Kotlin declarations, and the modules and packages they live i
 KDoc, filling in whatever is missing, then prove the result builds through the project's own Dokka tooling. It only
 adds or completes documentation comments and Dokka include files — never behavior, signatures or non-KDoc code.
 
+Model: sonnet · Effort: low
+
 == Purpose
 
 `iru-kotlin-kdoc` covers JVM Kotlin projects — plain libraries, Kotlin Spring Boot and Kotlin Quarkus — on Gradle

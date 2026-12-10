@@ -8,6 +8,8 @@ Convert one or more pending/not-completed agreements from the `knowledge/` base 
 resolving which agreement, gathering why it matters, and handing that off to `iru-create-github-issue` to
 actually draft and file it.
 
+Model: sonnet · Effort: medium
+
 == Purpose
 
 `iru-knowledge-to-issue` bridges `knowledge/` (built by `iru-knowledge-process-inbox`) and the tracked-ticket

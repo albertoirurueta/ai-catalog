@@ -9,6 +9,8 @@ it: the shared Gradle side (`gradle.properties`' `VERSION_NAME`/`VERSION_CODE`, 
 host app's Xcode build settings (`MARKETING_VERSION`/`CURRENT_PROJECT_VERSION`). This skill never computes a version
 itself; it applies exactly the string it is given, after validating its shape.
 
+Model: haiku · Effort: low
+
 == Purpose
 
 `iru-kmp-bump-version` is the two-platform counterpart of `iru-android-bump-version` and `iru-swift-bump-version`.

@@ -10,6 +10,8 @@ run `iru-go-code-one-task` once per task (in parallel when the group allows it),
 with the race detector, a code-quality regression check, for a bucket that added or changed Bubble Tea screens/components a terminal-UI stage (captures and accessibility), and, only when the repository has `integration`-tagged tests,
 a container-backed stage serialized behind a repository-wide lock.
 
+Model: sonnet · Effort: medium
+
 == Purpose
 
 `iru-go-code-one-task-group` is the Go counterpart to `iru-rust-code-one-task-group` and

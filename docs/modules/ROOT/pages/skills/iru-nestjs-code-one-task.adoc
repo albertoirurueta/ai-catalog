@@ -6,6 +6,8 @@ NOTE: This documentation was generated with the assistance of AI. Please report 
 
 Carry out one task from a NestJS `implementation_plan.md` — the implementation, its tests, and the checkbox update — against a Nest application, and nothing else. It is the narrowest execution unit for Nest projects in the `iru-code` pipeline and runs on a medium model, since the plan already carries the hard reasoning and the guidance lives in `reference/`.
 
+Model: sonnet · Effort: medium
+
 == Purpose
 
 `iru-nestjs-code-one-task` differs from its plain TypeScript counterpart in two ways. Nest punishes some mistakes silently — a DTO imported with `import type`, a wrong `.js` import suffix for the module format, a global pipe registered only in `main.ts`, per-request state on a singleton — so the reference files exist mostly to prevent those. And because Nest unit specs build a small testing module in well under a second, it runs the unit specs it touched, leaving e2e specs, coverage and the full suite to the group.

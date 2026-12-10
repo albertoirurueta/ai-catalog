@@ -8,6 +8,8 @@ Creates the GitHub Actions workflows a Spring Boot service needs: one that build
 documentation (optionally running a Hilla frontend's tests too); one that deploys (as a staged rollout when rolling deployments are enabled, with a further `promote.yml` to advance
 or roll it back); one that stops or destroys an environment; and one that runs dependency/code/secret security scans, plus a Dependabot config.
 
+Model: sonnet · Effort: low
+
 == Purpose
 
 `iru-setup-java-springboot-github-workflows` is the service-shaped counterpart to

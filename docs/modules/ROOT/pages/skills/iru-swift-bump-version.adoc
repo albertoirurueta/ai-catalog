@@ -12,6 +12,8 @@ contrast, does carry an in-tree version (`MARKETING_VERSION`/`CURRENT_PROJECT_VE
 project format is present. This skill never computes a version itself; it only applies exactly the string it is
 given, after validating its shape.
 
+Model: haiku · Effort: low
+
 == Purpose
 
 A Swift command-line tool (a `Package.swift` with an `.executableTarget` on `ArgumentParser`, such as the

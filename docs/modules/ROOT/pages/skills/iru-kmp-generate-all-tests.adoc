@@ -9,6 +9,8 @@ JVM/Android host runs — in one pass: find every class with no test at all or w
 then write or extend tests for each until it clears it. Kotlin Multiplatform/Gradle only; it never runs against, or
 falls back to, another stack.
 
+Model: sonnet · Effort: medium
+
 == Purpose
 
 `iru-kmp-generate-all-tests` answers "bring this whole module's test coverage up to a bar" rather than "write tests

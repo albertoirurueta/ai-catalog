@@ -9,6 +9,8 @@ the bucket's validation scope once, capture a single pre-change quality baseline
 per task (in parallel when the group allows it), then validate the entire bucket once — cheapest checks first,
 the iOS simulator stage last and behind a repository-wide lock.
 
+Model: sonnet · Effort: medium
+
 == Purpose
 
 `iru-kmp-code-one-task-group` is the Kotlin Multiplatform counterpart to `iru-android-code-one-task-group` and

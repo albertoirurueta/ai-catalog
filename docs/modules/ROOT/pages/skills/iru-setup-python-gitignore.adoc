@@ -9,6 +9,8 @@ detected (Django static/media/SQLite paths, a file-based FastAPI database, Sphin
 files, Node tooling, an Antora docs build). It mirrors `iru-setup-php-gitignore` and `iru-setup-typescript-gitignore`
 for the Python ecosystem and never overwrites an existing `.gitignore` without showing a diff and getting approval.
 
+Model: haiku · Effort: low
+
 == Purpose
 
 `iru-setup-python-gitignore` bootstraps a `.gitignore` that matches what a uv-managed Python project really

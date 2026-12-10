@@ -2,6 +2,7 @@
 name: iru-setup-cli-github-workflows
 description: "Invoked as /iru-setup-cli-github-workflows with optional key: value args, usually by iru-setup-cli-repository. Creates or updates the build, release, sync and security GitHub Actions workflows plus Dependabot for a Rust, Go, Swift or .NET command-line tool, with a CLI-contract smoke test, an OS matrix and per-target releases."
 model: sonnet
+effort: low
 allowed-tools: Read Write Edit AskUserQuestion Bash(gh *) Bash(git *) Bash(curl *) Bash(python3 *) Bash(ruby *) Bash(actionlint *) Bash(shellcheck *) Bash(bash *) Bash(jq *) Bash(cargo *) Bash(rustup *) Bash(go *) Bash(goreleaser *) Bash(golangci-lint *) Bash(swift *) Bash(xcrun *) Bash(dotnet *) Bash(brew style *) Bash(mkdir *) Bash(ls *) Bash(find *) Bash(grep *) Bash(sed -n *)
 ---
 

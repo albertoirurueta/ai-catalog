@@ -9,6 +9,8 @@ asked for — everything, a single class, a single method, a wildcard/namespace 
 expression. This is the .NET/C# equivalent of `iru-java-test`. It is a read-only reporting skill: it runs tests and
 summarizes the outcome, it does not fix failures unless asked to as an explicit follow-up.
 
+Model: haiku · Effort: low
+
 == Purpose
 
 `iru-dotnet-test` turns a loosely-specified request ("run the FooTests", "just the fast ones", "everything") into the

@@ -8,6 +8,8 @@ Gather any additional, organization- or repository-specific context for a Jira t
 `iru-create-jira-ticket`, beyond what that skill already asks generically. This skill only exists to be extended
 in place — out of the box it asks one generic, optional question.
 
+Model: sonnet · Effort: low
+
 == Purpose
 
 `iru-create-jira-ticket` already asks for the context every ticket needs regardless of organization: purpose, linked

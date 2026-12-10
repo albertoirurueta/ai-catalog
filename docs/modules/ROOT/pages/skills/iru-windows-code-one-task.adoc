@@ -8,6 +8,8 @@ Implement a single task from a Windows desktop app `implementation_plan.md`-styl
 its tests and the checkbox update -- detecting the UI stack, architecture and host at runtime and loading only the
 matching guidance from the skill's own `reference/` directory.
 
+Model: sonnet · Effort: medium
+
 == Purpose
 
 `iru-windows-code-one-task` is the narrowest execution unit for a `windows` task in the `iru-code` pipeline, and the

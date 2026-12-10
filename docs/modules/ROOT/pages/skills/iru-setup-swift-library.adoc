@@ -8,6 +8,8 @@ Generate the standard Swift Package Manager library toolchain at the repository 
 `Sources/<Name>/` and `Tests/<Name>Tests/` layout, `.swiftlint.yml`, a formatter config, a DocC catalog page, and,
 when opted in, `.spi.yml` and `sonar-project.properties`.
 
+Model: sonnet · Effort: low
+
 == Purpose
 
 `iru-setup-swift-library` bootstraps a new Swift/SwiftPM library from an explicit, genericized house template

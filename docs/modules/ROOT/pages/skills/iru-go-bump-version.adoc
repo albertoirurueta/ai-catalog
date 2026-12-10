@@ -7,6 +7,8 @@ NOTE: This documentation was generated with the assistance of AI. Please report 
 Set a Go project's in-tree version literal to an exact, caller-supplied value, verify that the release build's
 `-ldflags -X` override still reaches it, and follow the catalog's `x.y.z-dev` development-version convention.
 
+Model: haiku · Effort: low
+
 == Purpose
 
 `iru-go-bump-version` never computes a version; it validates the given string (`X.Y.Z` or `X.Y.Z-dev`, stripping a

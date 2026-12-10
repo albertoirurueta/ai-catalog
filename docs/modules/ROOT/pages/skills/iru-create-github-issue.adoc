@@ -7,6 +7,8 @@ NOTE: This documentation was generated with the assistance of AI. Please report 
 Draft and file a new GitHub issue that is ready to be picked up by the `/iru-issue`, `/iru-plan`, `/iru-code` flow. This
 skill only files an issue; it does not branch, plan, or write code.
 
+Model: sonnet · Effort: medium
+
 == Purpose
 
 `iru-create-github-issue` turns a rough idea, bug report, or request into a well-formed GitHub issue — grounded in

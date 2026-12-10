@@ -8,6 +8,8 @@ Implement one bucket of Kotlin Spring Boot tasks from a plan's task group end to
 baseline, run `iru-kotlin-springboot-code-one-task` once per task (in parallel when the group allows it), then
 validate the whole bucket once, cheapest check first and containers last.
 
+Model: sonnet · Effort: medium
+
 == Purpose
 
 `iru-kotlin-springboot-code-one-task-group` is the Kotlin counterpart to `iru-java-springboot-code-one-task-group`.

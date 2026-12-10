@@ -9,6 +9,8 @@ model and mode once, collects the app's identity and shared pipeline parameters 
 (from scratch, or an inventory of the prior setup it found), then orchestrates six other skills in a fixed order so
 nothing is asked twice.
 
+Model: sonnet · Effort: low
+
 == Purpose
 
 `iru-setup-kmp-repository` is the KMP stack orchestrator invoked by `iru-setup-repository` (project type `kmp-app`)

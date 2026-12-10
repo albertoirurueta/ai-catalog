@@ -6,6 +6,8 @@ NOTE: This documentation was generated with the assistance of AI. Please report 
 
 Run a PHP project's tests with a coverage driver enabled and report the exact, measured coverage for the classes or files the caller cares about, read from a Clover XML report. It only measures and reports: it never adds tests, edits code, or installs extensions unless asked to as a follow-up.
 
+Model: haiku · Effort: low
+
 == Purpose
 
 `iru-php-coverage` replaces eyeballing the runner's console coverage table with exact numbers. It reuses `iru-php-test`'s environment, runner, config and unit-versus-integration detection, picks a coverage driver (PCOV first, Xdebug in `coverage` mode otherwise), writes `--coverage-clover`, and computes line coverage (`coveredstatements / statements`) and method coverage per target class, plus the uncovered line ranges for targets under the caller's bar. It refuses to report a false 0%: with no driver it says "no coverage driver available" and how to install PCOV, and a target absent from the report is reported as outside the config's `<source>`.

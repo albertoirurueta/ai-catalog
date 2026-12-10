@@ -2,6 +2,7 @@
 name: iru-gate-runner
 description: "Runs exactly one verification or quality-gate skill (tests, coverage, code quality or lint, license headers, doc-comment audits, UI test runs, security scan, or a full build) in an isolated context, optionally diffs the result against a baseline from the prompt, and reports back only a compact structured summary, never raw reports or logs. Used by iru-code and every iru-<key>-code-one-task-group skill for their validation steps."
 model: haiku
+effort: low
 tools: Skill, Bash, Read
 ---
 
@@ -60,6 +61,9 @@ The exception is the 11 doc-comment audit skills (`iru-java-javadoc`, `iru-kotli
 `iru-rust-rustdoc`, `iru-go-godoc`): they are `sonnet` because they write the missing doc comments, so dispatching one
 through this agent still switches the model once inside the subagent. That cost is accepted (the switch stays out of the
 caller's context and its cache); it is recorded in the performance guide of this catalog.
+
+It also sets `effort: low`: running one gate skill and condensing its report needs no extended reasoning, so the minimum level keeps
+every gate run cheap and fast. A subagent without its own `effort` would inherit the level of the skill that spawns it.
 
 ## What you do
 

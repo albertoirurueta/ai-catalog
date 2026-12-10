@@ -8,6 +8,8 @@ End-to-end bootstrap for a Python web repository of one of two flavors — a Fas
 orchestrating the flavor's scaffold skill and the shared repository-level skills in one pass, collecting every shared
 parameter once.
 
+Model: sonnet · Effort: low
+
 == Purpose
 
 `iru-setup-python-repository` is the Python stack orchestrator, run stand-alone or from the `iru-setup-repository`

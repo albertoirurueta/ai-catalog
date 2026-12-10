@@ -8,6 +8,8 @@ Implement one bucket of NestJS tasks from a plan's task group end to end: one qu
 implemented with its unit specs, then the whole bucket validated once — with the e2e stage serialized behind a
 repository-wide lock.
 
+Model: sonnet · Effort: medium
+
 == Purpose
 
 `iru-nestjs-code-one-task-group` is the NestJS counterpart to `iru-typescript-code-one-task-group`, built on the same

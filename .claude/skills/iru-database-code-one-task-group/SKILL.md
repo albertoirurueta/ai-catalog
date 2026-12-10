@@ -2,6 +2,7 @@
 name: iru-database-code-one-task-group
 description: "Invoked as /iru-database-code-one-task-group <bucket text> via Skill. Runs iru-database-code-one-task once per task of a database-tagged bucket, always sequentially, then checks off completed tasks in implementation_plan.md and reports the outcome. No baseline or bucket validation."
 model: sonnet
+effort: medium
 allowed-tools: Read Edit Write Bash(git status *) Bash(git diff *) Bash(git log *) Bash(find *) Bash(grep *) Bash(ls *) Bash(docker *) Skill Agent
 ---
 
@@ -12,7 +13,7 @@ Carry out every database task in one plan-group bucket end to end, by delegating
 This is deliberately simpler than `iru-java-code-one-task-group`/`iru-dotnet-code-one-task-group`: it has no pre-change
 quality baseline and no bucket-wide test/coverage/quality validation pass, since there is no single standardized
 toolchain across database platforms the way Maven/dotnet provide for Java/.NET — `iru-database-code-one-task` is
-trusted to handle each task's own correctness. It uses a medium model on purpose: the plan already carries the
+trusted to handle each task's own correctness. It uses a medium model and `effort: medium` on purpose: the plan already carries the
 hard reasoning; this skill drives execution of it.
 
 ## Step 1 — Implement each task via `iru-database-code-one-task`, one at a time

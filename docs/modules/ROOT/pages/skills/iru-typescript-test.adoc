@@ -10,6 +10,8 @@ asked for and reporting a compact pass/fail summary parsed from the runner's own
 read-only reporting skill: it never fixes a failing test or modifies source/test code unless asked to as an
 explicit follow-up.
 
+Model: haiku · Effort: low
+
 == Purpose
 
 `iru-typescript-test` turns a loosely-specified request ("run everything", "just this file", "tests matching

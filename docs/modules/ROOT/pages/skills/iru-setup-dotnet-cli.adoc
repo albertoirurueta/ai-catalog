@@ -6,6 +6,8 @@ NOTE: This documentation was generated with the assistance of AI. Please report 
 
 Generate a complete, buildable, agent-friendly .NET 10 / C# 14 command-line tool: a solution with a framework-free `Core` library that implements the catalog's CLI contract, a thin System.CommandLine 2.0 executable, MSTest 4 tests and DocFX API docs.
 
+Model: sonnet · Effort: low
+
 == Purpose
 
 `iru-setup-dotnet-cli` bootstraps a new .NET command-line tool from an embedded, verified house template. At the repository root it writes `global.json`, `Directory.Build.props`, central package management in `Directory.Packages.props`, `.editorconfig`, `stylecop.json`, a `<ToolName>.slnx` solution, `tests/coverlet.runsettings` and a DocFX `docfx.json`.

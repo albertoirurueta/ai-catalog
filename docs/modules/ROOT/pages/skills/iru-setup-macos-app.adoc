@@ -8,6 +8,8 @@ Generate a complete, buildable native macOS desktop app: an XcodeGen manifest, a
 holding the testable logic, the `App/` UI layer in SwiftUI or AppKit, unit and UI tests, quality configs and
 packaging helpers, written from templates in the skill's `reference/` files.
 
+Model: sonnet · Effort: low
+
 == Purpose
 
 `iru-setup-macos-app` is the scaffold step of the macOS chain run by `iru-setup-macos-repository`, and it also works

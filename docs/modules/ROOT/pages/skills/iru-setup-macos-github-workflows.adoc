@@ -8,6 +8,8 @@ Scaffold or update the CI/CD pipeline for a macOS desktop app built by `iru-setu
 what can run on Linux runs on `ubuntu-latest`, and only what needs Xcode uses the macOS runner, because macOS minutes
 cost about 10x Linux minutes on a private repository.
 
+Model: sonnet · Effort: low
+
 == Purpose
 
 `iru-setup-macos-github-workflows` is the CI/CD step of the macOS chain run by `iru-setup-macos-repository`, and it also

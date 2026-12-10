@@ -6,6 +6,8 @@ NOTE: This documentation was generated with the assistance of AI. Please report 
 
 Run Clippy, rustfmt and, when a `deny.toml` exists, cargo-deny on a Rust crate or Cargo workspace and report every issue grouped by tool and by rule id. It is a read-only reporting skill: it never fixes issues, applies formatting, initializes a cargo-deny config, or edits lint configuration unless asked to as a follow-up.
 
+Model: haiku · Effort: low
+
 == Purpose
 
 `iru-rust-code-quality` reads the project's lint policy (`[lints]` or `[workspace.lints]`, `clippy.toml`, `rustfmt.toml`, `deny.toml`) and its CI invocation, then mirrors that invocation. Clippy is counted without `-D warnings`, so one failing crate does not hide the lints of the crates that depend on it, and the report says how many issues would fail a CI that denies warnings. Each tool is verified as installed before a "zero issues" result is trusted; a missing tool is reported as skipped. One embedded stdlib Python parser turns every report into per-tool totals and per-rule-id counts, deduplicating the copies Cargo prints once per target. When a calling skill supplies a baseline, only new issues are reported.

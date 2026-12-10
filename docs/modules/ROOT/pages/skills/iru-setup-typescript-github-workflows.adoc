@@ -8,6 +8,8 @@ Scaffold or update the `build.yml`, `release.yml`, `sync.yml` (every flavor but 
 `security.yml` GitHub Actions workflows plus `.github/dependabot.yml` that make up an npm/TypeScript
 repository's CI/CD release pipeline, for whichever of seven flavors the repository actually is.
 
+Model: sonnet · Effort: low
+
 == Purpose
 
 `iru-setup-typescript-github-workflows` wires up the house pipeline for an npm/TypeScript repository of one of

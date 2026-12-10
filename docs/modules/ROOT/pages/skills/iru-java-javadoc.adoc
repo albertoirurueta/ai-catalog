@@ -10,6 +10,8 @@ the result is well-formed. Unlike the other skills in this group, `iru-java-java
 Javadoc comments and, where needed, creates `package-info.java` — but it never changes behavior, signatures, or
 non-Javadoc code, and test classes are exempt from the documentation requirement.
 
+Model: sonnet · Effort: low
+
 == Purpose
 
 `iru-java-javadoc` closes documentation gaps without assuming a fixed house style: it first discovers this project's

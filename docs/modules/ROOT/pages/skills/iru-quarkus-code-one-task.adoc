@@ -8,6 +8,8 @@ Carry out a single task's implementation, tests and checkbox update in a Quarkus
 narrowest execution unit for a Quarkus service in the `iru-code` pipeline; the calling
 `iru-quarkus-code-one-task-group` validates the whole bucket afterwards.
 
+Model: sonnet · Effort: medium
+
 == Purpose
 
 Three things distinguish this skill from the plain Java and Kotlin coding skills. Quarkus decides at build time, so

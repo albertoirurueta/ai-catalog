@@ -10,6 +10,8 @@ learned fresh via the `iru-explore` skill, plus the originating ticket's intent 
 or a Jira ticket). It works the same way regardless of which platform hosts the repository, using that platform's
 own tooling instead of assuming GitHub/`gh`.
 
+Model: opus · Effort: high
+
 == Purpose
 
 `iru-pr-review` fetches a pull request's metadata, diff, and existing comments by id (via the tool matching the

@@ -11,6 +11,8 @@ https://github.com/albertoirurueta/irurueta-android-glutils[irurueta-android-glu
 `.gitignore` silently: it announces whether it is creating files from scratch or updating existing ones, and for each
 pre-existing file it warns, shows a diff and asks the user to Update, Keep as is, or Replace.
 
+Model: haiku · Effort: low
+
 == Purpose
 
 The skill produces a house-standard Android `.gitignore`: an unconditional root base (Gradle build output,

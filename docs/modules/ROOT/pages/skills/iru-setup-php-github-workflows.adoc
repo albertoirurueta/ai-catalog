@@ -8,6 +8,8 @@ Scaffolds or updates the CI/CD and security pipeline for a PHP repository of one
 application, a WordPress plugin, a WordPress block theme, or a PrestaShop module — driving everything through the
 composer scripts that the matching `iru-setup-php-*` scaffold defines.
 
+Model: sonnet · Effort: low
+
 == Purpose
 
 `iru-setup-php-github-workflows` writes the GitHub Actions files a PHP repository needs, matched to its flavor and to
