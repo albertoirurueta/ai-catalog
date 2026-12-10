@@ -2,6 +2,7 @@
 name: iru-dotnet-code-one-task-group
 description: "Invoked as /iru-dotnet-code-one-task-group <bucket text> (the group's tasks, Parallelizable verdict, code-state context) via Skill. Implements one .NET/C# (not Windows desktop) task bucket: one quality baseline, iru-dotnet-code-one-task per task (parallel when allowed), then validates the bucket once (license, XML docs, tests, 80% coverage, quality, CLI AOT and UI stages) and finalizes checkboxes."
 model: sonnet
+effort: medium
 allowed-tools: Read Edit Write Bash(dotnet *) Bash(docker *) Bash(git status *) Bash(git diff *) Bash(git log *) Bash(find *) Bash(grep *) Bash(ls *) Bash(uname *) Skill Agent
 ---
 
@@ -12,7 +13,7 @@ bucket up front, implement each task (in parallel where safe), then validate eve
 single consolidated pass instead of once per task — this is what cuts the token cost and wall-clock time this
 catalog's per-task validation used to spend redundantly. It is the .NET/C# counterpart to
 `iru-java-code-one-task-group` — same shape, but built on `iru-dotnet-code-quality`, `iru-dotnet-test`, `iru-dotnet-coverage`, and
-`iru-dotnet-docfx`. It uses a medium model on purpose: the plan already carries the hard reasoning; this skill drives
+`iru-dotnet-docfx`. It uses a medium model and `effort: medium` on purpose: the plan already carries the hard reasoning; this skill drives
 execution of it.
 
 **Windows desktop app repositories are out of scope.** If a `*.csproj` in the solution has `<OutputType>WinExe</OutputType>`
@@ -102,6 +103,7 @@ writes/updates its tests, nothing more (license headers, doc comments, and all v
   Agent({
     description: "Implement <task N> via dotnet-code-one-task",
     subagent_type: "iru-isolated-skill-executor",
+    model: "sonnet",
     prompt: "Invoke Skill({skill: \"iru-dotnet-code-one-task\", args: \"<the task's full text, including its exact
       implementation_plan.md checkbox line(s) for itself and its sub-tasks, its sub-tasks' own text, and any
       relevant Current code state context>\"}). Report back: the files touched, the tests added/updated, and
@@ -139,12 +141,13 @@ not once per task:
    user chose to skip header generation, respect that choice for the rest of this run. Skip this item if
    `iru-check-license` is unavailable in this repository.
 2. **XML doc comments**, for every type any task in the bucket added or modified, by delegating to `iru-gate-runner`:
-   `Agent({description: "Update XML doc comments for task group", subagent_type: "iru-gate-runner", prompt: "Invoke
+   `Agent({description: "Update XML doc comments for task group", subagent_type: "iru-gate-runner", model: "sonnet", prompt: "Invoke
    Skill({skill: \"iru-dotnet-docfx\", args: \"<TypeName1,TypeName2,...>\"}) scoped to every type this bucket's tasks
    added or modified. Report back only whether doc comments were added/updated and for which members, and
    whether the DocFX build verification passed (or was skipped because `docfx` isn't installed)."})`. If it
    reports the build failed, fix the reported issues and re-invoke until it reports success or a clean skip. Skip
    this item if `iru-dotnet-docfx` is unavailable in this repository.
+   The call pins `model: "sonnet"` because the call's model decides, not the audited skill's own `model`.
 3. **Scoped tests**, for every type affected across the bucket, by delegating to `iru-gate-runner`: `Agent({description:
    "Run tests for task group", subagent_type: "iru-gate-runner", prompt: "Invoke Skill({skill: \"iru-dotnet-test\", args:
    \"<comma/wildcard selector covering every test class affected by this bucket>\"}) (fall back to `dotnet test

@@ -35,11 +35,18 @@ _SPEC.loader.exec_module(audit)
 SHARED = "same shared content\n"
 
 
-def skill_text(name, model="sonnet", description=None, body=""):
+AUTO_EFFORT = "auto"
+
+
+def skill_text(name, model="sonnet", description=None, body="", effort=AUTO_EFFORT):
+    """Build a SKILL.md; ``effort`` defaults to the tier of ``model``, ``None`` omits the line."""
     description = (
         description if description is not None else f"Does {name}. Invoke as `/{name}`."
     )
-    return f"---\nname: {name}\ndescription: {description}\nmodel: {model}\n---\n\n# {name}\n\n{body}"
+    if effort == AUTO_EFFORT:
+        effort = "low" if model == "haiku" else "medium"
+    effort_line = f"effort: {effort}\n" if effort else ""
+    return f"---\nname: {name}\ndescription: {description}\nmodel: {model}\n{effort_line}---\n\n# {name}\n\n{body}"
 
 
 class CatalogTestCase(unittest.TestCase):
@@ -457,6 +464,147 @@ class CheckTests(CatalogTestCase):
         self.assertIn(("error", "inline-cross-model-call", "iru-a"), escalated)
 
 
+class EffortTests(CatalogTestCase):
+    BUDGETS: ClassVar[dict] = {
+        "require_effort": True,
+        "allowed_efforts": ["low", "medium", "high"],
+        "high_effort_skills": ["iru-deep"],
+        "high_effort_agents": ["iru-deep-agent"],
+    }
+
+    def rules(self, budgets=None):
+        budgets = budgets or self.BUDGETS
+        data = audit.analyse(self.root, budgets)
+        return {(v["level"], v["rule"], v["subject"]) for v in audit.run_checks(data, budgets)}
+
+    def test_entry_carries_effort(self):
+        self.skill("iru-a", effort="medium")
+        self.skill("iru-b", effort=None)
+        self.agent("ag", "---\nname: ag\ndescription: d\nmodel: haiku\neffort: low\n---\nbody")
+        data = audit.analyse(self.root)
+        self.assertEqual(data["skills"]["iru-a"]["effort"], "medium")
+        self.assertIsNone(data["skills"]["iru-b"]["effort"])
+        self.assertEqual(data["agents"]["ag"]["effort"], "low")
+        view = audit.public_view(data)
+        self.assertEqual(view["skills"]["iru-a"]["effort"], "medium")
+        report = audit.markdown_report(data)
+        self.assertIn("Effort", report)
+
+    def test_missing_effort_is_an_error(self):
+        self.skill("iru-a", effort=None)
+        self.agent("ag", "---\nname: ag\ndescription: d\nmodel: sonnet\n---\nbody")
+        self.agent("inh", "---\nname: inh\ndescription: d\nmodel: inherit\n---\nbody")
+        found = self.rules()
+        self.assertIn(("error", "effort-missing", "iru-a"), found)
+        self.assertIn(("error", "effort-missing", "agent:ag"), found)
+        self.assertNotIn(("error", "effort-missing", "agent:inh"), found)
+        self.assertNotIn(
+            ("error", "effort-missing", "iru-a"), self.rules({"require_effort": False})
+        )
+        # The check is on by default: a budgets file without the key still requires effort.
+        data = audit.analyse(self.root, {})
+        self.assertIn(
+            ("error", "effort-missing", "iru-a"),
+            {(v["level"], v["rule"], v["subject"]) for v in audit.run_checks(data, {})},
+        )
+
+    def test_disallowed_effort_is_rejected(self):
+        self.skill("iru-max", effort="max")
+        self.skill("iru-xhigh", effort="xhigh")
+        found = self.rules()
+        self.assertIn(("error", "effort-not-allowed", "iru-max"), found)
+        self.assertIn(("error", "effort-not-allowed", "iru-xhigh"), found)
+
+    def test_haiku_requires_low(self):
+        self.skill("iru-h", model="haiku", effort="medium")
+        self.skill("iru-ok", model="haiku", effort="low")
+        found = self.rules()
+        self.assertIn(("error", "effort-tier", "iru-h"), found)
+        self.assertNotIn(("error", "effort-tier", "iru-ok"), found)
+
+    def test_high_only_in_allow_list(self):
+        self.skill("iru-other", effort="high")
+        self.skill("iru-deep", effort="high")
+        self.agent("a-high", "---\nname: a\ndescription: d\nmodel: opus\neffort: high\n---\nbody")
+        self.agent(
+            "iru-deep-agent",
+            "---\nname: a\ndescription: d\nmodel: opus\neffort: high\n---\nbody",
+        )
+        found = self.rules()
+        self.assertIn(("error", "effort-tier", "iru-other"), found)
+        self.assertNotIn(("error", "effort-tier", "iru-deep"), found)
+        self.assertIn(("error", "effort-tier", "agent:a-high"), found)
+        self.assertNotIn(("error", "effort-tier", "agent:iru-deep-agent"), found)
+
+    def test_inherit_agent_must_not_set_effort(self):
+        self.agent(
+            "inh", "---\nname: inh\ndescription: d\nmodel: inherit\neffort: low\n---\nbody"
+        )
+        self.assertIn(("error", "effort-tier", "agent:inh"), self.rules())
+
+    def test_inline_cross_effort_call_is_reported(self):
+        self.skill(
+            "iru-a",
+            effort="medium",
+            body='Run `Skill({skill: "iru-b"})` and `Skill({skill: "iru-c"})`.\n',
+        )
+        self.skill("iru-b", effort="low")
+        self.skill("iru-c", effort="medium")
+        self.skill(
+            "iru-d",
+            effort="medium",
+            body='Agent({description: "x", prompt: "Invoke Skill({skill: \\"iru-b\\"})"})\n',
+        )
+        data = audit.analyse(self.root, {})
+        self.assertEqual(
+            [(c["caller"], c["callee"]) for c in data["inline_cross_effort_calls"]],
+            [("iru-a", "iru-b")],
+        )
+        violations = audit.run_checks(data, {})
+        self.assertEqual(
+            [(v["level"], v["rule"]) for v in violations if v["rule"].startswith("inline-cross-effort")],
+            [("warning", "inline-cross-effort-call")],
+        )
+        escalated = audit.run_checks(data, {"inline_cross_effort_level": "error"})
+        self.assertIn(
+            ("error", "inline-cross-effort-call"),
+            {(v["level"], v["rule"]) for v in escalated},
+        )
+        self.assertIn("rest of the turn", audit.markdown_report(data))
+
+    def test_accepted_cross_effort_call_is_recorded_not_flagged(self):
+        self.skill(
+            "iru-a",
+            effort="medium",
+            body='Run `Skill({skill: "iru-b"})` and `Skill({skill: "iru-c"})`.\n',
+        )
+        self.skill("iru-b", effort="low")
+        self.skill("iru-c", model="opus", effort="high")
+        budgets = {
+            "high_effort_skills": ["iru-c"],
+            "inline_cross_model_level": "warning",
+            "accepted_cross_effort_calls": [
+                {"caller": "iru-a", "callee": "iru-b", "reason": "last step"}
+            ],
+        }
+        data = audit.analyse(self.root, budgets)
+        reasons = {
+            c["callee"]: c["accepted_reason"] for c in data["inline_cross_effort_calls"]
+        }
+        self.assertEqual(reasons, {"iru-b": "last step", "iru-c": None})
+        flagged = [
+            v
+            for v in audit.run_checks(data, budgets)
+            if v["rule"] == "inline-cross-effort-call"
+        ]
+        self.assertEqual(len(flagged), 1)
+        self.assertIn("iru-c", flagged[0]["message"])
+        view = audit.public_view(data)
+        self.assertEqual(view["totals"]["inline_cross_effort_calls_accepted"], 1)
+        report = audit.markdown_report(data)
+        self.assertIn("accepted: last step", report)
+
+
 class AssetPathTests(CatalogTestCase):
     def violations(self, budgets=None):
         data = audit.analyse(self.root, budgets or {})
@@ -568,7 +716,8 @@ class AcceptedCrossModelTests(CatalogTestCase):
         )
         violations = audit.run_checks(data, {})
         self.assertEqual(
-            [v["rule"] for v in violations], ["inline-cross-model-call"] * 2
+            [v["rule"] for v in violations if v["rule"] == "inline-cross-model-call"],
+            ["inline-cross-model-call"] * 2,
         )
 
     def test_delegated_calls_are_not_cross_model(self):
@@ -594,7 +743,11 @@ class AcceptedCrossModelTests(CatalogTestCase):
             c["callee"]: c["accepted_reason"] for c in data["inline_cross_model_calls"]
         }
         self.assertEqual(reasons, {"iru-b": "opus on purpose", "iru-c": None})
-        violations = audit.run_checks(data, budgets)
+        violations = [
+            v
+            for v in audit.run_checks(data, budgets)
+            if v["rule"] == "inline-cross-model-call"
+        ]
         self.assertEqual(len(violations), 1)
         self.assertIn("iru-c", violations[0]["message"])
         view = audit.public_view(data)

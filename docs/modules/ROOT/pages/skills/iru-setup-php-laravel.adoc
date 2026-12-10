@@ -6,6 +6,8 @@ NOTE: This documentation was generated with the assistance of AI. Please report 
 
 Scaffolds a Laravel application with `composer create-project laravel/laravel` (or brings an existing app up to date), then layers this catalog's standard PHP toolchain on top so the CI workflows and the `iru-php-*` gate skills work against it without further wiring.
 
+Model: sonnet · Effort: low
+
 == Purpose
 
 `iru-setup-php-laravel` resolves the latest stable skeleton live from Packagist, scaffolds into a scratch directory and moves the result into the repository without overwriting anything that already exists. It then post-processes the app:

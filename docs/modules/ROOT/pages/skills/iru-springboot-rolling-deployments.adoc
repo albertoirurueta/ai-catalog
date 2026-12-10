@@ -8,6 +8,8 @@ Switches blue/green rolling deployments on or off, or changes their strategy, in
 xref:skills/iru-setup-java-springboot.adoc[]. It owns one manifest block and delegates every generated file to the
 sub-skills that already own them.
 
+Model: sonnet · Effort: medium
+
 == Purpose
 
 `iru-springboot-rolling-deployments` turns every deployment of an existing Spring Boot service into a staged rollout,

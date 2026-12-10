@@ -2,6 +2,7 @@
 name: iru-nestjs-code-one-task-group
 description: "Invoked as /iru-nestjs-code-one-task-group <bucket text> (group tasks, Parallelizable verdict, code state) via Skill. Implements one NestJS task bucket: one baseline, iru-nestjs-code-one-task per task (parallel when allowed), then validates once (license, TSDoc, unit tests, 80% coverage, lint/tsc, nest build, locked e2e stage); finalizes checkboxes."
 model: sonnet
+effort: medium
 allowed-tools: Read Edit Write Bash(npm *) Bash(npx *) Bash(pnpm *) Bash(yarn *) Bash(node *) Bash(docker *) Bash(git status *) Bash(git diff *) Bash(git log *) Bash(git rev-parse *) Bash(find *) Bash(grep *) Bash(ls *) Bash(cat *) Bash(date *) Bash(mkdir .integration-test.lock*) Bash(rmdir .integration-test.lock*) Bash(rm -f .integration-test.lock/owner) Skill Agent
 ---
 
@@ -30,7 +31,7 @@ Three differences from the plain TypeScript group skill shape the validation ord
    compiles spec files. `tsc --noEmit` (inside `iru-typescript-code-quality`) is the only check that sees a type
    error in a spec, so it is never skipped.
 
-It uses a medium model on purpose: the plan carries the hard reasoning; this skill drives execution of it.
+It uses a medium model and `effort: medium` on purpose: the plan carries the hard reasoning; this skill drives execution of it.
 
 Agent dispatch: call the catalog agents as `subagent_type: "<agent-name>"` (for example `"iru-gate-runner"`) when installed under `.claude/agents/`, or as `"iru-core:<agent-name>"` when installed as a plugin — use whichever name appears in your available agent types. Every `subagent_type` below is written in the first form.
 
@@ -109,6 +110,7 @@ the whole bucket. It is acquired in Step 3.9a, immediately before the run that n
   Agent({
     description: "Implement <task N> via iru-nestjs-code-one-task",
     subagent_type: "iru-isolated-skill-executor",
+    model: "sonnet",
     prompt: "Invoke Skill({skill: \"iru-nestjs-code-one-task\", args: \"<the task's full text, including its exact
       implementation_plan.md checkbox line(s) for itself and its sub-tasks, its sub-tasks' own text, and any
       relevant Current code state context>\"}). Report back: the detected flavor, the files touched (including
@@ -152,12 +154,13 @@ cheapest first; **3.1–3.8 gate the bucket, 3.9 runs only once they pass**:
    `iru-check-license` isn't installed.
 
 2. **TSDoc**, via `iru-gate-runner`: `Agent({description: "Update TSDoc for task group", subagent_type:
-   "iru-gate-runner", prompt: "Invoke Skill({skill: \"iru-typescript-tsdoc\", args: \"<source files only — no
+   "iru-gate-runner", model: "sonnet", prompt: "Invoke Skill({skill: \"iru-typescript-tsdoc\", args: \"<source files only — no
    *.spec.ts / *.e2e-spec.ts>\"}) in this NestJS project. Report back only which exported symbols (controllers, route
    handlers, services, DTOs and their fields, modules, guards, pipes, interceptors, filters) were documented or
    completed, and whether the doc-build verification (Compodoc or TypeDoc, whichever the project configured) passed
    or the run was audit-only because neither is configured."})`. Fix and re-invoke until any configured doc build
    passes. Skip if `iru-typescript-tsdoc` isn't installed.
+   The call pins `model: "sonnet"` because the call's model decides, not the audited skill's own `model`.
 
 3. **Architecture boundaries** — only if Step 1 found a configured check: run it via `iru-gate-runner` (the
    project's own script, e.g. `npm run lint:arch`, or `npx depcruise <src dirs> --config <config>`), reporting back

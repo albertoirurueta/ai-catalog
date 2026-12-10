@@ -8,6 +8,8 @@ Implement one bucket of Quarkus tasks from a plan's task group end to end: captu
 baseline, classify every test class into a container-free unit stage or a container stage, run
 `iru-quarkus-code-one-task` once per task, then validate the whole bucket once, cheapest checks first.
 
+Model: sonnet · Effort: medium
+
 == Purpose
 
 `iru-quarkus-code-one-task-group` is the Quarkus counterpart to `iru-java-springboot-code-one-task-group`. It works for

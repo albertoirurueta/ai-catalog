@@ -2,6 +2,7 @@
 name: iru-quarkus-code-one-task-group
 description: "Invoked as /iru-quarkus-code-one-task-group <bucket text> (group tasks, Parallelizable verdict, code state) via Skill. Implements one Quarkus (Java or Kotlin) task bucket: one baseline, iru-quarkus-code-one-task per task (parallel when allowed), then validates once (license, docs, unit-stage tests, 80% coverage, analysis, locked container stage); finalizes checkboxes."
 model: sonnet
+effort: medium
 allowed-tools: Read Edit Write Bash(mvn *) Bash(./mvnw *) Bash(./gradlew *) Bash(gradle *) Bash(QUARKUS_DEVSERVICES_ENABLED=false *) Bash(docker *) Bash(git status *) Bash(git diff *) Bash(git log *) Bash(find *) Bash(grep *) Bash(ls *) Bash(cat *) Bash(date *) Bash(mkdir .integration-test.lock*) Bash(rmdir .integration-test.lock*) Bash(rm -f .integration-test.lock/owner) Skill Agent
 ---
 
@@ -37,7 +38,7 @@ Four Quarkus facts shape the whole validation order:
    That turns any classification mistake into a fast, explicit configuration failure instead of a container
    silently started outside the lock.
 
-It uses a medium model on purpose: the plan carries the hard reasoning; this skill drives execution of it.
+It uses a medium model and `effort: medium` on purpose: the plan carries the hard reasoning; this skill drives execution of it.
 
 Agent dispatch: call the catalog agents as `subagent_type: "<agent-name>"` (for example `"iru-gate-runner"`) when installed under `.claude/agents/`, or as `"iru-core:<agent-name>"` when installed as a plugin — use whichever name appears in your available agent types. Every `subagent_type` below is written in the first form.
 
@@ -171,6 +172,7 @@ Services disabled, and checks off its own checkbox.
   Agent({
     description: "Implement <task N> via iru-quarkus-code-one-task",
     subagent_type: "iru-isolated-skill-executor",
+    model: "sonnet",
     prompt: "Invoke Skill({skill: \"iru-quarkus-code-one-task\", args: \"<the task's full text, including its exact
       implementation_plan.md checkbox line(s) for itself and its sub-tasks, its sub-tasks' own text, and any
       relevant Current code state context>\"}). Report back: language, architecture, the modules and files
@@ -223,7 +225,7 @@ prefixed to a Gradle command.
    the user chose to skip or generate one."})`. Respect a skip choice for the rest of the run. Skip if not
    installed.
 
-2. **Doc comments**, per language, via `iru-gate-runner` (both agents in one response when both apply):
+2. **Doc comments**, per language, via `iru-gate-runner` (both agents in one response when both apply), each dispatched with `model: "sonnet"` because the call's model decides, not the audited skill's own `model`:
    - Java: `Invoke Skill({skill: \"iru-java-javadoc\", args: \"<JavaClass1,...>\"})` — scoped with
      `-pl <module list> -am` on Maven; report whether Javadoc was added/updated, for which members, and whether
      the Javadoc build passed.

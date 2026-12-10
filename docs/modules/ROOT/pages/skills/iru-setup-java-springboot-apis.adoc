@@ -8,6 +8,8 @@ Sets up the contract-first API layer of a Spring Boot service, in Java (Maven) o
 DSL): a single `apis/` directory at the repository root holding every contract the service exposes or consumes, and
 the code-generation plugin executions (Maven) or tasks (Gradle) wired into whichever module consumes each contract.
 
+Model: sonnet · Effort: low
+
 == Purpose
 
 `iru-setup-java-springboot-apis` enforces two invariants:

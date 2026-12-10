@@ -8,6 +8,8 @@ Implement every task in one database-tagged plan-group bucket by calling `iru-da
 task, one at a time, then bring `implementation_plan.md` up to date and notify the user of the bucket's
 outcome.
 
+Model: sonnet · Effort: medium
+
 == Purpose
 
 `iru-database-code-one-task-group` is the database counterpart to `iru-java-code-one-task-group`/

@@ -9,6 +9,8 @@ holding all testable logic, a WPF, WinUI 3 or Windows Forms app project composed
 Core test project at 100% line coverage, optional FlaUI UI tests, DocFX API docs and optional MSIX packaging, written
 from templates in the skill's `reference/` files.
 
+Model: sonnet · Effort: low
+
 == Purpose
 
 `iru-setup-windows-app` is the scaffold step of the Windows chain run by `iru-setup-windows-repository`, and it also

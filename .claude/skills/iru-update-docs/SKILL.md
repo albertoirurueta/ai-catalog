@@ -2,6 +2,7 @@
 name: iru-update-docs
 description: "/iru-update-docs [<git-ref-or-range>] [target: markdown|antora|mcp] [pages: <paths>] [content: <kinds>] - updates the repository's Antora AsciiDoc or Markdown docs to reflect code changes: uncommitted changes plus unmerged branch commits, or the given ref/range (commit, main..HEAD, tag). Produces data model, UML, sequence, workflow, architecture, API, configuration, equation and figure content on request. Uses Mermaid and MathJax only where the pipeline supports them. For repositories with a UI it maintains the User interface section illustrated with UI-test screenshots (reference/ui-docs.md). Proposes matching updates to a connected documentation MCP (Confluence, Notion) for approval before sending; skips if read-only. Use whenever source changes should be reflected in the docs site."
 model: sonnet
+effort: medium
 ---
 
 # Update Docs

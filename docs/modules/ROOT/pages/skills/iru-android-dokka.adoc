@@ -11,6 +11,8 @@ read-only audit, `iru-android-dokka` does modify files: it writes KDoc comments 
 `module.md`/`package.md` includes into `dokkaSourceSets` — but it never changes behavior, signatures, or
 non-KDoc code, and test classes are exempt from the documentation requirement.
 
+Model: sonnet · Effort: low
+
 == Purpose
 
 `iru-android-dokka` closes KDoc gaps without assuming a fixed house style: it first discovers the project's own

@@ -7,6 +7,8 @@ NOTE: This documentation was generated with the assistance of AI. Please report 
 Set a Python project's version to an exact, caller-supplied value across every file that must agree with it,
 following the catalog's PEP 440 `X.Y.Z.dev0` development-version convention.
 
+Model: haiku · Effort: low
+
 == Purpose
 
 `iru-python-bump-version` never computes a version; it validates the given string as PEP 440 (warning on

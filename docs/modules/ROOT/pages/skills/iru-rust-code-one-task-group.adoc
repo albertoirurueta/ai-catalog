@@ -9,6 +9,8 @@ baseline, run `iru-rust-code-one-task` once per task (in parallel when the group
 bucket once — license headers, rustdoc, scoped tests, 80% line coverage, the full suite, and a clippy/rustfmt/cargo-deny
 regression check — with any container-backed tests serialized behind a repository-wide lock.
 
+Model: sonnet · Effort: medium
+
 == Purpose
 
 `iru-rust-code-one-task-group` is the Cargo package/workspace counterpart to the other `<key>-code-one-task-group`

@@ -1,7 +1,8 @@
 ---
 name: iru-issue
 description: "Invoke as `/iru-issue <ticket-id>` (GitHub issue ID or Jira key; a ticket ID is required, it stops without one). End-to-end kickoff for a ticket: classifies feature or hotfix, confirms the base branch, creates the branch, runs `iru-explore` and `iru-plan`, optionally hands off to `iru-code`, then opens the PR with `iru-pr-description` and `iru-pr-review`. Use to take a ticket from branch to reviewed PR in one pass."
-model: sonnet
+model: opus
+effort: medium
 ---
 
 # Issue
@@ -9,7 +10,9 @@ model: sonnet
 Take a tracked ticket — a GitHub issue or a Jira ticket — from "just filed" to "pull request open for review, with
 review comments already left" in one pass. This skill orchestrates `iru-explore`, `iru-plan`, `iru-code`, `iru-pr-description`, and
 `iru-pr-review` — it does not duplicate their logic, it sequences them around branch creation, ticket triage, and PR
-creation.
+creation. It orchestrates with `opus` (and `effort: medium`) on purpose: its inline `iru-explore`, `iru-plan` and
+`iru-pr-review` calls keep the caller's model, so running this skill on `opus` is what makes them run on `opus`, while all
+the coding stays delegated to `sonnet` agents (the `iru-code` dispatch in Step 6 pins `model: "sonnet"`).
 
 Agent dispatch: call the catalog agents as `subagent_type: "<agent-name>"` (for example `"iru-gate-runner"`) when installed under `.claude/agents/`, or as `"iru-core:<agent-name>"` when installed as a plugin — use whichever name appears in your available agent types. Every `subagent_type` below is written in the first form.
 
@@ -201,6 +204,8 @@ assuming GitHub.
 skips re-running `iru-explore` if so — since Step 5.1 just did that exploration, `iru-plan` should detect and reuse it
 rather than duplicating the work. That's expected; don't intervene.
 
+`iru-plan`'s `effort: high` lasts for the rest of the turn, so later steps must not rely on a lower level.
+
 If either skill reports it cannot proceed, stop here and surface that to the user rather than pushing ahead to
 Step 6 with an incomplete plan. A question the user declined to answer is not such a case: `iru-plan` persists it
 in the plan as a `[NEEDS CLARIFICATION: <question> — options: <a> | <b>; recommended: <a>]` marker (also listed
@@ -262,6 +267,7 @@ Handle the choice as follows:
   Agent({
     description: "Implement ticket <ticket-id> via the code skill",
     subagent_type: "iru-isolated-skill-executor",
+    model: "sonnet",
     prompt: "Invoke Skill({skill: \"iru-code\"}) to execute implementation_plan.md at the repository root end to end.
       Report back: which tasks completed, the files touched, the coverage and code-quality outcome, whether the
       plan was archived, and — critically — whether `iru-code`'s Step 7 security gate (backed by `iru-check-security`)

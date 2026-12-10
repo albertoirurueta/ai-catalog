@@ -2,6 +2,7 @@
 name: iru-setup-android-github-workflows
 description: "Invoked as /iru-setup-android-github-workflows with optional key: value args (flavor: library|app is required), usually by iru-setup-android-repository. Creates or updates the GitHub Actions build, test, lint, coverage, docs, release and security workflows plus Dependabot for an Android/Gradle repository, asking Update/Keep/Replace for existing files."
 model: sonnet
+effort: low
 ---
 
 # Setup Android GitHub Workflows

@@ -11,6 +11,8 @@ on missing documentation by default, this skill audits completeness via `swift p
 trusting the build's silence. It only adds/completes documentation comments and catalog landing pages — it never
 changes behavior, signatures, or non-comment code, and test declarations are exempt from the requirement.
 
+Model: sonnet · Effort: low
+
 == Purpose
 
 `iru-swift-docc` closes Swift documentation gaps without assuming a fixed house style: it discovers the project's

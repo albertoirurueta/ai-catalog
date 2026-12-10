@@ -7,6 +7,8 @@ NOTE: This documentation was generated with the assistance of AI. Please report 
 Create the `knowledge/` directory at the repository root, with the five subdirectories the rest of the
 knowledge-base skills depend on, each seeded with a `.gitkeep` so git tracks it while it's still empty.
 
+Model: haiku · Effort: low
+
 == Purpose
 
 `iru-knowledge-setup` bootstraps the folder structure `iru-knowledge-process-inbox` and `iru-knowledge-complete` rely

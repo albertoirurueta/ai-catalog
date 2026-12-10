@@ -6,6 +6,8 @@ NOTE: This documentation was generated with the assistance of AI. Please report 
 
 Carry out one task from a PHP `implementation_plan.md` — the implementation, its tests, and the checkbox update — against the real codebase, and nothing else. It is the narrowest execution unit for PHP projects in the `iru-code` pipeline and runs on a medium model, since the plan already carries the hard reasoning and the code agreements live in the skill's `reference/` directory.
 
+Model: sonnet · Effort: medium
+
 == Purpose
 
 PHP projects vary more by flavor than by language: a WordPress hook callback, a Laravel controller and a PrestaShop hook method look nothing alike. `iru-php-code-one-task` first detects the flavor (Laravel, WordPress plugin, WordPress theme, PrestaShop module, or plain library), the PHP floor, the style tooling (Pint, PHP-CS-Fixer, PHPCS with WordPressCS) and the test runner with its fast-versus-integration suites. It then reads `reference/README.md` and only the reference files the task needs: `code-style.md` always, `testing.md` when writing tests, `security.md` for request input, output, SQL, files or auth, and exactly one flavor file (`laravel.md`, `wordpress.md`, `prestashop.md`; none for a library), plus `ui-contract.md` and `ui-implementation.md` when the task adds or changes UI. It re-checks the current code, implements exactly what the task says, writes tests, runs only the fast test files it touched, and checks off its own checkbox with a "group validation pending" note.

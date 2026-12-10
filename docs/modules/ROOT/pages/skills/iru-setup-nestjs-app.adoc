@@ -6,6 +6,8 @@ NOTE: This documentation was generated with the assistance of AI. Please report 
 
 Scaffolds a NestJS 12 service with the Nest CLI, or brings an existing NestJS app up to date, and layers this catalog's toolchain and a small, tested application skeleton on top.
 
+Model: sonnet · Effort: low
+
 == Purpose
 
 `iru-setup-nestjs-app` generates the app in a temporary directory (the Nest schematics refuse to write next to existing files) and copies it into the repository without overwriting anything. It uses `nest new` for ESM with Vitest (the default) or the application schematic with `--type=cjs` for CommonJS with Jest. It then post-processes it:

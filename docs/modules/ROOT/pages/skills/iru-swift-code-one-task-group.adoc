@@ -9,6 +9,8 @@ baseline, run `iru-swift-code-one-task` once per task (in parallel when the grou
 entire bucket once — license headers, DocC, a scoped test run, 80% line coverage, a full-suite run, and a
 code-quality regression check, with `xcodebuild test` runs serialized behind a repository-wide simulator lock.
 
+Model: sonnet · Effort: medium
+
 == Purpose
 
 `iru-swift-code-one-task-group` is the Swift Package Manager / Apple-app counterpart to

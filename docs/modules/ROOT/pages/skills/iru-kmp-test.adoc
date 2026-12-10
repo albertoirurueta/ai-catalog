@@ -10,6 +10,8 @@ and the SwiftUI host app's XCTest bundle -- scoped to whatever the caller asked 
 per-target summary parsed from JUnit XML (Gradle) and `.xcresult` (Xcode). This is a report-only skill: it never
 fixes failing tests or modifies source/test code.
 
+Model: haiku · Effort: low
+
 == Purpose
 
 `iru-kmp-test` discovers the KMP modules, Android app modules and `iosApp/` host project at runtime, lists the real

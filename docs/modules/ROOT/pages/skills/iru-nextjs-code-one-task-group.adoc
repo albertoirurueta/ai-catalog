@@ -8,6 +8,8 @@ Implement one bucket of Next.js tasks from a plan's task group end to end: one q
 implemented via `iru-nextjs-code-one-task` (in parallel where safe), then a single consolidated validation that
 includes a production build and the end-to-end suite.
 
+Model: sonnet · Effort: medium
+
 == Purpose
 
 `iru-nextjs-code-one-task-group` is the Next.js counterpart to `iru-typescript-code-one-task-group` and reuses the

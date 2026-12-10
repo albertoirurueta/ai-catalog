@@ -12,6 +12,8 @@ catalog's UI contract (see xref:guides/building-user-interfaces.adoc[Building us
 tests and parses the generated JUnit XML into a compact summary, it does not fix failures or modify source/test
 code unless asked to as an explicit follow-up.
 
+Model: haiku · Effort: low
+
 == Purpose
 
 `iru-android-test` turns a loosely-specified request ("run FooTest", "just the lib tests", "everything") into the

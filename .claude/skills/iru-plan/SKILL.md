@@ -2,13 +2,14 @@
 name: iru-plan
 description: "/iru-plan <ticket-id> (GitHub issue id or Jira key, auto-detected) or /iru-plan plus a description of the work. Writes implementation_plan.md at the repository root: runs iru-explore first (unless already done this conversation), records the Source ticket and a Base branch line when known, and groups tasks into dependency-aware groups marked parallelizable or not, each task tagged with the language/framework key of an installed iru-<key>-code-one-task skill. Adds an acceptance-criteria coverage table and persists unanswerable questions as [NEEDS CLARIFICATION] markers that iru-code gates on. If a plan already exists, asks whether to resume, regenerate, or update preserving completed tasks. Use when the user wants a reviewable step-by-step plan before code changes begin."
 model: opus
+effort: high
 ---
 
 # Plan
 
 Produce a concrete, step-by-step implementation plan for a task — grounded in the real state of the codebase —
 and write it to `implementation_plan.md` at the repository root. This skill does not modify source code; its
-only output artifact is the plan file itself. It uses a complex model on purpose: every downstream skill in the
+only output artifact is the plan file itself. It uses a complex model (`opus`) and `effort: high` on purpose: every downstream skill in the
 `iru-code` pipeline assumes the hard reasoning already happened here, so planning mistakes are the most expensive ones
 to make in the whole pipeline.
 

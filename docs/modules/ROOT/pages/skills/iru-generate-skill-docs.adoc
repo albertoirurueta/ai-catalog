@@ -9,6 +9,8 @@ documentation site — the reference table and dependency graph on xref:index.ad
 workflow walkthroughs, and one detail page per skill/agent. This is the skill that generated the page you
 are reading.
 
+Model: sonnet · Effort: low
+
 == Purpose
 
 Hand-maintaining a page per skill invites drift the moment a `SKILL.md` changes and its documentation

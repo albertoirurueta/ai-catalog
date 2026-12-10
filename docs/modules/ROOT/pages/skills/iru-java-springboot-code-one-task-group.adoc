@@ -7,6 +7,8 @@ NOTE: This documentation was generated with the assistance of AI. Please report 
 Implements every Spring Boot task in one plan-group bucket end to end: one quality baseline up front, each task
 implemented (in parallel where safe), then the whole bucket validated once instead of once per task.
 
+Model: sonnet · Effort: medium
+
 == Purpose
 
 `iru-java-springboot-code-one-task-group` is the bucket-level half of the `java-springboot` language/framework

@@ -2,6 +2,7 @@
 name: iru-setup-typescript-github-workflows
 description: "/iru-setup-typescript-github-workflows [args] creates or updates build.yml, release.yml, sync.yml, security.yml and dependabot.yml for an npm/TypeScript repository. Key arg flavor (required): library, react, angular, react-native, ionic, nestjs or nextjs. Also asks or takes ci-tests, pages, sonar, distribution, on-existing. Asks Update/Keep/Replace/Stop on existing files."
 model: sonnet
+effort: low
 ---
 
 # Setup TypeScript GitHub Workflows

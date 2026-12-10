@@ -2,6 +2,7 @@
 name: iru-knowledge-to-jira
 description: "/iru-knowledge-to-jira [<id-filename-or-description>] - converts pending agreements from the knowledge/ base into a Jira ticket. Accepts a pending task id, a pending or agreement filename (plus item number), or a plain description; no argument asks which to convert. Adds meeting transcription and codebase context (iru-explore), files via iru-create-jira-ticket, attaches or links the meeting files, and records the ticket key on the pending file so a re-run does not duplicate. Does not mark the agreement complete (iru-knowledge-complete does). Stops if knowledge/ is missing or no Jira MCP tool is connected (no CLI fallback; use iru-knowledge-to-issue for GitHub). Use to turn meeting action items into Jira tickets."
 model: sonnet
+effort: medium
 ---
 
 # Knowledge to Jira

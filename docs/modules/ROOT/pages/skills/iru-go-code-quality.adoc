@@ -6,6 +6,8 @@ NOTE: This documentation was generated with the assistance of AI. Please report 
 
 Run every static-analysis and style check a Go project actually has wired, golangci-lint v2 (linters and formatters), `go vet` and govulncheck, and report every issue grouped by tool and by rule id. It is a read-only reporting skill: it never fixes issues, applies formatting, adds `//nolint`, tidies modules, or edits tool configuration unless asked to as a follow-up.
 
+Model: haiku · Effort: low
+
 == Purpose
 
 `iru-go-code-quality` works on modules and `go.work` workspaces alike, for command-line tools, libraries and services. It reads the project's real invocation from CI, Makefile or Taskfile and pre-commit configuration, verifies which tools are installed and configured, runs each one with machine-readable output, and parses every report with one embedded stdlib Python parser into per-tool totals and per-rule-id counts. Rule ids look like `revive:exported`, `gosec:G204`, `staticcheck:SA1019`, `govet:printf`, `errcheck` or `govulncheck:GO-2021-0113`.

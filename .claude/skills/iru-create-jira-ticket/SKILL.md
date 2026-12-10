@@ -2,6 +2,7 @@
 name: iru-create-jira-ticket
 description: "Invoke as `/iru-create-jira-ticket` or `/iru-create-jira-ticket <short description>`. Drafts and files a Jira ticket ready for the `/iru-issue`, `/iru-plan`, `/iru-code` flow: explores the codebase, asks purpose, context, epic, files (attached), due date and importance, then files via Jira MCP after confirmation. Needs a Jira MCP tool. Use to turn an idea, bug report or request into an actionable ticket."
 model: sonnet
+effort: medium
 ---
 
 # Create Jira Ticket

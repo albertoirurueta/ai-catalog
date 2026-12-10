@@ -256,6 +256,7 @@ def entry_common(kind, rel_path, text):
         else ("" if description is None else str(description))
     )
     model = data.get("model")
+    effort = data.get("effort")
     return {
         "kind": kind,
         "path": rel_path,
@@ -266,6 +267,7 @@ def entry_common(kind, rel_path, text):
         "frontmatter_error": info["error"],
         "frontmatter_lenient": info["lenient"],
         "model": model if model is None else str(model),
+        "effort": effort if effort is None else str(effort),
         "description_length": len(description),
         "description_invocation_position": first_invocation_position(description),
         "fenced_bytes": fenced_bytes(body),
@@ -395,6 +397,10 @@ def analyse(root, budgets=None):
         (a.get("caller"), a.get("callee")): a.get("reason", "")
         for a in budgets.get("accepted_cross_model_calls", [])
     }
+    accepted_effort_calls = {
+        (a.get("caller"), a.get("callee")): a.get("reason", "")
+        for a in budgets.get("accepted_cross_effort_calls", [])
+    }
     skills, support_files = collect_skills(root)
     agents = collect_agents(root)
 
@@ -436,6 +442,7 @@ def analyse(root, budgets=None):
     missing = []
     external = Counter()
     cross_model = []
+    cross_effort = []
     for caller_name, caller in sorted(skills.items()):
         for call in caller["skill_calls"]:
             if call["dynamic"]:
@@ -465,6 +472,19 @@ def analyse(root, budgets=None):
                         "callee_model": callee["model"],
                         "line": call["line"],
                         "accepted_reason": accepted_calls.get((caller_name, target)),
+                    }
+                )
+            if caller["effort"] != callee["effort"]:
+                cross_effort.append(
+                    {
+                        "caller": caller_name,
+                        "caller_effort": caller["effort"],
+                        "callee": target,
+                        "callee_effort": callee["effort"],
+                        "line": call["line"],
+                        "accepted_reason": accepted_effort_calls.get(
+                            (caller_name, target)
+                        ),
                     }
                 )
     for agent in agents.values():
@@ -528,6 +548,7 @@ def analyse(root, budgets=None):
             missing, key=lambda m: (m["caller"], m["target"], m["line"])
         ),
         "inline_cross_model_calls": cross_model,
+        "inline_cross_effort_calls": cross_effort,
         "missing_asset_paths": missing_assets,
         "unreferenced_templates": unreferenced_templates,
         "support_file_count": len(support_files),
@@ -583,6 +604,12 @@ def public_view(data):
         "inline_cross_model_calls_accepted": sum(
             1
             for c in data["inline_cross_model_calls"]
+            if c.get("accepted_reason") is not None
+        ),
+        "inline_cross_effort_calls": len(data["inline_cross_effort_calls"]),
+        "inline_cross_effort_calls_accepted": sum(
+            1
+            for c in data["inline_cross_effort_calls"]
             if c.get("accepted_reason") is not None
         ),
         "skill_call_sites": sum(len(s["skill_calls"]) for s in skills + agents),
@@ -642,6 +669,52 @@ def run_checks(data, budgets):
         budgets.get("agent_allowed_models", sorted(allowed_models | {"inherit"}))
     )
     cross_level = budgets.get("inline_cross_model_level", "warning")
+    cross_effort_level = budgets.get("inline_cross_effort_level", "warning")
+    require_effort = budgets.get("require_effort", True)
+    allowed_efforts = set(budgets.get("allowed_efforts", ["low", "medium", "high"]))
+    high_skills = set(budgets.get("high_effort_skills", []))
+    high_agents = set(budgets.get("high_effort_agents", []))
+
+    def check_effort(subject, entry, is_agent, high_allowed):
+        effort = entry["effort"]
+        model = entry["model"]
+        if effort is None:
+            if require_effort and not (is_agent and model == "inherit"):
+                add("error", "effort-missing", subject, "no effort in frontmatter")
+            return
+        if effort not in allowed_efforts:
+            add(
+                "error",
+                "effort-not-allowed",
+                subject,
+                "effort {!r} not in {}".format(effort, sorted(allowed_efforts)),
+            )
+            return
+        if is_agent and model == "inherit":
+            add(
+                "error",
+                "effort-tier",
+                subject,
+                "an inherit agent must not set effort (the skill it runs sets its own)",
+            )
+        elif model == "haiku" and effort != "low":
+            add(
+                "error",
+                "effort-tier",
+                subject,
+                "a haiku {} must use effort low, found {!r}".format(
+                    "agent" if is_agent else "skill", effort
+                ),
+            )
+        elif effort == "high" and not high_allowed:
+            add(
+                "error",
+                "effort-tier",
+                subject,
+                "effort high is reserved for the high_effort_{} allow-list".format(
+                    "agents" if is_agent else "skills"
+                ),
+            )
 
     for name, skill in sorted(data["skills"].items()):
         if not skill["frontmatter_parses"]:
@@ -715,6 +788,7 @@ def run_checks(data, budgets):
                 name,
                 "model {!r} not in {}".format(skill["model"], sorted(allowed_models)),
             )
+        check_effort(name, skill, False, name in high_skills)
 
     for name, agent in sorted(data["agents"].items()):
         if not agent["frontmatter_parses"]:
@@ -758,6 +832,7 @@ def run_checks(data, budgets):
                 "agent:" + name,
                 "model {!r} not in {}".format(agent["model"], sorted(agent_models)),
             )
+        check_effort("agent:" + name, agent, True, name in high_agents)
 
     for name in budgets.get("shared_identical_files", []):
         shared = data["shared_files"].get(name)
@@ -804,6 +879,18 @@ def run_checks(data, budgets):
             item["caller"],
             "calls {} inline ({} -> {}, line {})".format(
                 item["callee"], item["caller_model"], item["callee_model"], item["line"]
+            ),
+        )
+
+    for item in data["inline_cross_effort_calls"]:
+        if item.get("accepted_reason") is not None:
+            continue
+        add(
+            cross_effort_level,
+            "inline-cross-effort-call",
+            item["caller"],
+            "calls {} inline (effort {} -> {}, line {})".format(
+                item["callee"], item["caller_effort"], item["callee_effort"], item["line"]
             ),
         )
 
@@ -1016,6 +1103,7 @@ def markdown_report(data):
             [
                 "Skill",
                 "Model",
+                "Effort",
                 "SKILL.md bytes",
                 "Lines",
                 "Fenced bytes",
@@ -1025,6 +1113,7 @@ def markdown_report(data):
                 [
                     s["name"],
                     s["model"] or "-",
+                    s["effort"] or "-",
                     s["bytes"],
                     s["lines"],
                     s["fenced_bytes"],
@@ -1032,7 +1121,7 @@ def markdown_report(data):
                 ]
                 for s in sorted(skills, key=lambda s: (-s["bytes"], s["name"]))[:20]
             ],
-            align_right=(2, 3, 4, 5),
+            align_right=(3, 4, 5, 6),
         ),
         "",
     ]
@@ -1041,11 +1130,19 @@ def markdown_report(data):
         "## Top 20 descriptions by length",
         "",
         table(
-            ["Skill", "Model", "Description chars", "Invocation form at", "Parses"],
+            [
+                "Skill",
+                "Model",
+                "Effort",
+                "Description chars",
+                "Invocation form at",
+                "Parses",
+            ],
             [
                 [
                     s["name"],
                     s["model"] or "-",
+                    s["effort"] or "-",
                     s["description_length"],
                     "-"
                     if s["description_invocation_position"] is None
@@ -1056,7 +1153,7 @@ def markdown_report(data):
                     skills, key=lambda s: (-s["description_length"], s["name"])
                 )[:20]
             ],
-            align_right=(2, 3),
+            align_right=(3, 4),
         ),
         "",
     ]
@@ -1084,6 +1181,7 @@ def markdown_report(data):
             [
                 "Agent",
                 "Model",
+                "Effort",
                 "Description chars",
                 "Bytes",
                 "Skill() calls",
@@ -1093,6 +1191,7 @@ def markdown_report(data):
                 [
                     a["name"],
                     a["model"] or "(none)",
+                    a["effort"] or "-",
                     a["description_length"],
                     a["bytes"],
                     len(a["skill_calls"]),
@@ -1100,7 +1199,7 @@ def markdown_report(data):
                 ]
                 for a in data["agents"].values()
             ],
-            align_right=(2, 3, 4, 5),
+            align_right=(3, 4, 5, 6),
         ),
         "",
     ]
@@ -1165,7 +1264,9 @@ def markdown_report(data):
     out += [
         "## Inline cross-model `Skill()` calls",
         "",
-        "{} calls where caller and callee `model` differ and the call is not delegated to an agent (inside an "
+        "An inline `Skill()` call ignores the callee's `model`: the callee runs on the caller's model, so this list "
+        "shows where a model tier is not applied. {} calls where caller and callee `model` differ and the call is "
+        "not delegated to an agent (inside an "
         "`Agent({{...}})` prompt, or within {} characters after a mention of `iru-gate-runner` or "
         "`iru-isolated-skill-executor`) ({} recorded as accepted under `accepted_cross_model_calls` in the budgets "
         "file).".format(
@@ -1196,6 +1297,40 @@ def markdown_report(data):
                         else "open",
                     ]
                     for c in cross
+                ],
+                align_right=(4,),
+            ),
+            "",
+        ]
+
+    cross_effort = data["inline_cross_effort_calls"]
+    out += [
+        "## Inline cross-effort `Skill()` calls",
+        "",
+        "{} calls where caller and callee `effort` differ and the call is not delegated to an agent. The callee's "
+        "`effort` lasts for the rest of the turn, so the caller continues at the callee's level after the call "
+        "returns ({} recorded as accepted under `accepted_cross_effort_calls` in the budgets file).".format(
+            len(cross_effort),
+            sum(1 for c in cross_effort if c.get("accepted_reason") is not None),
+        ),
+        "",
+    ]
+    if cross_effort:
+        out += [
+            table(
+                ["Caller", "Caller effort", "Callee", "Callee effort", "Line", "Status"],
+                [
+                    [
+                        c["caller"],
+                        c["caller_effort"] or "-",
+                        c["callee"],
+                        c["callee_effort"] or "-",
+                        c["line"],
+                        "accepted: " + c["accepted_reason"]
+                        if c.get("accepted_reason") is not None
+                        else "open",
+                    ]
+                    for c in cross_effort
                 ],
                 align_right=(4,),
             ),

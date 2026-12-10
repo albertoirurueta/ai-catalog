@@ -6,6 +6,8 @@ NOTE: This documentation was generated with the assistance of AI. Please report 
 
 Generate a complete, buildable Swift command-line tool at the repository root that follows this catalog's agent-friendly CLI contract.
 
+Model: sonnet · Effort: low
+
 == Purpose
 
 `iru-setup-swift-cli` scaffolds a SwiftPM package (`swift-tools-version` 6.0 by default, Swift 6 language mode, macOS 15+ and Linux)

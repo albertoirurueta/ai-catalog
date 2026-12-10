@@ -8,6 +8,8 @@ Scan the repository for accidentally committed secrets — API keys, passwords, 
 `detect-secrets` CLI. This skill only scans and reports; it never removes, rotates, or edits a discovered secret,
 and never stages or commits the baseline file it may create.
 
+Model: haiku · Effort: low
+
 == Purpose
 
 `iru-check-security` closes the gap between "code was reviewed for logic" and "code was checked for leaked

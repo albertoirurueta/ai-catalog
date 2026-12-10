@@ -6,6 +6,8 @@ NOTE: This documentation was generated with the assistance of AI. Please report 
 
 Run a Rust project's container-free tests under cargo-llvm-cov and report the exact, measured line and region coverage for the files the caller cares about, read from an lcov file and llvm-cov's JSON summary. It is a read-only measuring skill: it never adds tests, modifies source or test code, changes coverage configuration, or installs tools unless asked to as a follow-up.
 
+Model: haiku · Effort: low
+
 == Purpose
 
 A coverage number is only meaningful if coverage is actually wired and the right code is measured. `iru-rust-coverage` checks that `cargo-llvm-cov` and the `llvm-tools` component are present, runs the tests once with instrumentation (`cargo llvm-cov nextest` when cargo-nextest is installed, plain `cargo llvm-cov` otherwise, always `--locked`) using `--no-report`, then writes `target/coverage/lcov.info` and `target/coverage/summary.json` and reads both with a small stdlib Python parser. The line % is the gate figure and the region % is reported alongside; branch coverage is reported as unavailable on a stable toolchain, because `--branch` needs nightly.

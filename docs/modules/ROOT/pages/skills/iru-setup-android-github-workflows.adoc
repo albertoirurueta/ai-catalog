@@ -7,6 +7,8 @@ NOTE: This documentation was generated with the assistance of AI. Please report 
 Scaffold or update the GitHub Actions CI/CD and security workflows, plus a Dependabot config, for an
 Android/Gradle repository produced by `iru-setup-android-library` or `iru-setup-android-app`.
 
+Model: sonnet · Effort: low
+
 == Purpose
 
 `iru-setup-android-github-workflows` wires up the house CI/CD pipeline for an Android/Gradle repository: build

@@ -8,6 +8,8 @@ A custom agent that runs the captures of one evidence plan (one item per accepta
 into a temp folder outside the repository, and reports back only file paths, sizes, the criterion each item proves,
 short text snippets and `not captured - <reason>` lines. It never posts anything.
 
+Model: sonnet · Effort: medium
+
 == Purpose
 
 Capturing evidence means starting the app or service with fixture data, running cURL and CLI commands, recording and

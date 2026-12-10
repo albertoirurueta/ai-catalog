@@ -10,6 +10,8 @@ configured — then report every issue found (file, line, rule id, message), gro
 id. This is a read-only reporting skill: it runs the configured tools and reports results, it does not fix issues
 unless asked to as an explicit follow-up.
 
+Model: haiku · Effort: low
+
 == Purpose
 
 `iru-typescript-code-quality` gives a single, framework-aware lint/type-check/format pass across the npm

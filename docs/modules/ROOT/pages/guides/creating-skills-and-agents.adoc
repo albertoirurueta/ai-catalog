@@ -134,6 +134,15 @@ Beyond the general mechanics above, skills and agents added to this catalog must
 * *Model tiers.* `haiku` for skills that run a tool and report, `sonnet` for skills that write code or files, `opus` only
   for exploration, planning and review; every agent pins its `model` (`inherit` for the one that runs a whole skill).
   See xref:guides/performance-and-token-budget.adoc[] for the reasoning.
+* *Effort tiers.* Every skill and agent sets one `effort` next to `model`: `low`, `medium` or `high` (`xhigh` and `max` are
+  not used). The audit enforces the tier rule: every `haiku` skill and agent is `low`, `high` is allowed only for the skills
+  and agent on the allow-lists in `tools/catalog-budgets.json` (planning, review, functional definition, issue splitting,
+  database query review, the functional reviewer), and an agent with `model: inherit` sets no `effort`. Choose `medium` for
+  skills that write code or decide, `low` where a tool or template decides the outcome.
+* *Where `model` applies.* A skill's `model` is honored only when the user types its slash command, and an `Agent()` call's
+  `model` wins over the agent definition's. An inline `Skill()` call keeps the caller's model, so to run a callee on its tier,
+  dispatch it with `Agent({... model: "..."})`; a skill's `effort`, in contrast, applies to the rest of the turn even when it
+  is called inline.
 * *Plugin membership.* Add the skill to a plugin in `tools/plugins.json` and run `python3 tools/generate-marketplace.py`;
   see xref:guides/plugins.adoc[].
 

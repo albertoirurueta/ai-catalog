@@ -88,8 +88,14 @@ Conventions enforced by the tools (`tools/catalog-audit.py --check`):
 - **Descriptions** are budgeted: at most 1,024 characters (internal skills target 400), the invocation form within the
   first 200, values quoted in YAML. **Model tiers** (one `model:` per skill, enforced): `haiku` for mechanical gates,
   version bumps and gitignore scaffolds; `sonnet` for coding skills and scaffold/workflow generators; `opus` only for
-  `iru-explore`, `iru-plan` and `iru-pr-review`; the agents pin their own (`iru-gate-runner` and
+  `iru-explore`, `iru-plan`, `iru-pr-review` and `iru-issue` (which orchestrates them); the agents pin their own (`iru-gate-runner` and
   `iru-change-summarizer` `haiku`, `iru-isolated-skill-executor` `inherit`, `iru-functional-reviewer` `opus`, `iru-evidence-collector` `sonnet`).
+  **Effort tiers** (one `effort:` per skill and agent next to `model:`, allowed `low`, `medium`, `high`; `xhigh` and `max` are
+  not used): every `haiku` skill and agent is `low`, `high` is reserved for the allow-lists in the budgets file
+  (`iru-plan`, `iru-pr-review`, `iru-functional-definition`, `iru-split-github-issue`, `iru-database-query-review`, agent
+  `iru-functional-reviewer`), an `inherit` agent sets none; the audit fails on a missing, disallowed or out-of-tier `effort`.
+  A skill's `model` applies only to a typed slash command and to `Agent()` dispatches (pin `model` in the call); an inline
+  `Skill()` call keeps the caller's model, but the callee's `effort` lasts for the rest of the turn.
 - **Templates**: a skill's embedded file templates live in `.claude/skills/<skill>/templates/<variant>/<path of the
   generated file>`; its `SKILL.md` keeps an index table and tells the agent to read only the variant it needs.
   Guidance goes in `reference/`. Keep all of a skill's files under its own directory so copying it still works.

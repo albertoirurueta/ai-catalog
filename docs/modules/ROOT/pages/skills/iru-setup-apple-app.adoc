@@ -15,6 +15,8 @@ config, a `.ui-quality.yml`, an optional gated `fastlane/Fastfile`, and `sonar-p
 is scaffolding from scratch or updating an existing app, and warns and asks Update / Keep as is / Replace / Stop for
 each of its files that already exists.
 
+Model: sonnet · Effort: low
+
 == Purpose
 
 `iru-setup-apple-app` bootstraps a new native Apple application from a house template: one XcodeGen or Tuist

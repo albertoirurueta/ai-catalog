@@ -10,6 +10,8 @@ the class(es) the caller cares about. This is the .NET/C# equivalent of `iru-jav
 reporting skill: it measures and reports coverage, it does not add tests or modify source/test code unless asked
 to as a follow-up.
 
+Model: haiku · Effort: low
+
 == Purpose
 
 `iru-dotnet-coverage` answers "does class X meet the coverage bar?" with an exact, Cobertura-XML-derived percentage

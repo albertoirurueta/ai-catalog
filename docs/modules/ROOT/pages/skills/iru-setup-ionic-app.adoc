@@ -7,6 +7,8 @@ NOTE: This documentation was generated with the assistance of AI. Please report 
 Scaffold a new Ionic (Angular or React) hybrid mobile app at the repository root using the real `@ionic/cli`
 `start` schematic, then layer on this catalog's house test/lint/e2e/Sonar conventions on top of the stock starter.
 
+Model: sonnet · Effort: low
+
 == Purpose
 
 `iru-setup-ionic-app` bootstraps a new Ionic 9 + Capacitor 8 app — no Cordova, no Ionic Appflow — using the

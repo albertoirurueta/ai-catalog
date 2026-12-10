@@ -6,6 +6,8 @@ NOTE: This documentation was generated with the assistance of AI. Please report 
 
 A custom, read-only agent that reviews one functional definition draft for completeness, correctness and verifiability.
 
+Model: opus · Effort: high
+
 == Purpose
 
 `iru-functional-reviewer` reads the checklist and the draft, runs every checklist item, verifies every named artefact in

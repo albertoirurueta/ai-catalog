@@ -2,6 +2,7 @@
 name: iru-release
 description: "/iru-release - turns the current development version into a final release; must run from the develop branch (gitflow), else warns and stops. Detects the ecosystem from an iru-explore report or the manifests and delegates the bump to the matching iru-<key>-bump-version skill. Asks the release version (strip pre-release, patch or major bump) and the next pre-release version, creates release_x.y.z off develop, updates README/Antora version mentions, whats-new.adoc and CHANGELOG.md, opens a labelled release PR on the detected host with a description from iru-pr-description. A sync.yml workflow is optional; the report notes if absent. Use to cut a new release."
 model: sonnet
+effort: medium
 ---
 
 # Release

@@ -2,6 +2,7 @@
 name: iru-database-query-review
 description: "Invoke as `/iru-database-query-review [<path-or-query>] [env: <name>,...]`. Reviews every new or changed database query in the diff (or the argument): explains it with the engine's own tool, checks indices locally and on named read-only environments, generates index change units in the project's migration tool, and writes verdicts to database-report.md. Run by the stack task-group skills in a sonnet sub-agent."
 model: sonnet
+effort: high
 ---
 
 # Query and index review

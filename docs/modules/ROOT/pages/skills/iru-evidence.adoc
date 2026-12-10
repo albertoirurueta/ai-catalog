@@ -8,6 +8,8 @@ Capture proof that the implemented acceptance criteria work and post it, as one 
 request and/or the ticket. Nothing is captured without the user opting in, and nothing is posted or pushed without
 explicit confirmation.
 
+Model: sonnet · Effort: medium
+
 == Purpose
 
 After a ticket is implemented, reviewers usually have to run the change to see that it works. `iru-evidence` builds one

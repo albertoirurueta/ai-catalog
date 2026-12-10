@@ -2,6 +2,7 @@
 name: iru-review-functional-definition
 description: "Invoke as `/iru-review-functional-definition <ticket-id> | draft:<path>`. Read-only review of a functional definition (a GitHub issue, Jira ticket or local draft) against the functional-definition checklist and the real repository, by the iru-functional-reviewer agent. Prints the Verdict, Findings and Suggestions block unchanged; for existing tickets offers to leave it, post the findings as a comment or hand over to /iru-functional-definition."
 model: sonnet
+effort: low
 ---
 
 # Review functional definition

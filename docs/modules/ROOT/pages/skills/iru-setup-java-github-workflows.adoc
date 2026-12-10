@@ -8,6 +8,8 @@ Scaffold or update the `develop.yml`, `main.yml`, `sync.yml`, and `security.yml`
 (plus the companion `.github/scripts/sync_versions.py` script and `.github/dependabot.yml`) that make up a
 Java/Maven library's CI/CD release and security pipeline.
 
+Model: sonnet · Effort: low
+
 == Purpose
 
 `iru-setup-java-github-workflows` wires up the full house pipeline for a Java/Maven repository: build and test,

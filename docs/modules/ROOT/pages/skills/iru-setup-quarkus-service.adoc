@@ -7,6 +7,8 @@ NOTE: This documentation was generated with the assistance of AI. Please report 
 Scaffold a Quarkus service, or bring an existing one up to date, so the coding, gate and workflow skills of this
 catalog find the layout, test levels, coverage engine and quality tools they expect.
 
+Model: sonnet · Effort: low
+
 == Purpose
 
 `iru-setup-quarkus-service` is the interviewer and scaffolder for the service itself (not the Antora site,

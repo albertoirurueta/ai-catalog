@@ -9,6 +9,8 @@ SwiftPM/Xcode base plus conditionally-detected sections for generator-managed Xc
 Fastlane, macOS desktop distribution output, command-line tool outputs (`flavor: cli`), signing material, and Antora/DocC documentation output — never overwriting an existing file without
 warning the user, showing a diff of the proposed merge, and asking Update / Keep as is / Replace first.
 
+Model: haiku · Effort: low
+
 == Purpose
 
 `iru-setup-swift-gitignore` composes a Swift/Xcode-appropriate `.gitignore`: an unconditional base

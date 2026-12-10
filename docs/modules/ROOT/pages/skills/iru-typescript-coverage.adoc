@@ -11,6 +11,8 @@ skill: it measures and reports coverage, it does not add tests or modify source/
 explicit follow-up. It also recognizes NestJS, Next.js and React Native projects, adjusting which suite is measured and which
 files are excluded.
 
+Model: haiku · Effort: low
+
 == Purpose
 
 `iru-typescript-coverage` answers "does file X meet the coverage bar?" with an exact, report-derived percentage

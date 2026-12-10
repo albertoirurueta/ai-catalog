@@ -6,6 +6,8 @@ NOTE: This documentation was generated with the assistance of AI. Please report 
 
 Carry out one task from a FastAPI `implementation_plan.md` — the implementation, its tests, any Alembic revision and the checkbox update — against a FastAPI service, and nothing else. It is the narrowest execution unit for FastAPI projects in the `iru-code` pipeline and runs on a medium model, since the plan already carries the hard reasoning and the guidance lives in `reference/`.
 
+Model: sonnet · Effort: medium
+
 == Purpose
 
 `iru-fastapi-code-one-task` exists because FastAPI punishes some mistakes silently: a table model used as the response model leaks columns, blocking I/O inside `async def` stalls every request, and a forgotten `include_router`, an `@app.on_event` hook or an engine created at import time all import fine. The reference files mostly exist to prevent those. It also runs only the fast test files it touched, leaving the integration tier, coverage, Ruff/mypy and the full suite to the group.

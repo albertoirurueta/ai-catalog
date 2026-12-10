@@ -7,6 +7,8 @@ NOTE: This documentation was generated with the assistance of AI. Please report 
 Summarize the most relevant agreements and pending tasks recorded in `knowledge/` for a given subject —
 optionally scoped to a specific person or meeting — without requiring anyone to hand-read every meeting file.
 
+Model: sonnet · Effort: medium
+
 == Purpose
 
 `iru-knowledge-briefing` is the read-only counterpart to the rest of the

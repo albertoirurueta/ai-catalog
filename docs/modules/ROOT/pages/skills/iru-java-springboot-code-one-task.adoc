@@ -7,6 +7,8 @@ NOTE: This documentation was generated with the assistance of AI. Please report 
 Implements a single task from a Spring Boot `implementation_plan.md`-style task list — the implementation, its unit
 tests, and its checkbox update — in a DDD/hexagonal Maven reactor.
 
+Model: sonnet · Effort: medium
+
 == Purpose
 
 `iru-java-springboot-code-one-task` is the narrowest execution unit for a Spring Boot service in the `iru-code`

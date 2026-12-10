@@ -8,15 +8,15 @@ measure and guard the skills and agents under `.claude/`.
 Audits every `.claude/skills/*/SKILL.md` and `.claude/agents/*.md`. Requires Python 3.9+ and PyYAML
 (`pip install pyyaml`); everything else is standard library.
 
-Per skill and agent it collects: bytes, lines, frontmatter keys, `model`, `description` length, the position of the
+Per skill and agent it collects: bytes, lines, frontmatter keys, `model`, `effort`, `description` length, the position of the
 first `/iru-` or `Invoke as` in the description, bytes inside fenced code blocks, total bytes of supporting files,
 `Skill({skill: ...})` targets, `subagent_type` dispatch counts, and whether the frontmatter parses with
-`yaml.safe_load` (when it does not, `model` and `description` are read leniently so the metrics still exist).
+`yaml.safe_load` (when it does not, `model`, `effort` and `description` are read leniently so the metrics still exist).
 Across the catalog it also computes duplicate supporting files by SHA-256 (groups and redundant bytes), the md5
 set of each shared byte-identical file (`ui-contract.md`, `cli-contract.md`, `ui-docs.md`,
 `accessibility-detection.md`, plus the Antora set: `toolchain.md`, the `ui-overrides` partials/helper/CSS, the nav and site-metrics scripts and their tests; a generic name such as `README.md` is deliberately not listed), `Skill()` targets that do not exist, and **inline cross-model calls**: a `Skill()`
 call whose caller `model` differs from the callee's and that is not inside an `Agent({...})` prompt string (the
-cache-hit penalty case). The report flags calls whose preceding prose already mentions `iru-gate-runner` or
+callee's `model` is ignored for an inline call, so the list shows where a tier is not applied). It also reports **inline cross-effort calls** (caller and callee `effort` differ; the callee's `effort` lasts for the rest of the turn). The report flags calls whose preceding prose already mentions `iru-gate-runner` or
 `iru-isolated-skill-executor`, which usually are delegated and need a manual look.
 
 ```bash
@@ -37,7 +37,7 @@ python3 tools/catalog-audit.py --check
 
 Violations go to stderr, one per line (`ERROR [rule] subject: message`), followed by a count. Only errors change
 the exit status; warnings are informational. Typical rules: `description-max`, `invocation-form-position`,
-`invocation-form-missing` (an error for every skill not listed in `internal_skills`), `frontmatter-parse`, `skill-lines-max`, `agent-model-missing`, `shared-file-drift`, `skill-target-missing`, `asset-path-missing`, `template-unreferenced`. Run it
+`invocation-form-missing` (an error for every skill not listed in `internal_skills`), `frontmatter-parse`, `skill-lines-max`, `agent-model-missing`, `effort-missing`, `effort-not-allowed`, `effort-tier`, `shared-file-drift`, `skill-target-missing`, `asset-path-missing`, `template-unreferenced`. Run it
 before opening a pull request that touches a skill or agent.
 
 ### Template and reference paths
@@ -156,10 +156,15 @@ The thresholds `--check` enforces:
 | `agent_description_max` | maximum agent `description` characters |
 | `require_agent_model` | every agent must pin a `model` |
 | `allowed_models` / `agent_allowed_models` | accepted `model` values for skills / for agents (agents may also say `inherit`) |
+| `require_effort` | every skill, and every agent whose `model` is not `inherit`, must set an `effort` (`effort-missing`); on when the key is absent |
+| `allowed_efforts` | accepted `effort` values (`low`, `medium`, `high`; `xhigh` and `max` are deliberately excluded; `effort-not-allowed`) |
+| `high_effort_skills` / `high_effort_agents` | the only skills and agents allowed `effort: high`; the tier rule (`effort-tier`) also requires `low` for every `haiku` skill and agent and forbids `effort` on an `inherit` agent |
+| `inline_cross_effort_level` | `warning` or `error` for inline `Skill()` calls whose caller and callee `effort` differ |
+| `accepted_cross_effort_calls` | `{caller, callee, reason}` entries for inline cross-effort `Skill()` calls that were reviewed and kept on purpose; the report shows the reason and `--check` stops warning about them |
 | `shared_identical_files` | files whose copies must stay byte-identical across skills: a bare name matches by basename, a name with a `/` (e.g. `ui-overrides/partials/article.hbs`) by its path inside the skill directory, so generic names never collide with unrelated files |
 | `mirrored_directories` | `{source, copy}` directory pairs (relative to the repository root) that must hold the same files with the same contents, e.g. `docs/ui-overrides` copied from `iru-setup-antora` (`mirror-drift` error); a pair whose source is absent is skipped |
 | `internal_skills` | skills only ever invoked by other catalog skills through `Skill()` |
-| `inline_cross_model_level` | `warning` or `error` for inline cross-model `Skill()` calls |
+| `inline_cross_model_level` | `warning` or `error` for inline cross-model `Skill()` calls (the callee's `model` is not applied to an inline call) |
 | `asset_path_ignore` | per skill, `templates/...` or `reference/...` paths its `SKILL.md` mentions that live in the target repository, not in the skill (exempt from `asset-path-missing`) |
 | `accepted_cross_model_calls` | `{caller, callee, reason}` entries for inline cross-model `Skill()` calls that were reviewed and kept on purpose; the report shows the reason and `--check` stops warning about them. A call inside an `Agent({...})` prompt, or within 250 characters after a mention of `iru-gate-runner` or `iru-isolated-skill-executor`, counts as delegated and is not reported at all |
 | `external_skills` | `Skill()` targets that live outside this catalog (for example Claude Code's built-in `code-review`) and are not reported as missing |

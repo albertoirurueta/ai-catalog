@@ -10,6 +10,8 @@ a vendored JaCoCo CLI conversion — then parse the resulting JaCoCo-format XML 
 coverage percentages and uncovered line numbers for the requested scope. This is a read-only reporting skill: it
 never adds tests or modifies source/test code.
 
+Model: haiku · Effort: low
+
 == Purpose
 
 `iru-android-coverage` answers "does this class/module meet the coverage bar?" with an exact, XML-derived

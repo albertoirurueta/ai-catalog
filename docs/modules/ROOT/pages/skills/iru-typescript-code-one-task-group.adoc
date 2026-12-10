@@ -9,6 +9,8 @@ baseline, run `iru-typescript-code-one-task` once per task (in parallel when the
 the entire bucket once — license headers, TSDoc, scoped tests, an 80% coverage check, a full-suite run, and a
 code-quality regression check.
 
+Model: sonnet · Effort: medium
+
 == Purpose
 
 `iru-typescript-code-one-task-group` is the npm/TypeScript counterpart to `iru-java-code-one-task-group`, carrying

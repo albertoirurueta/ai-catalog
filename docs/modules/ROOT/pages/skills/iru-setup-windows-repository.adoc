@@ -9,6 +9,8 @@ branching model and mode once, collects the app's identity and the shared pipeli
 setup-mode statement (from scratch, or an inventory of the prior setup it found), then orchestrates six other skills
 in a fixed order so nothing is asked twice.
 
+Model: sonnet · Effort: low
+
 == Purpose
 
 `iru-setup-windows-repository` is the Windows stack orchestrator invoked by `iru-setup-repository` (project type

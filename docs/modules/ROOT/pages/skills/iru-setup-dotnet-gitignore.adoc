@@ -9,6 +9,8 @@ such as the layout produced by xref:skills/iru-setup-dotnet-cli.adoc[]. The temp
 of what such a solution produces, not GitHub's 400-line Visual Studio file. It never overwrites an existing
 `.gitignore` without showing a diff and getting approval.
 
+Model: haiku · Effort: low
+
 == Purpose
 
 `iru-setup-dotnet-gitignore` ignores .NET build output (`[Bb]in/`, `[Oo]bj/`, the .NET 8+ `artifacts/` layout holding

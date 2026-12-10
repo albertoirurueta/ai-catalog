@@ -6,6 +6,8 @@ NOTE: This documentation was generated with the assistance of AI. Please report 
 
 End-to-end bootstrap for a command-line tool repository in Rust, Go, Swift or C#/.NET 10 by orchestrating the language's scaffold skill and the shared repository-level skills in one pass, collecting every shared parameter once.
 
+Model: sonnet · Effort: low
+
 == Purpose
 
 `iru-setup-cli-repository` is the command-line tool stack orchestrator, run stand-alone or from the `iru-setup-repository` front door (project type `cli-tool (<language>)`). Every generated tool follows one contract across languages: data on stdout and messages on stderr, a documented exit-code taxonomy (0-7, 130/143), `--format text|json|jsonl` with a JSON error envelope, TTY and `NO_COLOR` aware colour, no prompts without a terminal (`--no-input`, `--yes`), `--dry-run` for mutations, and generated `completion` and `schema` commands plus a CLI reference built from the command tree.

@@ -6,6 +6,8 @@ NOTE: This documentation was generated with the assistance of AI. Please report 
 
 Run a Rust project's tests, whether a single crate or a Cargo workspace (a command-line tool with `src/lib.rs` plus a thin `src/main.rs`, an `xtask` member, a library), scope the run to what the caller asked for, and report a compact pass/fail summary. It is a read-only reporting skill: it never fixes a failing test, edits source or test code, updates `Cargo.lock`, installs tools, or starts containers unless asked to as a follow-up.
 
+Model: haiku · Effort: low
+
 == Purpose
 
 `iru-rust-test` surveys the workspace with `cargo metadata`, always passes `--locked` when a `Cargo.lock` exists, and picks the runner: cargo-nextest when installed (JUnit XML through the project's own `junit` profile or an injected `iru-rust-test` profile) and `cargo test` otherwise (libtest console output parsed). Doctests run separately through `cargo test --doc`, because nextest cannot run them and bin-only crates have none. `#[ignore = "..."]` tests, this catalog's marker for container or network-backed tests, are excluded by default and run only on request, serialized repository-wide behind the shared `.integration-test.lock`. A filter that matched nothing, a build failure, a stale `Cargo.lock`, a bad `package:` name and an unavailable Docker daemon are each reported plainly, never as "0 passed".

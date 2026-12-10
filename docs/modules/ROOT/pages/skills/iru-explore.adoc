@@ -8,6 +8,8 @@ Produce a grounded understanding of this repository's codebase and, when availab
 ticket — a GitHub issue or a Jira ticket — without writing a plan or making code changes. This is read-only
 research: its output is a report, not a diff.
 
+Model: opus · Effort: medium
+
 == Purpose
 
 `iru-explore` gets an agent (or a human) oriented before any decision or code change is made. Given a ticket id, it

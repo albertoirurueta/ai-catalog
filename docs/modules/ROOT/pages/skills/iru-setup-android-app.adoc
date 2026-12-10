@@ -8,6 +8,8 @@ Generate a complete, buildable Gradle Kotlin-DSL Android application project —
 single `app/` `com.android.application` module — from explicit example templates genericized line for line from a
 real reference repository's Gradle toolchain.
 
+Model: sonnet · Effort: low
+
 == Purpose
 
 `iru-setup-android-app` bootstraps a standalone Android application's Gradle project: the wrapper, root

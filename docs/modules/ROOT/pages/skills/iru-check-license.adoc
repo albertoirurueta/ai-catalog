@@ -8,6 +8,8 @@ Verify that source and test files in this repository carry a license header cons
 license, and add one to any file that's missing it or has it wrong. This skill only adds/fixes header comments —
 it never changes code logic, signatures, formatting, or existing non-header comments.
 
+Model: haiku · Effort: low
+
 == Purpose
 
 `iru-check-license` closes the gap between a repository's declared license and what its individual files actually

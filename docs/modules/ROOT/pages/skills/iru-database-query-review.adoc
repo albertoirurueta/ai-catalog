@@ -7,6 +7,8 @@ NOTE: This documentation was generated with the assistance of AI. Please report 
 Review the queries a change adds or modifies, decide whether each needs an index, and leave the index as a
 production-safe change unit of the project's schema-evolution tool.
 
+Model: sonnet · Effort: high
+
 == Purpose
 
 `iru-database-query-review` is the quality gate that sits behind the database-touching code skills. It collects every

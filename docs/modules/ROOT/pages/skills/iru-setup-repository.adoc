@@ -11,6 +11,8 @@ hands off to exactly one of twelve existing stack orchestrators.
 For project types with a user interface it also asks whether to support accessibility and assistive technologies, and how strictly automated checks gate the UI tests
 (the `accessibility` input, with an opt-out `none`; in an existing repository it is pre-selected from `iru-explore`'s `Accessibility:` detection), part of the catalog's xref:guides/building-user-interfaces.adoc[UI contract].
 
+Model: sonnet · Effort: low
+
 == Purpose
 
 `iru-setup-repository` exists so a user doesn't need to already know which of this catalog's stack-specific

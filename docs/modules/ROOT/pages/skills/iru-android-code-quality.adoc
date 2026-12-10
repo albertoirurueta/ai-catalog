@@ -11,6 +11,8 @@ to summarize every issue found, grouped by tool and classified by id/severity. T
 skill: it runs static analysis and reports results, it does not fix issues or modify lint/Detekt/Spotless
 configuration unless asked to as an explicit follow-up.
 
+Model: haiku · Effort: low
+
 == Purpose
 
 `iru-android-code-quality` gives a lint/static-analysis pass called out separately from `iru-android-test`/

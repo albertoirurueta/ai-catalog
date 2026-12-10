@@ -11,6 +11,8 @@ Playwright against the production build, TypeDoc, optional Sonar, and either a G
 container-ready server build — plus a tested sample feature. It also brings an existing Next.js app up to the same
 toolchain, announcing the mode and asking per artifact what to do with anything that already exists.
 
+Model: sonnet · Effort: low
+
 == Purpose
 
 `iru-setup-nextjs-web` gives a repository a Next.js app whose npm script names (`lint`, `format`, `format:check`,

@@ -6,6 +6,8 @@ NOTE: This documentation was generated with the assistance of AI. Please report 
 
 Review one GitHub issue, or a local draft of one, for gaps before anyone builds from it.
 
+Model: sonnet · Effort: medium
+
 == Purpose
 
 `iru-review-github-issue` applies a quality checklist (common items, development items for functional issues or

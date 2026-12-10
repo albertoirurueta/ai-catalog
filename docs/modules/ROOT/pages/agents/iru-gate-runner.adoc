@@ -10,6 +10,8 @@ tracks (Java and Kotlin on Maven or Gradle, Spring Boot, Quarkus, PHP, .NET, Typ
 Next.js, Python including FastAPI and Django, Android, Kotlin Multiplatform, React Native, Swift, Windows desktop apps, Rust, Go), in an isolated context, optionally diffs the result against a baseline, and reports back
 only a compact, structured summary.
 
+Model: haiku · Effort: low
+
 == Purpose
 
 `iru-gate-runner` exists to collapse a pattern that used to be hand-written, nearly identically, at more than a

@@ -2,6 +2,7 @@
 name: iru-pr-review
 description: "/iru-pr-review <pr-id> [<issue-id-or-jira-key>] - reviews an already-open pull request on GitHub, Bitbucket, Azure DevOps or TFS. Uses iru-explore to learn the stack and architecture, fetches the linked ticket (given, or found in the PR title/body), delegates correctness findings to the code-review skill with --comment when available (else reviews fully itself), and adds ticket-intent and codebase-convention checks. Posts findings as inline comments only after explicit confirmation. Use to review and comment on a real PR; for a description use iru-pr-description."
 model: opus
+effort: high
 ---
 
 # PR Review

@@ -8,6 +8,8 @@ Implement one bucket of PHP tasks from a plan's task group end to end — a Lara
 theme, PrestaShop module, or plain Composer library — with one quality baseline up front and one consolidated
 validation pass at the end, and with the container-backed integration stage serialized behind a repository-wide lock.
 
+Model: sonnet · Effort: medium
+
 == Purpose
 
 `iru-php-code-one-task-group` is the PHP counterpart to `iru-typescript-code-one-task-group`, carrying the

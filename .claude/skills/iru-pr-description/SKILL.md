@@ -2,6 +2,7 @@
 name: iru-pr-description
 description: "/iru-pr-description [base-branch: <name>] [evidence: handled] - drafts a brief pull request description (sparing emojis, Mermaid where useful) from the current branch's actual diff. Detects the host (GitHub, Bitbucket, Azure DevOps, TFS) and uses its tooling. The base branch comes from the base-branch arg, an earlier iru-issue run, a Base branch line in implementation_plan.md, else the default branch. If a PR exists for the branch it offers to update its body; otherwise it offers to commit and open a new PR, asking branch name, destination and title. With evidence: handled the evidence step is skipped. Use to generate a PR description from the diff instead of writing it by hand."
 model: sonnet
+effort: low
 ---
 
 # PR Description
@@ -67,6 +68,7 @@ Record the detected host — every later step's "use the host's tool" instructio
   ```
   Agent({
     description: "Draft PR description from diff",
+    model: "sonnet",
     prompt: "Read the full diff for this repository: commits already on the current branch (<current-branch>) but
       not on <base-branch> (git diff <base-branch>...HEAD), plus anything not yet committed (git status, git diff,
       git diff --staged), and recent commit messages for context on intent (git log --oneline against the same

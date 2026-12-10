@@ -2,6 +2,7 @@
 name: iru-explore
 description: "Invoke as `/iru-explore [<ticket-id>]` (GitHub issue ID or Jira key, auto-detected; asks if omitted, explores the codebase alone if declined). Explores the repository, grounded in the ticket, its epic and linked tickets, and detects the language/framework stack, reporting a normalized `Project type:` line, `Accessibility:` for UI projects, Antora docs location, repository host and relevant archived plans. Use for onboarding or orienting before planning."
 model: opus
+effort: medium
 ---
 
 # Explore

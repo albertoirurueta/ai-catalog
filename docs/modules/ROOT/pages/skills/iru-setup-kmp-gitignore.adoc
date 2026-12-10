@@ -9,6 +9,8 @@ of a Kotlin Multiplatform (Android + iOS) app — the `shared/` + `androidApp/` 
 `iru-setup-kmp-app`, or the JetBrains wizard's older single `composeApp/` module. It announces whether it is creating
 files from scratch or updating existing ones, and never overwrites an existing `.gitignore` silently.
 
+Model: haiku · Effort: low
+
 == Purpose
 
 The skill merges this catalog's two mobile gitignore skills (`iru-setup-android-gitignore` and

@@ -9,6 +9,8 @@ tests, and its checkbox update — on Maven or Gradle (Kotlin DSL or Groovy), in
 reactor or a plain layered/feature-packaged service, detected at runtime. It is the narrowest execution unit for a
 Kotlin Spring Boot task in the `iru-code` pipeline and the Kotlin counterpart to `iru-java-springboot-code-one-task`.
 
+Model: sonnet · Effort: medium
+
 == Purpose
 
 `iru-kotlin-springboot-code-one-task` differs from a generic "write some Kotlin" pass in three ways. First, the build

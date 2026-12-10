@@ -6,6 +6,8 @@ NOTE: This documentation was generated with the assistance of AI. Please report 
 
 Run every static-analysis and coding-style tool a PHP project actually has wired and report every issue they find, grouped by tool and classified by rule id. It is report-only: it never fixes issues, applies Rector/Pint/PHP-CS-Fixer changes, updates a baseline, or edits tool configuration.
 
+Model: haiku · Effort: low
+
 == Purpose
 
 `iru-php-code-quality` gives a single, trustworthy quality pass for PHP projects of any flavor. It detects the flavor (Laravel application, WordPress plugin or theme, PrestaShop module, plain Composer library) from `composer.json` and file markers, which decides the expected tools and the rule-id prefixes that matter: Pint and Larastan for Laravel, PHPCS with WordPressCS and PHPCompatibilityWP for WordPress, PHP-CS-Fixer and PrestaShop's PHPStan config for PrestaShop, PHP-CS-Fixer/PHPCS with PHPStan or Psalm for libraries, and Rector when `rector.php` exists. It verifies that each tool's binary and configuration really exist before trusting a zero result, so a missing tool is reported as skipped and never as "0 issues". When the caller supplies a baseline (for example `iru-php-code-one-task-group` capturing one before a task group), only new-versus-baseline issues per rule id are reported.

@@ -8,6 +8,8 @@ Run whichever Kotlin static-analysis tools a JVM project actually has wired — 
 issue they find (file, line, rule id, severity, message), grouped by tool. This is a report-only skill: it never
 fixes issues and never adds or changes detekt, ktlint or Spotless configuration.
 
+Model: haiku · Effort: low
+
 == Purpose
 
 `iru-kotlin-code-quality` gives plain Kotlin libraries, Kotlin Spring Boot services and Kotlin Quarkus services a

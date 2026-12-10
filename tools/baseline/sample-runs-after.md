@@ -182,6 +182,53 @@ repository's `.claude/`.
   `tsconfig.json` and the plan are byte-unchanged (md5 before/after), no implementation. Its first message said it would
   go on with the recommended option "unless you prefer", but the run ended without doing so.
 
+## Effort tiers (issue #46): before/after samples
+
+Branch `feature/46-effort-levels-skills-agents`, Claude Code, 2026-12-10, macOS. "Before" is a `git worktree` of `main` (removed
+afterwards); "after" is this working tree. Each side ran in a throwaway fixture directory outside the repository (a TypeScript
+library with `package.json`, `tsconfig.json`, `src/index.ts`; an empty git repository with only a README for S2; a one-class
+Maven project `com.example.Calc` for the Javadoc audit) with that tree's `.claude/` copied in. The fixtures were recreated for
+this run (the 2026 fixtures of the issue #11 runs no longer exist), so absolute numbers are not comparable with the tables above,
+only before against after of this section. Command, one run per side, all six concurrently:
+`claude -p --output-format json --permission-mode acceptEdits "<prompt>"` through `env -i` with `HOME`, `PATH`, `TMPDIR`,
+`USER`, `SHELL`, `LANG`, 1500 s alarm, stdin from `/dev/null`. Prompts: S1 `/iru-setup-typescript-github-workflows flavor: library,
+ci-tests: unit, pages: no, sonar: none, visibility: private, on-existing: replace`; S2 `/iru-setup-android-gitignore`;
+Javadoc `/iru-java-javadoc Calc`. The only skill-level difference for these three skills between `main` and this tree is the added
+`effort: low` line.
+
+| Sample | Side | Model | Input | Cache read | Cache creation | Output | Prompt side | Cost (USD) | Duration | Turns |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| S1 | before | Sonnet 5.5 | 22 | 875,369 | 88,683 | 11,903 | 964,074 | 0.5613 | 73.2 s | 17 |
+| S1 | after | Sonnet 5.5 | 24 | 976,637 | 92,009 | 11,459 | 1,068,670 | 0.5803 | 71.0 s | 24 |
+| S2 | before | Haiku 5.5 | 10 | 203,698 | 40,708 | 3,494 | 244,416 | 0.0119 | 19.2 s | 6 |
+| S2 | after | Haiku 5.5 | 10 | 201,676 | 39,058 | 2,359 | 240,744 | 0.0110 | 13.8 s | 6 |
+| `iru-java-javadoc` | before | Sonnet 5.5 | 10 | 182,976 | 36,386 | 1,885 | 219,372 | 0.1827 | 15.6 s | 8 |
+| `iru-java-javadoc` | after | Sonnet 5.5 | 16 | 331,363 | 36,004 | 2,185 | 367,383 | 0.1990 | 18.0 s | 10 |
+
+Models are the same on both sides (the effort tier did not change any `model:`), so these are like for like.
+
+Output comparison (file by file, `diff -r`, excluding `.claude/` and `.git/`):
+
+- **S2: byte-identical.** The root `.gitignore` is 740 bytes on both sides and `cmp` reports no difference. Both runs wrote only
+  the root file and stopped to ask for module names, as the skill says to.
+- **S1: not byte-identical, functionally equivalent.** Both runs wrote the same five files (`build.yml`, `security.yml`,
+  `sync.yml`, `.github/dependabot.yml`, `.github/scripts/sync_versions.py`); `security.yml`, `sync.yml`, `dependabot.yml` and
+  `sync_versions.py` are byte-identical. `build.yml` differs in comments, the step name (`Run unit tests` vs `Run tests`) and
+  the after run added a `permissions: contents: read` block; the root `.gitignore` differs because the after run appended `dist/`
+  and `coverage/`. Same job set, same triggers, same Node version. These are the free choices the skill leaves to the model
+  (the issue #11 runs above already showed run-to-run variation of this kind on an unchanged skill body), not a loss of
+  documented behaviour.
+- **`iru-java-javadoc`: not byte-identical, functionally equivalent.** Both runs documented the same six items (class, field,
+  constructor, `add`, `divide`, plus `package-info.java`), with the same tags (`@param`, `@return`, `@throws`); only the
+  wording differs. Both could not run `mvn javadoc:jar` under `acceptEdits` (approval needed) and said so.
+
+Judgement: byte differences are model nondeterminism (wording, optional comments and a safer `permissions` block), judged
+functionally; no `low` skill regressed, so no skill went back to `medium` (Task 11.2). Cost and duration of single runs vary by
+more than the differences seen here (S1 after used 7 more turns but ran 2 s faster; the Javadoc run read the Maven output
+more often), so the table does not show a measurable saving or loss from `effort: low`. Whether the harness applied the
+`effort` field in `-p` mode is not visible in the JSON output and was not verified by these runs; see
+`tools/spikes/effort-and-model.md`.
+
 ## Audit totals after
 
 From `catalog-audit-after.md` / `.json` (before in `catalog-audit-before.md`):

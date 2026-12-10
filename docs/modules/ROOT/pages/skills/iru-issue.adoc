@@ -9,6 +9,8 @@ with review comments already left" in one pass. This skill orchestrates `iru-exp
 `iru-pr-description`, and `iru-pr-review` — it does not duplicate their logic, it sequences them around branch creation,
 ticket triage, and PR creation.
 
+Model: opus · Effort: medium
+
 == Purpose
 
 `iru-issue` is the top-level, end-to-end entry point for working a tracked ticket, auto-detecting whether it's a

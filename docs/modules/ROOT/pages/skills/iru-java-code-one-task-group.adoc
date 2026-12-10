@@ -9,6 +9,8 @@ baseline, run `iru-java-code-one-task` once per task (in parallel when the group
 entire bucket once — license headers, Javadoc, scoped tests, coverage, a full-suite run, and a code-quality
 regression check.
 
+Model: sonnet · Effort: medium
+
 == Purpose
 
 `iru-java-code-one-task-group` is where this catalog's per-task validation cost was consolidated to once per group.

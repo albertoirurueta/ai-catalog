@@ -8,6 +8,8 @@ End-to-end bootstrap for a PHP repository of one of four flavors — Laravel app
 block theme, or PrestaShop module — by orchestrating the flavor's scaffold skill and the shared repository-level
 skills in one pass, collecting every shared parameter once.
 
+Model: sonnet · Effort: low
+
 == Purpose
 
 `iru-setup-php-repository` is the PHP stack orchestrator, run stand-alone or from the `iru-setup-repository` front

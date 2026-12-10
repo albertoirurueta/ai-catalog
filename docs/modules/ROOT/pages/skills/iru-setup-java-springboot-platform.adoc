@@ -7,6 +7,8 @@ NOTE: This documentation was generated with the assistance of AI. Please report 
 Generates the OpenTofu (Terraform-compatible) configuration that deploys a Spring Boot service, derived from the
 technologies the service actually uses and the cloud recorded in its stack manifest.
 
+Model: sonnet · Effort: low
+
 == Purpose
 
 `iru-setup-java-springboot-platform` is governed by five rules, each of which shapes what it writes:

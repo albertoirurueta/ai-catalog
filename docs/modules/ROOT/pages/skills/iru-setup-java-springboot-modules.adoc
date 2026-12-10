@@ -7,6 +7,8 @@ NOTE: This documentation was generated with the assistance of AI. Please report 
 Turns a reactor of empty modules into a Spring Boot service skeleton that compiles, starts, and demonstrates the
 hexagonal pattern well enough that the first real feature has an obvious shape to follow.
 
+Model: sonnet · Effort: low
+
 == Purpose
 
 The language and build tool come from `springboot-stack.yml`: `project.language` (`java` or `kotlin`, absent means `java`) and `project.buildTool` (`maven` or `gradle`, absent means `maven`; `gradle` only appears with Kotlin). The Java path is unchanged. With Kotlin the same layering, ports, configuration files and migrations are written, but into `src/main/kotlin` and `src/test/kotlin`, with Kotlin idioms: data classes and `@JvmInline value class` for value objects, a regular class for the aggregate root, hand-written extension-function mappers instead of MapStruct (no Lombok, no kapt/KSP), constructor-bound `@ConfigurationProperties` data classes with `@RefreshScope @Validated`, use cases wired as `@Bean`s in `boot/config` so `application` keeps no Spring dependency, a `runApplication` entry point, `suspend fun`/`Flow` for reactive stacks, KDoc, and JUnit 5 with MockK. When `iru-kotlin-springboot-code-one-task` is installed, its `reference/` files are treated as the authoritative rules for the generated Kotlin.

@@ -10,6 +10,8 @@ Playwright, an optional Storybook setup, and `sonar-project.properties` when Son
 scaffold ready for the catalog's UI contract (see xref:guides/building-user-interfaces.adoc[Building user interfaces]):
 a Playwright component-testing project with a component gallery, axe accessibility checks, and a `.ui-quality.yml`.
 
+Model: sonnet · Effort: low
+
 == Purpose
 
 `iru-setup-react-web` bootstraps a new React web app from `npm create vite@latest <name> -- --template

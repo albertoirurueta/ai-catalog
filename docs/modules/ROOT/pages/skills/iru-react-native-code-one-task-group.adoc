@@ -9,6 +9,8 @@ baseline, run `iru-react-native-code-one-task` once per task (in parallel when a
 bucket once — headers, TSDoc, Jest, an 80% unit-only coverage gate, type-check, native stages, and a lock-guarded
 device e2e run.
 
+Model: sonnet · Effort: medium
+
 == Purpose
 
 `iru-react-native-code-one-task-group` is built on the same TypeScript gate skills as

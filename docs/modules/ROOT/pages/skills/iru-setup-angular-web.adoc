@@ -8,6 +8,8 @@ Scaffold a new Angular web application with `ng new`, then layer on this catalog
 coverage gates, ESLint (angular-eslint), Prettier, Stylelint for SCSS, Playwright e2e, Compodoc API docs, optional
 Storybook, and Sonar wiring.
 
+Model: sonnet · Effort: low
+
 == Purpose
 
 `iru-setup-angular-web` bootstraps an Angular workspace with

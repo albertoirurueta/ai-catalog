@@ -2,6 +2,7 @@
 name: iru-functional-definition
 description: "Invoke as `/iru-functional-definition [<ticket-id> | draft:<path>] [<initial functional description>]`. Writes or updates a functional definition (context, testable requirements, acceptance criteria with verification methods, mandatory AC-DOC documentation block) for a GitHub issue or Jira ticket: explores the code, asks only what is missing, reviews the draft with iru-functional-reviewer and files or updates after confirmation."
 model: sonnet
+effort: high
 ---
 
 # Functional definition

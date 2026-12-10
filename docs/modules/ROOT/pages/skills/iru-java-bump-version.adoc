@@ -10,6 +10,8 @@ declaring `<modules>`) runs `mvn versions:set`. For Gradle (Kotlin DSL or Groovy
 version declaration and rewrites them all. This skill never computes a version itself — it only applies the exact
 value it is given, validated for shape, and optionally syncs README/Antora mentions to match.
 
+Model: haiku · Effort: low
+
 == Purpose
 
 `iru-java-bump-version` is the JVM-ecosystem leaf that a caller — typically `iru-release` — delegates the actual

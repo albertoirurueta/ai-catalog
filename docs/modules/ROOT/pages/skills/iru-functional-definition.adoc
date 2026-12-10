@@ -6,6 +6,8 @@ NOTE: This documentation was generated with the assistance of AI. Please report 
 
 Produce a complete, testable functional definition for a ticket, grounded in the real codebase and reviewed by a read-only agent.
 
+Model: sonnet · Effort: high
+
 == Purpose
 
 `iru-functional-definition` writes a Markdown draft in the format of its functional-definition template (Context, numbered

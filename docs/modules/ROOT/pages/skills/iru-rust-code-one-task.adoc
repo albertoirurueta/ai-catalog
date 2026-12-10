@@ -8,6 +8,8 @@ Carry out a single task's implementation, tests, and checkbox update in a Rust c
 This is the narrowest execution unit for a `rust` task in the `iru-code` pipeline: `iru-rust-code-one-task-group`
 calls it once per task in a bucket (potentially many at once, in parallel agents via `iru-isolated-skill-executor`).
 
+Model: sonnet · Effort: medium
+
 == Purpose
 
 `iru-rust-code-one-task` is the Rust-specific implementation worker `iru-rust-code-one-task-group` calls once per

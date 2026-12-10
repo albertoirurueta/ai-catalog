@@ -8,6 +8,8 @@ Make sure a set of Rust items carry complete, well-formed rustdoc, filling in wh
 result through the doc lints, a warnings-as-errors `cargo doc` build and the doctests. It only adds or completes doc
 comments (`///` and `//!`) — it never changes behavior, signatures, attributes, `use` lines or any non-doc code.
 
+Model: sonnet · Effort: low
+
 == Purpose
 
 `iru-rust-rustdoc` surveys the Cargo workspace (library roots, binaries, which targets run doctests), then audits

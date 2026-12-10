@@ -2,6 +2,7 @@
 name: iru-code
 description: "Invoke as `/iru-code` once `implementation_plan.md` exists (e.g. from `iru-plan`). Executes the plan one task group at a time via `iru-code-one-task-group`, validating each group once and checking off tasks as it goes. Runs autonomously, then updates docs via `iru-update-docs`, archives the plan to `.archive/`, offers follow-up tickets and asks for a final review. Warns if a plan already exists (resuming)."
 model: sonnet
+effort: medium
 allowed-tools: Read Edit Write Bash(mvn *) Bash(./mvnw *) Bash(./gradlew *) Bash(npm *) Bash(composer *) Bash(vendor/bin/*) Bash(detect-secrets *) Bash(git status *) Bash(git diff *) Bash(git log *) Bash(find *) Bash(grep *) Bash(ls *) Bash(mkdir *) Bash(mv *) Bash(date *) Bash(gh issue create *) TaskCreate TaskUpdate TaskList TaskGet Skill Agent
 ---
 
@@ -10,7 +11,7 @@ allowed-tools: Read Edit Write Bash(mvn *) Bash(./mvnw *) Bash(./gradlew *) Bash
 Execute `implementation_plan.md` end to end: implement every task group listed against the real codebase, back
 each group with a single consolidated validation pass, check tasks off in the plan file as they land, and move
 on — with as little back-and-forth with the user as possible. This skill writes code; it is the execution
-counterpart to the `iru-plan` skill. It uses a medium model on purpose: the plan already carries the hard reasoning
+counterpart to the `iru-plan` skill. It uses a medium model and `effort: medium` on purpose: the plan already carries the hard reasoning
 (task breakdown, dependency grouping, language/framework resolution) — this skill's job is to drive execution of
 that plan, not to re-derive it. On successful completion it brings the project's documentation in line with
 everything the plan changed (Step 8) and archives the plan file (Step 9) so the root only ever holds the plan for
@@ -141,6 +142,7 @@ group, invoke the `iru-code-one-task-group` skill via the `iru-isolated-skill-ex
 Agent({
   description: "Implement task group <N>",
   subagent_type: "iru-isolated-skill-executor",
+  model: "sonnet",
   prompt: "Invoke Skill({skill: \"iru-code-one-task-group\", args: \"<the full text of every task and sub-task in
     this group from the plan, each with its own language/framework tag if the plan sets one, the group's
     Parallelizable verdict, and any relevant \\\"Current code state\\\" context>\"}). Report back, per task in

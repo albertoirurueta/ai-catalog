@@ -10,6 +10,8 @@ PHPCS/PHPStan caches, an Antora docs build). It mirrors `iru-setup-typescript-gi
 `iru-setup-java-gitignore` for the PHP ecosystem and never overwrites an existing `.gitignore` without showing a
 diff and getting approval.
 
+Model: haiku · Effort: low
+
 == Purpose
 
 `iru-setup-php-gitignore` bootstraps a `.gitignore` that matches what a PHP project really produces: `vendor/`,

@@ -2,6 +2,7 @@
 name: iru-split-github-issue
 description: "/iru-split-github-issue <issue-number> (stays the root) or /iru-split-github-issue draft:<path> (root created from the draft); optional force: yes skips the size assessment, label: <name> sets the label. Splits an oversized GitHub issue into dependency-ordered sub-issues (same Parallel group = independent) under a root issue and a milestone, reviewing each draft with iru-review-github-issue. GitHub-only. Creates nothing until the user confirms the proposed split. Use when an issue has many requirements, several independently deliverable capabilities, or is estimated hard or above."
 model: sonnet
+effort: high
 ---
 
 # Split GitHub Issue

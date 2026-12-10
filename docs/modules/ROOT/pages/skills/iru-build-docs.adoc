@@ -8,6 +8,8 @@ Build a repository's existing Antora documentation site as-is, scaffolding it fi
 doesn't exist yet. This skill never edits page content, `nav.adoc`, or `antora.yml` beyond what bootstrapping
 requires — it only ensures the toolchain/module exist and runs the build.
 
+Model: haiku · Effort: low
+
 == Purpose
 
 `iru-build-docs` answers a narrower question than `iru-update-docs`: "does the docs site build right now?" rather than

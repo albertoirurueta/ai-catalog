@@ -9,6 +9,8 @@ complete, well-formed KDoc across `commonMain`, `androidMain`, `iosMain`/`appleM
 when present) plus the Android app module's sources, filling in whatever is missing and proving the result builds
 through the project's own Dokka multiplatform setup.
 
+Model: sonnet · Effort: low
+
 == Purpose
 
 `iru-kmp-dokka` is the KMP equivalent of `iru-android-dokka`/`iru-kotlin-kdoc`. It adds the KMP-specific rule that

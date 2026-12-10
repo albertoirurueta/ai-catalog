@@ -9,6 +9,8 @@ This is the narrowest execution unit in the `iru-code` pipeline: `iru-dotnet-cod
 per task in a bucket (potentially many at once, in parallel agents). It is the .NET/C# counterpart to
 `iru-java-code-one-task`.
 
+Model: sonnet · Effort: medium
+
 == Purpose
 
 `iru-dotnet-code-one-task` is the .NET-specific implementation worker `iru-dotnet-code-one-task-group` calls once per

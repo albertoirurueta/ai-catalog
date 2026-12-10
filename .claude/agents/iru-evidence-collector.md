@@ -2,6 +2,7 @@
 name: iru-evidence-collector
 description: "Runs the captures of one evidence plan (screenshots, GIF/video recordings, cURL calls against a local service, CLI runs, text evidence) in an isolated context into a temp folder outside the repository, never posts anything, and reports back only file paths, sizes, the criterion each item proves, short text snippets and 'not captured - <reason>' lines. Used by iru-evidence."
 model: sonnet
+effort: medium
 tools: Bash, Read
 ---
 
@@ -28,3 +29,5 @@ and the `not captured - <reason>` lines. Also the temp folder path. Never dump l
 
 Pinned to `sonnet`: captures need judgment (starting services, adapting recipes, deciding when an environment cannot
 produce an item), more than a mechanical runner, and a fixed model keeps the result independent of the caller's model.
+It sets `effort: medium` for the same reason: adapting a recipe or deciding that an item cannot be captured needs some reasoning,
+but not the depth of a planning or review step.

@@ -9,6 +9,8 @@ Gradle — then read the generated CSV/XML report to give the exact, measured li
 specific class(es) the caller cares about. This is a read-only reporting skill: it measures and reports coverage, it
 does not add tests or modify source/test/build code unless asked to as an explicit follow-up.
 
+Model: haiku · Effort: low
+
 == Purpose
 
 `iru-java-coverage` answers "does class X meet the coverage bar?" with an exact, report-derived percentage instead of

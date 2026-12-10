@@ -2,6 +2,7 @@
 name: iru-create-github-issue
 description: "Invoke as `/iru-create-github-issue` or `/iru-create-github-issue <short description>`. Drafts and files a GitHub issue ready for the `/iru-issue`, `/iru-plan`, `/iru-code` flow: explores the codebase, asks purpose, context, files (attached), due date and importance, then files after confirmation. GitHub-only. Use to turn an idea, bug report or request into an actionable issue."
 model: sonnet
+effort: medium
 ---
 
 # Create GitHub Issue

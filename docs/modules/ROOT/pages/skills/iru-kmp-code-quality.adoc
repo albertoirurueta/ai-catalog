@@ -9,6 +9,8 @@ ktlint, Android Lint and SwiftLint -- over the shared module's every source set,
 optionally the Swift host app, and report every issue they find. This is a report-only skill: it never runs
 formatters or baseline generators, never fixes issues and never changes or installs tool configuration.
 
+Model: haiku · Effort: low
+
 == Purpose
 
 `iru-kmp-code-quality` first verifies which tools are really wired, because KMP breaks the usual assumptions: a plain

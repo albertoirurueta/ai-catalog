@@ -10,6 +10,8 @@ NestJS controllers/services/DTOs/modules/guards/pipes, and Next.js components/pa
 included — generate any missing or incomplete TSDoc grounded in the actual code and current changes, then run
 the project's own doc-build tooling (TypeDoc or Compodoc) to confirm the result builds without warnings/errors.
 
+Model: sonnet · Effort: low
+
 == Purpose
 
 `iru-typescript-tsdoc` closes TypeScript documentation gaps without assuming a fixed house style or framework: it

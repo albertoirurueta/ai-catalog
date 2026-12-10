@@ -8,6 +8,8 @@ Bring an entire .NET/C# codebase's unit test coverage up to a minimum bar — 80
 find every class with no test class at all or with measured coverage below the bar, then write or extend tests
 for each until it clears it. .NET/C# only; it does not run against, or fall back to, any other language.
 
+Model: sonnet · Effort: medium
+
 == Purpose
 
 `iru-dotnet-generate-all-tests` answers "bring this whole codebase's test coverage up to a bar" rather than "write

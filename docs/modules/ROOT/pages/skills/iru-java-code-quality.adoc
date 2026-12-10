@@ -9,6 +9,8 @@ Gradle `checkstyleMain`/`pmdMain`/`spotbugsMain` tasks), then read the generated
 found, grouped by tool. This is a read-only reporting skill: it runs static analysis and reports results, it does
 not fix issues unless asked to as an explicit follow-up.
 
+Model: haiku · Effort: low
+
 == Purpose
 
 `iru-java-code-quality` gives a fast, focused lint pass without paying for a full `mvn site` or `./gradlew check`

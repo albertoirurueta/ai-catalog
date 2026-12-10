@@ -7,6 +7,8 @@ NOTE: This documentation was generated with the assistance of AI. Please report 
 Write a fully specified GitHub issue the way a specification is written: grounded in the codebase, complete,
 reviewed for gaps before it exists, and split into dependency-ordered sub-issues when it is too large.
 
+Model: sonnet · Effort: medium
+
 == Purpose
 
 `iru-draft-github-issue` is the detailed counterpart to the quick xref:skills/iru-create-github-issue.adoc[] path. It

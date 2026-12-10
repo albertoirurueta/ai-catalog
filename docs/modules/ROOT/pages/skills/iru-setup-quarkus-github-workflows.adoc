@@ -7,6 +7,8 @@ NOTE: This documentation was generated with the assistance of AI. Please report 
 Create or update the GitHub Actions pipeline for a Quarkus service — Java or Kotlin, Maven or Gradle (Kotlin DSL),
 single-module or hexagonal multi-module — as scaffolded by `iru-setup-quarkus-service`.
 
+Model: sonnet · Effort: low
+
 == Purpose
 
 `iru-setup-quarkus-github-workflows` generates the CI/CD and security files for a Quarkus service, fitting the

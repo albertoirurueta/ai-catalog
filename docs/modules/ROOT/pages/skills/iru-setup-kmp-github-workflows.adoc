@@ -7,6 +7,8 @@ NOTE: This documentation was generated with the assistance of AI. Please report 
 Scaffold or update the GitHub Actions CI/CD and security workflows, plus a Dependabot config, for a Kotlin
 Multiplatform (Android + iOS) app repository produced by `iru-setup-kmp-app`.
 
+Model: sonnet · Effort: low
+
 == Purpose
 
 `iru-setup-kmp-github-workflows` combines the two sibling pipelines this catalog already has —

@@ -2,6 +2,7 @@
 name: iru-setup-windows-github-workflows
 description: "/iru-setup-windows-github-workflows [args] creates or updates build.yml, release.yml, sync.yml, security.yml and dependabot.yml for a .NET Windows desktop app repository from iru-setup-windows-app, keeping Linux-capable jobs on ubuntu-latest. Args: ci-tests, pages, distribution, signing, winget, sonar, on-existing. Asks Update/Keep/Replace/Stop on existing files."
 model: sonnet
+effort: low
 allowed-tools: Read Write Edit AskUserQuestion Bash(gh *) Bash(git *) Bash(curl *) Bash(python3 *) Bash(ruby *) Bash(actionlint *) Bash(dotnet *) Bash(pwsh *) Bash(docfx *) Bash(mkdir *)
 ---
 

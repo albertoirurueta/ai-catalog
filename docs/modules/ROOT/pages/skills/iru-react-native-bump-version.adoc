@@ -10,6 +10,8 @@ README mentions) and the store-facing one the stores and devices see -- `app.jso
 the native `android/` and `ios/` projects for a bare React Native CLI app. This skill keeps both in step and never
 computes a version itself.
 
+Model: haiku · Effort: low
+
 == Purpose
 
 `iru-react-native-bump-version` handles both toolchains this catalog supports. For `expo`, it updates `package.json`

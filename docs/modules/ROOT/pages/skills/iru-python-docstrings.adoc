@@ -8,6 +8,8 @@ Make sure a set of Python modules carry complete, well-formed docstrings, fillin
 the result is valid through Ruff's docstring rules and the project's own API-docs build. It only adds or completes
 docstrings — it never changes behavior, signatures, type hints, decorators or any non-docstring code.
 
+Model: sonnet · Effort: low
+
 == Purpose
 
 `iru-python-docstrings` detects the project flavor (Django, FastAPI or plain library) and the runner (`uv run`,

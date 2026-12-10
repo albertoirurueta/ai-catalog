@@ -8,6 +8,8 @@ End-to-end bootstrap for a Java/Maven library repository, new or existing. It co
 pipeline parameters, and open-source/visibility/CI/publish/Sonar choices once, announces whether it is setting up
 from scratch or updating, then orchestrates six other skills in a fixed order so nothing is asked twice.
 
+Model: sonnet · Effort: low
+
 == Purpose
 
 `iru-setup-java-library-repository` is the stack orchestrator for starting (or catching up) a Java/Maven
