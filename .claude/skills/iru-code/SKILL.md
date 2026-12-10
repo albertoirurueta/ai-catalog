@@ -377,7 +377,8 @@ Read the plan's `Evidence:` line. When it is `none`, `not asked` or absent, or l
 skip this step. Otherwise, before Step 8 runs (`iru-update-docs` copies what it needs from `.ui-screenshots/` into
 `images/ui/` and then deletes that directory), copy the files of `.ui-screenshots/` (and any recorded GIF/video) that the
 `Evidence` column of the coverage table names to a temp evidence folder outside the repository (e.g. `mktemp -d
-"${TMPDIR:-/tmp}/iru-evidence-<ticket-id>.XXXXXX"`), keeping their file names, and record that folder's path for Step 9.
+"${TMPDIR:-/tmp}/iru-evidence-<ticket-id>.XXXXXX"`), keeping their file names. Record the folder in the plan's Task summary as an `Evidence captures: <path>` line (right
+after the `Evidence:` line) so it travels with the archived plan to `iru-evidence`, and report it in Step 9.
 This only copies: never post, push or comment (this skill does not push); posting is `iru-evidence`'s job.
 
 ## Step 8 — Update documentation

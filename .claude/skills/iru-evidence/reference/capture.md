@@ -5,7 +5,8 @@ is tied to one acceptance criterion.
 
 ## Per type
 
-- **screenshot**: reuse the captures in `.ui-screenshots/` (or the committed `images/ui/`), one per criterion/state, `ltr`
+- **screenshot**: reuse, in order, the captures folder passed in (`iru-code` Step 7b's copy), `.ui-screenshots/`, or the
+  committed `images/ui/`, one per criterion/state, `ltr`
   and light theme by default. If none exist, run the UI (Playwright `page.screenshot`, `xcrun simctl io <device> screenshot`,
   `adb exec-out screencap -p`) against the local app.
 - **video**: Playwright `recordVideo`, `xcrun simctl io <device> recordVideo <file>`, `adb shell screenrecord` (then

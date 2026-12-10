@@ -101,7 +101,8 @@ nothing to execute and suggests running `/iru-plan` first, then stops.
 * A full local verification build confirmed healthy before archiving.
 * Evidence captures preserved (Step 7b): when the plan's `Evidence:` line asks for screenshots, GIF or video, the `.ui-screenshots/`
   files named by the coverage table's `Evidence` column are copied to a temp folder outside the repository before
-  `iru-update-docs` consumes and deletes that directory; this skill never posts them (see xref:skills/iru-evidence.adoc[]).
+  `iru-update-docs` consumes and deletes that directory, and the folder is recorded as an `Evidence captures:` line in the
+  plan for `iru-evidence`; this skill never posts them (see xref:skills/iru-evidence.adoc[]).
 * The project's documentation (Antora or Markdown) brought up to date via `iru-update-docs` (Step 8), covering everything
   this run changed, plus the pages and content kinds an `AC-DOC` entry requests — or a plain note that there's no
   documentation site to update.

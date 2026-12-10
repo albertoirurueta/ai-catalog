@@ -33,7 +33,7 @@ Shipped by the `iru-core` plugin of the `ai-catalog` marketplace (install with `
 
 [source]
 ----
-/iru-evidence [<pr-id>] [<ticket-id>] [type: <screenshot|gif|video|curl|cli>,...] [target: pr|ticket|both]
+/iru-evidence [<pr-id>] [<ticket-id>] [type: <screenshot|gif|video|curl|cli>,...] [target: pr|ticket|both] [captures: <dir>]
 ----
 
 == Inputs
@@ -61,6 +61,11 @@ Shipped by the `iru-core` plugin of the `ai-catalog` marketplace (install with `
 |No
 |Where to post: `pr`, `ticket` or `both`.
 |The `Evidence:` line of the plan, else asked once.
+
+|`captures`
+|No
+|Folder holding UI captures saved by `iru-code` Step 7b before the docs step deleted `.ui-screenshots/`.
+|The `Evidence captures:` line of the plan, else `.ui-screenshots/` or `images/ui/`.
 |===
 
 == Outputs
@@ -68,7 +73,7 @@ Shipped by the `iru-core` plugin of the `ai-catalog` marketplace (install with `
 * One confirmed comment per target (PR and/or ticket) with an inline section per acceptance criterion.
 * Optionally an `evidence/<ticket-id>` branch holding binaries, pushed only after a separate confirmation.
 * A report per target: posted (with link), declined, or `not captured - <reason>` per item.
-* Nothing at all when the user declined (`Evidence: none`) or the security gate fired.
+* Nothing at all when the user declined (`Evidence: none`) or the security gate fired. Run standalone, it first runs `iru-check-security` on the PR's changed files and treats any new finding the same way.
 
 == Execution flow
 

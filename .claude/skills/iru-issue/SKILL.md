@@ -243,12 +243,20 @@ Handle the choice as follows:
   `implementation_plan.md` is ready for review at the repository root, and that once they've run `/iru-code`
   themselves and are happy with the result, they can invoke the `iru-pr-description` skill (or ask you to) to push the
   branch and open a pull request back to `<base-branch>`.
-- **Proceed automatically**: first ask the evidence question (below), then hand off. Implementation must run with a clean context — carrying this whole
+- **Proceed automatically**: first ask the evidence question (just below), then hand off. Implementation must run with a clean context — carrying this whole
   exploration/planning transcript into `iru-code`'s execution would waste context and risk it anchoring on
   intermediate exploration detail instead of the finished plan. Delegate the entire `iru-code` run to the
   `iru-isolated-skill-executor` agent rather than running it inline, since it starts from a fresh context by
   construction and — unlike clearing this conversation directly — lets this skill keep running afterward to attach
   the archived plan to the ticket and open the PR (Steps 7 and 8):
+
+  **Evidence question** (asked once, before the hand-off below; skipped for "Review manually first", where the plan keeps
+  `Evidence: not asked` and `iru-pr-description` asks later): ask via `AskUserQuestion` whether to post evidence that the
+  acceptance criteria work (screenshots, GIF, video, cURL, CLI transcript) on the PR and/or ticket, which types (pre-select
+  them from the plan's coverage table: its `Evidence` column and verification methods), and where (PR comment, ticket
+  comment, or both). Write the answer into the plan's Task summary as the `Evidence:` line, the same way Step 5 wrote
+  `Base branch:` - `Evidence: <types>; target: <pr|ticket|both>`, or `Evidence: none` when declined. A decline skips every
+  later evidence step (no capture, no `iru-evidence` call). Record the answer for Steps 8 and 9.
 
   ```
   Agent({
@@ -258,8 +266,8 @@ Handle the choice as follows:
       Report back: which tasks completed, the files touched, the coverage and code-quality outcome, whether the
       plan was archived, and — critically — whether `iru-code`'s Step 7 security gate (backed by `iru-check-security`)
       ever fired during the run, i.e. whether any new or newly-unaudited secret was ever detected, even if it was
-      later resolved and the skill went on to finish. If the skill stops for a genuine blocker instead of
-      finishing, report that blocker instead.",
+      later resolved and the skill went on to finish, and the evidence captures folder (`iru-code` Step 7b) if one
+      was written. If the skill stops for a genuine blocker instead of finishing, report that blocker instead.",
     run_in_background: false
   })
   ```
@@ -269,14 +277,6 @@ Handle the choice as follows:
   stopped for a decision only the user can make, or a build stayed broken), surface that to the user and stop
   here — do not proceed to Step 7 or Step 8 against unfinished or broken work (an incomplete run also won't have
   reached `iru-code`'s own archiving step, so Step 7 would have nothing to attach anyway).
-
-  **Evidence question** (asked once, before the hand-off; skipped for "Review manually first", where the plan keeps
-  `Evidence: not asked` and `iru-pr-description` asks later): ask via `AskUserQuestion` whether to post evidence that the
-  acceptance criteria work (screenshots, GIF, video, cURL, CLI transcript) on the PR and/or ticket, which types (pre-select
-  them from the plan's coverage table: its `Evidence` column and verification methods), and where (PR comment, ticket
-  comment, or both). Write the answer into the plan's Task summary as the `Evidence:` line, the same way Step 5 wrote
-  `Base branch:` - `Evidence: <types>; target: <pr|ticket|both>`, or `Evidence: none` when declined. A decline skips every
-  later evidence step (no capture, no `iru-evidence` call). Record the answer for Steps 8 and 9.
 
   **If the sub-agent reports that the security gate ever fired** — regardless of whether `iru-code` went on to
   resolve it and finish cleanly — treat this as a hard stop for this skill too, distinct from an ordinary
@@ -366,8 +366,8 @@ push or open a PR off the back of a run where `iru-check-security` ever flagged 
      <branch-name> --title "<ticket-title> (<ticket-id>)" --description "Refs <ticket-id>."` (the Azure CLI with
      the `azure-devops` extension, pointed at the right org/project or on-prem collection URL), or Azure DevOps
      MCP tools if connected.
-4. Invoke `Skill({skill: "iru-pr-description", args: "base-branch: <base-branch> evidence: handled"})`, passing the base branch
-   resolved in Step 4.2 (and `evidence: handled`, since Step 8.6 handles evidence) so it describes the diff against the same base this PR actually targets rather than
+4. Invoke `Skill({skill: "iru-pr-description", args: "base-branch: <base-branch>\nevidence: handled"})` (one argument per line), passing the base branch
+   resolved in Step 4.2 (and `evidence: handled`, since Step 8.7 handles evidence) so it describes the diff against the same base this PR actually targets rather than
    re-deriving the repository default. It will detect the PR just opened (same branch, via its own Step 3), draft
    a description from the actual diff, and ask whether to replace the placeholder body — confirm yes so the real
    description lands.
@@ -385,7 +385,8 @@ push or open a PR off the back of a run where `iru-check-security` ever flagged 
    created), surface that to the user rather than treating it as a hard failure of this skill — the PR itself is
    still open and usable.
 7. Evidence: unless the recorded answer is `none`, invoke `Skill({skill: "iru-evidence", args: "<pr-number>
-   <ticket-id> type: <types> target: <pr|ticket|both>"})` with the answer recorded in Step 6. `iru-evidence` shows
+   <ticket-id> type: <types> target: <pr|ticket|both> captures: <folder>"})` with the answer recorded in Step 6 and the
+   captures folder the sub-agent reported (omit `captures:` when none was written). `iru-evidence` shows
    the comment draft and posts only after its own confirmation; wait for it to finish. A declined answer (`none`) runs
    nothing. Note the outcome (posted, declined, or `not captured - <reason>` items) for Step 9; if it fails, report that
    rather than failing this skill.

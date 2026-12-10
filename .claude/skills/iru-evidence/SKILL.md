@@ -1,6 +1,6 @@
 ---
 name: iru-evidence
-description: "/iru-evidence [<pr-id>] [<ticket-id>] [type: <screenshot|gif|video|curl|cli>,...] [target: pr|ticket|both] - captures evidence that each acceptance criterion works (screenshots, GIF, video, cURL, CLI transcript, text), redacts secrets, shows the comment draft and, after confirmation, posts it on the PR and/or ticket (GitHub, Bitbucket, Azure DevOps/TFS, Jira). Opt-in; stops when the security gate fired. Use after implementing a ticket to prove the result."
+description: "/iru-evidence [<pr-id>] [<ticket-id>] [type: <screenshot|gif|video|curl|cli>,...] [target: pr|ticket|both] [captures: <dir>] - captures evidence that each acceptance criterion works (screenshots, GIF, video, cURL, CLI transcript, text), redacts secrets, shows the comment draft and, after confirmation, posts it on the PR and/or ticket (GitHub, Bitbucket, Azure DevOps/TFS, Jira). Opt-in; stops when the security gate fired. Use after implementing a ticket to prove the result."
 model: sonnet
 ---
 
@@ -27,13 +27,17 @@ redaction), `reference/posting.md` (Step 9: per-host posting and binary hosting)
 ## Step 2 - Read the plan
 
 Read the `Evidence:` line in the Task summary and the `## Acceptance criteria coverage` table of `implementation_plan.md`,
-or of `.archive/implementation_plan_<ticket-id>.md` if the plan was archived. An absent `Evidence:` line means
+or of `.archive/implementation_plan_<ticket-id>.md` if the plan was archived, plus its `Evidence captures: <path>` line
+(the folder where `iru-code` Step 7b saved UI captures before the docs step deleted `.ui-screenshots/`); a `captures: <dir>`
+argument overrides it. An absent `Evidence:` line means
 `Evidence: not asked`. `Evidence: none` means the user already declined: stop and report "declined".
 
 ## Step 3 - Hard stop on the security gate
 
 If the security gate (`iru-check-security`) flagged a new secret at any point in this run (`iru-issue`/`iru-code` report it),
-state that no evidence is captured or posted because of it, post nothing, and stop.
+state that no evidence is captured or posted because of it, post nothing, and stop. Run standalone (no such report in this
+conversation), first run `iru-check-security` scoped to the files the PR changes (`git diff --name-only <base>...HEAD`);
+any new or unaudited finding is the same hard stop. If the scan cannot run, ask the user whether to continue.
 
 ## Step 4 - Ask once (R1)
 
@@ -50,7 +54,7 @@ One evidence item per acceptance criterion, with the default type from its verif
 ## Step 6 - Capture
 
 Dispatch the captures to the `iru-evidence-collector` agent (one call with the whole evidence plan and the recipes it needs
-from `reference/capture.md`). It writes into a temp folder outside the repository and returns paths, sizes, the criterion
+from `reference/capture.md`, plus the captures folder from Step 2 when there is one). It writes into a temp folder outside the repository and returns paths, sizes, the criterion
 each proves, short text snippets and `not captured - <reason>` lines. Never capture inside the repository.
 
 ## Step 7 - Redact
