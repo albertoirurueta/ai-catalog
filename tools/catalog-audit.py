@@ -397,6 +397,10 @@ def analyse(root, budgets=None):
         (a.get("caller"), a.get("callee")): a.get("reason", "")
         for a in budgets.get("accepted_cross_model_calls", [])
     }
+    accepted_effort_calls = {
+        (a.get("caller"), a.get("callee")): a.get("reason", "")
+        for a in budgets.get("accepted_cross_effort_calls", [])
+    }
     skills, support_files = collect_skills(root)
     agents = collect_agents(root)
 
@@ -478,6 +482,9 @@ def analyse(root, budgets=None):
                         "callee": target,
                         "callee_effort": callee["effort"],
                         "line": call["line"],
+                        "accepted_reason": accepted_effort_calls.get(
+                            (caller_name, target)
+                        ),
                     }
                 )
     for agent in agents.values():
@@ -600,6 +607,11 @@ def public_view(data):
             if c.get("accepted_reason") is not None
         ),
         "inline_cross_effort_calls": len(data["inline_cross_effort_calls"]),
+        "inline_cross_effort_calls_accepted": sum(
+            1
+            for c in data["inline_cross_effort_calls"]
+            if c.get("accepted_reason") is not None
+        ),
         "skill_call_sites": sum(len(s["skill_calls"]) for s in skills + agents),
         "subagent_dispatch_sites": sum(
             sum(s["subagent_dispatches"].values()) for s in skills + agents
@@ -658,7 +670,7 @@ def run_checks(data, budgets):
     )
     cross_level = budgets.get("inline_cross_model_level", "warning")
     cross_effort_level = budgets.get("inline_cross_effort_level", "warning")
-    require_effort = budgets.get("require_effort", False)
+    require_effort = budgets.get("require_effort", True)
     allowed_efforts = set(budgets.get("allowed_efforts", ["low", "medium", "high"]))
     high_skills = set(budgets.get("high_effort_skills", []))
     high_agents = set(budgets.get("high_effort_agents", []))
@@ -871,6 +883,8 @@ def run_checks(data, budgets):
         )
 
     for item in data["inline_cross_effort_calls"]:
+        if item.get("accepted_reason") is not None:
+            continue
         add(
             cross_effort_level,
             "inline-cross-effort-call",
@@ -1295,13 +1309,16 @@ def markdown_report(data):
         "",
         "{} calls where caller and callee `effort` differ and the call is not delegated to an agent. The callee's "
         "`effort` lasts for the rest of the turn, so the caller continues at the callee's level after the call "
-        "returns.".format(len(cross_effort)),
+        "returns ({} recorded as accepted under `accepted_cross_effort_calls` in the budgets file).".format(
+            len(cross_effort),
+            sum(1 for c in cross_effort if c.get("accepted_reason") is not None),
+        ),
         "",
     ]
     if cross_effort:
         out += [
             table(
-                ["Caller", "Caller effort", "Callee", "Callee effort", "Line"],
+                ["Caller", "Caller effort", "Callee", "Callee effort", "Line", "Status"],
                 [
                     [
                         c["caller"],
@@ -1309,6 +1326,9 @@ def markdown_report(data):
                         c["callee"],
                         c["callee_effort"] or "-",
                         c["line"],
+                        "accepted: " + c["accepted_reason"]
+                        if c.get("accepted_reason") is not None
+                        else "open",
                     ]
                     for c in cross_effort
                 ],

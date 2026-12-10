@@ -6,7 +6,7 @@ NOTE: This documentation was generated with the assistance of AI. Please report 
 
 Review one GitHub issue, or a local draft of one, for gaps before anyone builds from it.
 
-Model: sonnet · Effort: low
+Model: sonnet · Effort: medium
 
 == Purpose
 

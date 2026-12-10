@@ -78,6 +78,10 @@ for `max` to think visibly more than `low`.
   (`iru-isolated-skill-executor`) sets none, because the skill it runs sets its own level, and that level wins over the
   agent's.
 
+- A typed skill's `model` and `effort` **last only for that turn**. If the skill stops and the user replies in chat, the
+  following turn runs on the session's model and effort (observed while running `/iru-issue 46`; an `AskUserQuestion`
+  answer stays inside the turn). A pipeline skill therefore keeps its tier only while it does not hand the turn back.
+
 ## Re-running the checks
 
 ```bash

@@ -156,10 +156,11 @@ The thresholds `--check` enforces:
 | `agent_description_max` | maximum agent `description` characters |
 | `require_agent_model` | every agent must pin a `model` |
 | `allowed_models` / `agent_allowed_models` | accepted `model` values for skills / for agents (agents may also say `inherit`) |
-| `require_effort` | every skill, and every agent whose `model` is not `inherit`, must set an `effort` (`effort-missing`) |
+| `require_effort` | every skill, and every agent whose `model` is not `inherit`, must set an `effort` (`effort-missing`); on when the key is absent |
 | `allowed_efforts` | accepted `effort` values (`low`, `medium`, `high`; `xhigh` and `max` are deliberately excluded; `effort-not-allowed`) |
 | `high_effort_skills` / `high_effort_agents` | the only skills and agents allowed `effort: high`; the tier rule (`effort-tier`) also requires `low` for every `haiku` skill and agent and forbids `effort` on an `inherit` agent |
 | `inline_cross_effort_level` | `warning` or `error` for inline `Skill()` calls whose caller and callee `effort` differ |
+| `accepted_cross_effort_calls` | `{caller, callee, reason}` entries for inline cross-effort `Skill()` calls that were reviewed and kept on purpose; the report shows the reason and `--check` stops warning about them |
 | `shared_identical_files` | files whose copies must stay byte-identical across skills: a bare name matches by basename, a name with a `/` (e.g. `ui-overrides/partials/article.hbs`) by its path inside the skill directory, so generic names never collide with unrelated files |
 | `mirrored_directories` | `{source, copy}` directory pairs (relative to the repository root) that must hold the same files with the same contents, e.g. `docs/ui-overrides` copied from `iru-setup-antora` (`mirror-drift` error); a pair whose source is absent is skipped |
 | `internal_skills` | skills only ever invoked by other catalog skills through `Skill()` |

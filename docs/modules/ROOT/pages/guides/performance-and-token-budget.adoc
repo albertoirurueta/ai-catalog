@@ -181,8 +181,8 @@ cannot be audited; an explicit value makes the tier visible and enforceable.
 | Effort | Used for
 
 | `high` | Where the pipeline decides: `iru-plan`, `iru-pr-review`, `iru-functional-definition`, `iru-split-github-issue`, `iru-database-query-review`; agent `iru-functional-reviewer`. Only these may use it (allow-lists in the budgets file).
-| `medium` | `iru-explore`; every `*-code-one-task` and `*-code-one-task-group` skill, `iru-code`, `iru-issue`, `iru-release`; the `*-generate-all-tests` skills; documentation, knowledge and ticket-intake skills (`iru-update-docs`, `iru-evidence`, `iru-knowledge-*`, `iru-create-github-issue`, `iru-create-jira-ticket`, `iru-draft-github-issue`); agent `iru-evidence-collector`.
-| `low` | Where a tool or a template decides: every `haiku` skill (mandatory), the `sonnet` `iru-setup-*` scaffolds, the doc-comment audits, `iru-pr-description`, `iru-review-functional-definition`, `iru-review-github-issue`, `iru-update-antora`, `iru-generate-skill-docs`; agents `iru-gate-runner` and `iru-change-summarizer`.
+| `medium` | `iru-explore`; every `*-code-one-task` and `*-code-one-task-group` skill, `iru-code`, `iru-issue`, `iru-release`; the `*-generate-all-tests` skills; documentation, knowledge and ticket-intake skills (`iru-update-docs`, `iru-evidence`, `iru-knowledge-*`, `iru-create-github-issue`, `iru-create-jira-ticket`, `iru-draft-github-issue`, `iru-review-github-issue`, which runs its checklist review itself); agent `iru-evidence-collector`.
+| `low` | Where a tool or a template decides: every `haiku` skill (mandatory), the `sonnet` `iru-setup-*` scaffolds, the doc-comment audits, `iru-pr-description`, `iru-review-functional-definition`, `iru-update-antora`, `iru-generate-skill-docs`; agents `iru-gate-runner` and `iru-change-summarizer`.
 | none | `iru-isolated-skill-executor` (`model: inherit`): the skill it runs sets its own level.
 |===
 
@@ -191,7 +191,14 @@ How effort behaves (probe, same record as above):
 * `effort` is honored in skills, typed or inline, and in agents.
 * It leaks through inline calls: unlike `model`, the `effort` of a skill called inline applies for the rest of the turn.
   For example `iru-plan` (`high`) called inline by `iru-issue` (`medium`) keeps `high` for the later steps, so those steps must
-  not rely on a lower level. The audit lists these calls as "inline cross-effort calls".
+  not rely on a lower level. The audit lists these calls as "inline cross-effort calls"; each reviewed pair is recorded
+  with its reason under `accepted_cross_effort_calls` in the budgets file, so `--check` only warns about a new one. Two
+  recorded pairs are known gaps: a typed `/iru-plan` or `/iru-pr-review` runs `iru-explore` (`medium`) first and so
+  continues at `medium`, not `high`.
+* Both `model` and `effort` of a typed skill last only for the turn in which the slash command was typed. When a skill
+  stops for the user (for example `iru-issue` at "Review manually first") and the user answers in chat, the rest runs on
+  the session's model and effort; an `AskUserQuestion` answer stays inside the turn. Observed while running
+  `/iru-issue 46`: the typed turn ran on the skill's model and the following turn was back on the session's.
 * A subagent without `effort` inherits the level of the skill that spawns it; one that sets it uses its own.
 * When an agent with `effort` runs a skill with a different `effort`, the skill's effort wins, in both directions.
 

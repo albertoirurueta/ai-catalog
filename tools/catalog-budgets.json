@@ -317,5 +317,107 @@
       "callee": "iru-explore",
       "reason": "Accepted inline call: the callee's model is not applied to an inline Skill() call (iru-explore runs on the caller's model, not its own opus). The caller only needs the stack report (Project type, Tech stack, docs location), which must land in its own context, so running it on the caller's model is enough and routing it through an agent would return only a summary."
     }
+  ],
+  "accepted_cross_effort_calls": [
+    {
+      "caller": "iru-create-github-issue",
+      "callee": "iru-functional-definition",
+      "reason": "Accepted: the callee needs more reasoning than the caller (iru-functional-definition is high); the higher level staying for the rest of the turn costs a few short closing steps and never lowers quality."
+    },
+    {
+      "caller": "iru-create-jira-ticket",
+      "callee": "iru-functional-definition",
+      "reason": "Accepted: the callee needs more reasoning than the caller (iru-functional-definition is high); the higher level staying for the rest of the turn costs a few short closing steps and never lowers quality."
+    },
+    {
+      "caller": "iru-create-jira-ticket",
+      "callee": "iru-jira-custom-context",
+      "reason": "Accepted: iru-jira-custom-context (low) only reads the site's field configuration; what follows in the caller is filling the ticket from the already approved definition and asking the user to confirm."
+    },
+    {
+      "caller": "iru-database-code-one-task",
+      "callee": "iru-database-query-review",
+      "reason": "Accepted: the callee needs more reasoning than the caller (iru-database-query-review is high); the higher level staying for the rest of the turn costs a few short closing steps and never lowers quality."
+    },
+    {
+      "caller": "iru-database-query-review",
+      "callee": "iru-explore",
+      "reason": "Accepted: iru-explore (medium) runs as a first step, so the rest of the turn drops to medium; the caller's own judgment steps come after it and are written as explicit checklists, and its reviewing or drafting work is delegated or confirmed with the user."
+    },
+    {
+      "caller": "iru-draft-github-issue",
+      "callee": "iru-functional-definition",
+      "reason": "Accepted: the callee needs more reasoning than the caller (iru-functional-definition is high); the higher level staying for the rest of the turn costs a few short closing steps and never lowers quality."
+    },
+    {
+      "caller": "iru-draft-github-issue",
+      "callee": "iru-split-github-issue",
+      "reason": "Accepted: the callee needs more reasoning than the caller (iru-split-github-issue is high); the higher level staying for the rest of the turn costs a few short closing steps and never lowers quality."
+    },
+    {
+      "caller": "iru-functional-definition",
+      "callee": "iru-explore",
+      "reason": "Accepted: iru-explore (medium) runs before drafting, so the draft is written at medium; the definition is then reviewed by the opus iru-functional-reviewer agent at effort high, up to three rounds, which is where the depth is needed."
+    },
+    {
+      "caller": "iru-issue",
+      "callee": "iru-plan",
+      "reason": "Accepted: the callee needs more reasoning than the caller (iru-plan is high); the higher level staying for the rest of the turn costs a few short closing steps and never lowers quality."
+    },
+    {
+      "caller": "iru-issue",
+      "callee": "iru-pr-description",
+      "reason": "Accepted: iru-pr-description (low) drafts in a sonnet agent; iru-issue then calls iru-pr-review, which raises the level to high again before any judgment step."
+    },
+    {
+      "caller": "iru-issue",
+      "callee": "iru-pr-review",
+      "reason": "Accepted: the callee needs more reasoning than the caller (iru-pr-review is high); the higher level staying for the rest of the turn costs a few short closing steps and never lowers quality."
+    },
+    {
+      "caller": "iru-knowledge-compact",
+      "callee": "iru-knowledge-complete",
+      "reason": "Accepted: iru-knowledge-complete (low) is a single file operation per item; the compaction decisions are taken before the call, and what follows is the same mechanical step for the next item."
+    },
+    {
+      "caller": "iru-plan",
+      "callee": "iru-explore",
+      "reason": "Known gap, accepted for now: iru-explore (medium) runs first, so a typed /iru-plan drafts the plan at medium, not high. The plan is still written on opus; raising iru-explore to high would raise every other caller. Revisit if plan quality regresses."
+    },
+    {
+      "caller": "iru-pr-description",
+      "callee": "iru-evidence",
+      "reason": "Accepted: iru-evidence (medium) is called at the end of the caller's flow, so the lower level only applies to the closing report steps."
+    },
+    {
+      "caller": "iru-pr-review",
+      "callee": "iru-explore",
+      "reason": "Known gap, accepted for now: iru-explore (medium) runs before the review, so a typed /iru-pr-review reviews at medium, not high. The correctness pass is delegated to code-review at its own level; revisit if review quality regresses."
+    },
+    {
+      "caller": "iru-release",
+      "callee": "iru-pr-description",
+      "reason": "Accepted: iru-pr-description (low) is called at the end of the caller's flow, so the lower level only applies to the closing report steps."
+    },
+    {
+      "caller": "iru-review-functional-definition",
+      "callee": "iru-functional-definition",
+      "reason": "Accepted: the callee needs more reasoning than the caller (iru-functional-definition is high); the higher level staying for the rest of the turn costs a few short closing steps and never lowers quality."
+    },
+    {
+      "caller": "iru-setup-readme",
+      "callee": "iru-explore",
+      "reason": "Accepted: the callee needs more reasoning than the caller (iru-explore is medium); the higher level staying for the rest of the turn costs a few short closing steps and never lowers quality."
+    },
+    {
+      "caller": "iru-setup-repository",
+      "callee": "iru-explore",
+      "reason": "Accepted: the callee needs more reasoning than the caller (iru-explore is medium); the higher level staying for the rest of the turn costs a few short closing steps and never lowers quality."
+    },
+    {
+      "caller": "iru-split-github-issue",
+      "callee": "iru-review-github-issue",
+      "reason": "Accepted: iru-review-github-issue (medium) is called on each child draft after the split has been decided at high; what follows is resolving its findings and asking the user to confirm."
+    }
   ]
 }

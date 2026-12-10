@@ -862,7 +862,7 @@ features, and where the underlying models genuinely differ.
 |xref:index.adoc#group-intake[Ticket Intake]
 |Review a GitHub issue or draft against a quality checklist and return classified findings with the exact question for each.
 |`sonnet`
-|`low`
+|`medium`
 |xref:skills/iru-review-github-issue.adoc[]
 
 |`iru-rust-bump-version`
