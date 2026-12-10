@@ -71,6 +71,9 @@ Jira key, in the PR title or body; if none is found, the review proceeds without
 
 == Outputs
 
+* For a UI or API change whose ticket has acceptance criteria, an informational (never blocking) note when the PR has no
+  evidence comment from xref:skills/iru-evidence.adoc[]; an evidence comment is not counted as a review comment when
+  de-duplicating.
 * A drafted set of review findings in the conversation, grouped by file, each with its line, a one-sentence
   summary, and a concrete suggested fix, plus a short overall summary.
 * If the user confirms posting: review comments submitted via the tool matching the detected host — a single

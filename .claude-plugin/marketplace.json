@@ -1,14 +1,14 @@
 {
   "name": "ai-catalog",
   "owner": {
-    "name": "Alberto Irurueta Carro",
-    "email": "albertoirurueta@gmail.com"
+    "name": "Alberto Irurueta",
+    "email": "alberto@irurueta.com"
   },
   "description": "Reusable Claude Code skills and agents for common software engineering workflows: issue-to-PR cycle, repository bootstrap, per-stack coding, quality gates and documentation.",
   "plugins": [
     {
       "name": "iru-core",
-      "description": "Stack-independent skills: issue-to-PR cycle (issue, explore, plan, code, PR description and review), release, ticket intake, license and security checks, Antora docs, repository bootstrap front door, database tasks, and the iru-gate-runner, iru-isolated-skill-executor, iru-change-summarizer and iru-functional-reviewer agents. Required by every other plugin.",
+      "description": "Stack-independent skills: issue-to-PR cycle (issue, explore, plan, code, PR description and review, evidence posting), release, ticket intake, license and security checks, Antora docs, repository bootstrap front door, database tasks, and the iru-gate-runner, iru-isolated-skill-executor, iru-change-summarizer, iru-functional-reviewer and iru-evidence-collector agents. Required by every other plugin.",
       "category": "core",
       "source": "./",
       "strict": false,
@@ -24,6 +24,7 @@
         "./.claude/skills/iru-database-code-one-task-group",
         "./.claude/skills/iru-database-query-review",
         "./.claude/skills/iru-draft-github-issue",
+        "./.claude/skills/iru-evidence",
         "./.claude/skills/iru-explore",
         "./.claude/skills/iru-functional-definition",
         "./.claude/skills/iru-generate-skill-docs",
@@ -45,6 +46,7 @@
       ],
       "agents": [
         "./.claude/agents/iru-change-summarizer.md",
+        "./.claude/agents/iru-evidence-collector.md",
         "./.claude/agents/iru-functional-reviewer.md",
         "./.claude/agents/iru-gate-runner.md",
         "./.claude/agents/iru-isolated-skill-executor.md"

@@ -99,6 +99,10 @@ nothing to execute and suggests running `/iru-plan` first, then stops.
   its tasks are checked `[x]`; an uncovered or unchecked row blocks archiving until follow-up tasks are added or the
   user rules the criterion out of scope. Skipped for a plan without that section.
 * A full local verification build confirmed healthy before archiving.
+* Evidence captures preserved (Step 7b): when the plan's `Evidence:` line asks for screenshots, GIF or video, the `.ui-screenshots/`
+  files named by the coverage table's `Evidence` column are copied to a temp folder outside the repository before
+  `iru-update-docs` consumes and deletes that directory, and the folder is recorded as an `Evidence captures:` line in the
+  plan for `iru-evidence`; this skill never posts them (see xref:skills/iru-evidence.adoc[]).
 * The project's documentation (Antora or Markdown) brought up to date via `iru-update-docs` (Step 8), covering everything
   this run changed, plus the pages and content kinds an `AC-DOC` entry requests — or a plain note that there's no
   documentation site to update.
@@ -140,7 +144,8 @@ flowchart TD
     S -- no --> CV{"Every acceptance-criteria row\ncovered and its tasks checked?"}
     CV -- no --> CW["Ask user: add follow-up group\nor mark criterion out of scope"]
     CW -- follow-up group added --> G
-    CV -- yes / no coverage section --> U["Step 8: update-docs skill\n(target, pages, content from AC-DOC if present)"]
+    CV -- yes / no coverage section --> EVP["Step 7b: if Evidence: lists screenshot/gif/video,\ncopy .ui-screenshots captures to a temp folder\noutside the repository"]
+    EVP --> U["Step 8: update-docs skill\n(target, pages, content from AC-DOC if present)"]
     U --> V["Archive plan to .archive/,\nsummarize, ask for final review"]
 ....
 

@@ -90,9 +90,9 @@ task.
   merged into (preserving completed tasks) if the user chose to update one, or left completely untouched if the
   user chose to skip planning and resume execution of the existing file as-is.
 * The plan is structured as: a task summary (including a `Source:` line naming the originating GitHub issue or
-  Jira ticket, if any, a `Base branch:` line when known, a plan-wide **Language/framework** line if every task shares
+  Jira ticket, if any, a `Base branch:` line when known, an `Evidence:` line (`none`, `<types>; target: <pr|ticket|both>` or `not asked`), a plan-wide **Language/framework** line if every task shares
   one key, and a mandatory closing `Open clarifications:` entry listing each unresolved marker or `none`), an
-  `## Acceptance criteria coverage` table (`#` / `Criterion` / `Verification method` / `Covered by tasks`; every row names
+  `## Acceptance criteria coverage` table (`#` / `Criterion` / `Verification method` / `Covered by tasks` / `Evidence`, the default evidence type per verification method; every row names
   at least one task, and an uncovered criterion is fixed by adding a task or a marker on the closest task; an `AC-DOC`
   row maps to the final documentation task carrying its target, pages and content kinds), a summary of the
   current relevant code state (concrete file paths and class/method names), and implementation steps organized

@@ -8,7 +8,7 @@
     {
       "name": "iru-core",
       "category": "core",
-      "description": "Stack-independent skills: issue-to-PR cycle (issue, explore, plan, code, PR description and review), release, ticket intake, license and security checks, Antora docs, repository bootstrap front door, database tasks, and the iru-gate-runner, iru-isolated-skill-executor, iru-change-summarizer and iru-functional-reviewer agents. Required by every other plugin.",
+      "description": "Stack-independent skills: issue-to-PR cycle (issue, explore, plan, code, PR description and review, evidence posting), release, ticket intake, license and security checks, Antora docs, repository bootstrap front door, database tasks, and the iru-gate-runner, iru-isolated-skill-executor, iru-change-summarizer, iru-functional-reviewer and iru-evidence-collector agents. Required by every other plugin.",
       "skills": [
         "iru-issue",
         "iru-explore",
@@ -17,6 +17,7 @@
         "iru-code-one-task-group",
         "iru-pr-description",
         "iru-pr-review",
+        "iru-evidence",
         "iru-release",
         "iru-create-github-issue",
         "iru-create-jira-ticket",
@@ -42,7 +43,8 @@
         "iru-gate-runner",
         "iru-isolated-skill-executor",
         "iru-change-summarizer",
-        "iru-functional-reviewer"
+        "iru-functional-reviewer",
+        "iru-evidence-collector"
       ]
     },
     {

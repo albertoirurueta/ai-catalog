@@ -26,7 +26,8 @@ flowchart LR
     B --> R1{{"User reviews the\nimplementation plan"}}
     R1 --> C["Code implementation"]
     C --> D["Create and review\nPull Request"]
-    D --> R2{{"User reviews\nthe final result"}}
+    D --> E["Post evidence\n(opt-in)"]
+    E --> R2{{"User reviews\nthe final result"}}
 ....
 
 The two hexagons are manual gates, not automated steps: nothing moves past either one without the user's own
@@ -135,6 +136,18 @@ a|
 * `iru-pr-review` re-runs `iru-explore` grounded in the linked ticket, then leaves review comments — delegating
   correctness/reuse/efficiency analysis to the external `code-review` skill when it's available in the session,
   and focusing its own pass on whether the change matches the ticket's intent and this codebase's conventions
+
+|Post evidence (opt-in)
+|xref:skills/iru-evidence.adoc[`iru-evidence`]
+a|
+* Asked once, before implementation starts (by `iru-issue`; `iru-pr-description` asks later when it was not asked): post
+  evidence? which types (screenshot, GIF, video, cURL, CLI transcript) and where (PR comment, ticket comment, both).
+  The answer is stored as the plan's `Evidence:` line; a decline (`Evidence: none`) means nothing is captured
+* `iru-code` only preserves the `.ui-screenshots/` captures (Step 7b) so documentation updates cannot delete them
+* After the review, `iru-evidence` has the xref:agents/iru-evidence-collector.adoc[`iru-evidence-collector`] agent capture one
+  item per acceptance criterion, redacts secrets (`Authorization`, cookies, tokens become `<redacted>`), shows the comment draft
+  and posts it only after explicit confirmation; binaries use native attachments or an `evidence/<ticket-id>` branch
+* Never runs when the security gate fired; an item that cannot be produced is reported as `not captured - <reason>`
 
 |_User reviews the final result_
 |— (manual gate)

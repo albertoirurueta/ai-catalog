@@ -34,10 +34,12 @@ endpoint) or a Jira attachment/comment (via connected Jira MCP tools) — so a f
 ticket has the full plan as precedent, skipping this step entirely if `iru-code` never actually archived a plan.
 It then pushes the branch, opens the pull request (as a draft, using whichever tooling matches the detected
 repository host), drafts its description with `iru-pr-description`, and leaves an initial review on it with
-`iru-pr-review`. If `iru-code`'s security gate (backed by `iru-check-security`) ever fires during implementation — even if
+`iru-pr-review`. Before handing off it also asks, once, whether to post evidence that the acceptance criteria work
+(screenshots, GIF, video, cURL, CLI transcript) on the PR and/or ticket, recording the answer as the plan's `Evidence:` line;
+after the review it runs xref:skills/iru-evidence.adoc[] unless the answer was a decline. If `iru-code`'s security gate (backed by `iru-check-security`) ever fires during implementation — even if
 `iru-code` goes on to resolve it and finish cleanly — this skill treats that as a hard stop distinct from an ordinary
 blocker: it warns the user with the specifics and never attaches anything to the ticket, pushes the branch, or
-opens a PR for that run.
+opens a PR for that run, and no evidence is captured or posted either.
 
 == Purpose group
 
@@ -80,7 +82,8 @@ rather than falling back to a codebase-only mode.
   skipped with no error if `iru-code` never archived one; the branch pushed to `origin`, a pull request opened
   **as a draft** back to the base branch (title `"<ticket-title> (#<ticket-id>)"` or `"(<ticket-id>)"` for Jira,
   body linking the ticket via the convention matching the detected host), its description filled in by
-  `iru-pr-description`, and an initial review left on it by `iru-pr-review`.
+  `iru-pr-description`, an initial review left on it by `iru-pr-review`, and, when the user opted in, one evidence
+  comment per target posted by `iru-evidence`.
 * If the user chose manual review instead, `iru-code` reports a blocker, or `iru-code`'s security gate ever fired during
   the run, the skill stops short of attaching anything, pushing, or opening a PR, and reports exactly where it
   stopped — for the security-gate case, with an explicit warning naming what was flagged and reminding the user
@@ -129,7 +132,10 @@ flowchart TD
     P --> Q["Invoke pr-description skill"]
     Q --> R["Re-confirm ticket reference\nstill in PR body"]
     R --> S["Invoke pr-review skill\n(passing PR id and ticket id)"]
-    S --> T["Report final summary\n(PR still a draft)"]
+    S --> S2{"Evidence opted in\n(Step 6 answer)?"}
+    S2 -- yes --> S3["Step 8.7: invoke iru-evidence\n(PR id, ticket id, types, target)"]
+    S2 -- no --> T
+    S3 --> T["Report final summary\n(PR still a draft, evidence outcome)"]
 ....
 
 == Dependencies
@@ -148,6 +154,8 @@ flowchart TD
   description from the actual diff; Step 8.5 then re-checks its output still references the ticket.
 * xref:skills/iru-pr-review.adoc[] — Step 8.6 invokes it, passing both the new PR's id and the ticket id
   explicitly (rather than relying on its own auto-detection), to leave an initial review on the PR.
+* xref:skills/iru-evidence.adoc[] — Step 8.7, unless the evidence question in Step 6 was declined: captures and posts
+  evidence for the acceptance criteria on the PR and/or ticket; skipped when the security gate fired.
 
 === Invoked by
 

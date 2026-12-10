@@ -1,0 +1,45 @@
+= Evidence Collector
+:description: Claude Code agent that runs the captures of one evidence plan (screenshots, GIF, video, cURL, CLI) in an isolated context and returns only paths and snippets.
+:keywords: iru-evidence-collector, claude code agent, evidence capture, screenshots, gif, video recording, curl, cli transcript, redact secrets, isolated context
+
+NOTE: This documentation was generated with the assistance of AI. Please report any inaccuracies.
+
+A custom agent that runs the captures of one evidence plan (one item per acceptance criterion) in an isolated context,
+into a temp folder outside the repository, and reports back only file paths, sizes, the criterion each item proves,
+short text snippets and `not captured - <reason>` lines. It never posts anything.
+
+== Purpose
+
+Capturing evidence means starting the app or service with fixture data, running cURL and CLI commands, recording and
+converting media with tools such as Playwright, `ffmpeg`, `simctl`, `adb` or VHS. That is noisy and long-running work whose
+raw output the calling skill does not need. `iru-evidence-collector` does it in its own context and hands back only the
+distilled result. It stops only the processes it started, replaces secrets (`Authorization`, cookies, tokens, API keys,
+passwords) with `<redacted>`, and never fakes a capture it cannot produce.
+
+== Plugin
+
+Shipped by the `iru-core` plugin of the `ai-catalog` marketplace (install with `/plugin install iru-core@ai-catalog`; see xref:guides/plugins.adoc[]).
+
+== Tools
+
+`Bash`, `Read` — enough to start services, run commands and recordings and read the produced files; no `Skill`/`Edit`/`Write`
+access, so it cannot modify the repository or post anywhere.
+
+The agent is pinned to `model: sonnet`, because captures need judgment (starting services, adapting recipes, deciding when an
+environment cannot produce an item) and a fixed model keeps the result independent of the caller's model. Callers dispatch it as
+`subagent_type: "iru-evidence-collector"` when it is installed under `.claude/agents/`, or as `"iru-core:iru-evidence-collector"`
+when it is installed through the `iru-core` plugin (use whichever name appears in the available agent types).
+
+== Used by
+
+* xref:skills/iru-evidence.adoc[] — Step 6, one call with the whole evidence plan and the capture recipes it needs.
+
+== Why this one specifically
+
+This is a context-isolation shape like xref:agents/iru-gate-runner.adoc[], but pinned to `sonnet` rather than `haiku`
+because captures are not mechanical. Keeping it separate from the posting skill also guarantees the part that touches
+recordings and local services can never publish anything.
+
+== Source
+
+https://github.com/albertoirurueta/ai-catalog/blob/main/.claude/agents/iru-evidence-collector.md[`iru-evidence-collector.md` on GitHub] — the file this page was generated from.
